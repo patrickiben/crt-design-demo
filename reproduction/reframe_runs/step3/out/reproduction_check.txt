@@ -1,0 +1,1 @@
+step 3 cluster copy, deposited variance: 8 of 8 cells matched (8 rows in the run); max abs difference over 13 columns: 0.0000

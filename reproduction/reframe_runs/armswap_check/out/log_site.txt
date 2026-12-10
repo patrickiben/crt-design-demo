@@ -1,0 +1,4 @@
+Warning message:
+In eval(parse(text = readLines(file)[lines]), e) :
+  NAs introduced by coercion
+Rscript armswap_check/armswap_site_check.R  31.51s user 0.21s system 99% cpu 31.799 total

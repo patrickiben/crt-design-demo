@@ -1,0 +1,34 @@
+Verdicts on CLAIMS_TO_TEST_af4_before_run.txt, written 2026-12-02 18:55 EST, from out/af4_tilt_output.txt and out/af4_tilt_by_pool.csv
+(af4_tilt.R, 55 s, exit 0). Bias on the log-odds scale; "corrected" = simulated bias minus the noise-free bias with no effect.
+
+A1-A6 HELD. Every regenerated pool equals the deposited one: leakage and imbalance to the printed digits for the main malaria
+  pool (with CC), the sensitivity pool (top 10/20/40/80), all eight seeds, Yemen (with CC), Louisiana (four designs and CC), and
+  the six cluster pools (sizes, leakage, imbalance, K mix).
+B1 HELD EXCEPT ONE ROW. Noise-free minus simulated, unadjusted and core-zone: malaria main 0.0201 at SR naive c = 0.7 (the only
+  row over 0.02; 0.0086 or less at c <= 0.5); sensitivity 0.0154; seeds 0.0083; Yemen 0.0088; Louisiana 0.0184 (CRR_dir core-zone;
+  CRR_sym naive 0.0114); clusters 0.0036.
+B2 HELD. Adjusted analysis under the assumed kernel: |noise-free bias| at most 8.7e-16 with an effect, 4.6e-15 without, 54 rows.
+C1 PARTLY FAILED. SR 0.0031 and balance 0.0015 (within 0.005, held); balance and low exposure -0.0220 (in -0.030 to -0.005, held);
+  CC +0.0233, NOT of the same sign. With it removed, malaria CC unadjusted bias is 0.175 against 0.186 for balance and low exposure
+  (as simulated 0.198 against 0.164): the deposited "CC worse at the naive estimator" was the tilt.
+C2 HELD. Corrected unadjusted bias, SR / balance / balance and low exposure: d^-2 0.279 / 0.297 / 0.204; d^-1 0.284 / 0.304 / 0.243;
+  d^-3 0.249 / 0.266 / 0.180; exponential 0.285 / 0.286 / 0.239. Under the exponential kernel, SR is below balance by 0.0012 only.
+C3 HELD. CRR unadjusted bias across the eight seeds: 0.167 to 0.221 simulated, 0.179 to 0.208 corrected.
+C4 HELD. Yemen corrected: balance and low exposure 0.257 against SR 0.298 (simulated 0.256 against 0.301).
+C5 (no prediction). Louisiana corrected: CRR_sym 0.285 against SR 0.297 (simulated 0.272 against 0.296); the gap halves to 0.012,
+  about one Monte Carlo SE of the difference and the size of the stand-in's own error there (0.0114): not established.
+  CRR_dir 0.303, balance 0.300, CC 0.261.
+C6 PARTLY FAILED. The composite pool's tilt bias is -0.0098 at c = 0.35, not near -0.02, and not the most negative (CORE -0.0123).
+  Its lead over uniform randomization closes as predicted: 0.099 against 0.104 corrected (0.089 against 0.107 simulated).
+C7 FAILED. Subtraction minus fair coin: up to 0.0047 in unadjusted and core-zone rows (CRR top 10), 0.0078 in an adjusted row
+  (exponential kernel); not within 0.002. The binomial fit is not linear; the paper's convention (subtraction) is kept.
+Also found: under the exponential kernel the adjusted analysis is not exact, and its tilt bias for balance and low exposure is
+  -0.094, so its bias is 0.099 corrected against 0.005 simulated (SR 0.055). Pool size: corrected unadjusted bias for the top
+  10/20/40/80 is 0.189/0.199/0.204/0.221 (simulated 0.154/0.161/0.195/0.220).
+Warning in the log: "NAs introduced by coercion" comes from step2/icc_objectives_step2.R line 35, as.numeric("NA") for the unset
+  CCR_RANGE_KM (no shared variance). Harmless.
+
+Correction, written 2026-12-02 19:05 EST: C5 above says the Louisiana gap of 0.012 is "about one Monte Carlo SE of the difference". That was
+  not computed and is wrong. af4_numbers.R (section added after the first run) gives the MCSE of the difference as 0.0061, so
+  the gap is 1.9 MCSEs; with the stand-in's own error there (0.0114), the gap is still not established. The other MCSEs of
+  differences quoted in Additional file 4 are in out/af4_numbers_output.txt.

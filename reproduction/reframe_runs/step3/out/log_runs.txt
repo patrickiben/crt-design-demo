@@ -1,0 +1,144 @@
+=== c0 start 14:21:33
+Warning message:
+NAs introduced by coercion 
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+36 cells x 1500 replicates on 12 cores
+cell 11 of 36 done (CR-cluster corezone delta=0.000 c=0.00) at 50 s
+cell 12 of 36 done (CC-cluster corezone delta=0.000 c=0.00) at 51 s
+cell 10 of 36 done (SR-cluster corezone delta=0.000 c=0.00) at 57 s
+cell 8 of 36 done (SR-FULLmix naive delta=0.000 c=0.00) at 58 s
+cell 7 of 36 done (SR-K8 naive delta=0.000 c=0.00) at 59 s
+cell 3 of 36 done (CC-cluster naive delta=0.000 c=0.00) at 59 s
+cell 9 of 36 done (SR-Spec8 naive delta=0.000 c=0.00) at 59 s
+cell 6 of 36 done (FULL naive delta=0.000 c=0.00) at 59 s
+cell 5 of 36 done (CORE naive delta=0.000 c=0.00) at 59 s
+cell 2 of 36 done (CR-cluster naive delta=0.000 c=0.00) at 59 s
+cell 4 of 36 done (TRIM naive delta=0.000 c=0.00) at 59 s
+cell 1 of 36 done (SR-cluster naive delta=0.000 c=0.00) at 60 s
+cell 13 of 36 done (TRIM corezone delta=0.000 c=0.00) at 96 s
+cell 14 of 36 done (CORE corezone delta=0.000 c=0.00) at 106 s
+cell 18 of 36 done (SR-Spec8 corezone delta=0.000 c=0.00) at 110 s
+cell 16 of 36 done (SR-K8 corezone delta=0.000 c=0.00) at 110 s
+cell 17 of 36 done (SR-FULLmix corezone delta=0.000 c=0.00) at 112 s
+cell 15 of 36 done (FULL corezone delta=0.000 c=0.00) at 112 s
+cell 19 of 36 done (SR-cluster naive delta=-0.693 c=0.00) at 118 s
+cell 22 of 36 done (TRIM naive delta=-0.693 c=0.00) at 118 s
+cell 23 of 36 done (CORE naive delta=-0.693 c=0.00) at 118 s
+cell 24 of 36 done (FULL naive delta=-0.693 c=0.00) at 118 s
+cell 20 of 36 done (CR-cluster naive delta=-0.693 c=0.00) at 118 s
+cell 21 of 36 done (CC-cluster naive delta=-0.693 c=0.00) at 119 s
+cell 25 of 36 done (SR-K8 naive delta=-0.693 c=0.00) at 157 s
+cell 29 of 36 done (CR-cluster corezone delta=-0.693 c=0.00) at 160 s
+cell 30 of 36 done (CC-cluster corezone delta=-0.693 c=0.00) at 162 s
+cell 26 of 36 done (SR-FULLmix naive delta=-0.693 c=0.00) at 166 s
+cell 28 of 36 done (SR-cluster corezone delta=-0.693 c=0.00) at 166 s
+cell 31 of 36 done (TRIM corezone delta=-0.693 c=0.00) at 166 s
+cell 27 of 36 done (SR-Spec8 naive delta=-0.693 c=0.00) at 169 s
+cell 36 of 36 done (SR-Spec8 corezone delta=-0.693 c=0.00) at 171 s
+cell 34 of 36 done (SR-K8 corezone delta=-0.693 c=0.00) at 172 s
+cell 35 of 36 done (SR-FULLmix corezone delta=-0.693 c=0.00) at 172 s
+cell 32 of 36 done (CORE corezone delta=-0.693 c=0.00) at 174 s
+cell 33 of 36 done (FULL corezone delta=-0.693 c=0.00) at 175 s
+       pool size n_K8 n_K12 n_K16
+ SR-cluster  331  132    99   100
+ CR-cluster   40   26     8     6
+ CC-cluster   40   32     6     2
+       TRIM   40   24    11     5
+       CORE   40   16    20     4
+       FULL   40   37     3     0
+      SR-K8  132  132     0     0
+ SR-FULLmix  181  132    49     0
+   SR-Spec8   36   36     0     0
+wrote step3_cluster_site_c0_rangenone_nrep1500.csv after 175 s
+=== c0 exit 0 at 14:24:29
+=== panel start 14:24:29
+Warning message:
+NAs introduced by coercion 
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+64 cells x 1500 replicates on 12 cores
+cell 12 of 64 done (P-Kmeans-8 corezone delta=0.000 c=0.00) at 52 s
+cell 9 of 64 done (P-CLARA-8 corezone delta=0.000 c=0.00) at 56 s
+cell 1 of 64 done (P-CLARA-8 naive delta=0.000 c=0.00) at 57 s
+cell 11 of 64 done (P-Kmeans-16 corezone delta=0.000 c=0.00) at 57 s
+cell 7 of 64 done (P-Spectral-8 naive delta=0.000 c=0.00) at 57 s
+cell 10 of 64 done (P-Kmeans-12 corezone delta=0.000 c=0.00) at 57 s
+cell 4 of 64 done (P-Kmeans-8 naive delta=0.000 c=0.00) at 57 s
+cell 8 of 64 done (P-Ward-8 naive delta=0.000 c=0.00) at 57 s
+cell 2 of 64 done (P-Kmeans-12 naive delta=0.000 c=0.00) at 58 s
+cell 5 of 64 done (P-Spectral-12 naive delta=0.000 c=0.00) at 59 s
+cell 3 of 64 done (P-Kmeans-16 naive delta=0.000 c=0.00) at 59 s
+cell 6 of 64 done (P-Spectral-16 naive delta=0.000 c=0.00) at 59 s
+cell 16 of 64 done (P-Ward-8 corezone delta=0.000 c=0.00) at 108 s
+cell 13 of 64 done (P-Spectral-12 corezone delta=0.000 c=0.00) at 108 s
+cell 15 of 64 done (P-Spectral-8 corezone delta=0.000 c=0.00) at 108 s
+cell 14 of 64 done (P-Spectral-16 corezone delta=0.000 c=0.00) at 111 s
+cell 19 of 64 done (P-Kmeans-16 naive delta=-0.693 c=0.00) at 114 s
+cell 18 of 64 done (P-Kmeans-12 naive delta=-0.693 c=0.00) at 116 s
+cell 17 of 64 done (P-CLARA-8 naive delta=-0.693 c=0.00) at 116 s
+cell 21 of 64 done (P-Spectral-12 naive delta=-0.693 c=0.00) at 116 s
+cell 22 of 64 done (P-Spectral-16 naive delta=-0.693 c=0.00) at 117 s
+cell 20 of 64 done (P-Kmeans-8 naive delta=-0.693 c=0.00) at 117 s
+cell 23 of 64 done (P-Spectral-8 naive delta=-0.693 c=0.00) at 118 s
+cell 24 of 64 done (P-Ward-8 naive delta=-0.693 c=0.00) at 119 s
+cell 25 of 64 done (P-CLARA-8 corezone delta=-0.693 c=0.00) at 163 s
+cell 28 of 64 done (P-Kmeans-8 corezone delta=-0.693 c=0.00) at 163 s
+cell 26 of 64 done (P-Kmeans-12 corezone delta=-0.693 c=0.00) at 164 s
+cell 27 of 64 done (P-Kmeans-16 corezone delta=-0.693 c=0.00) at 164 s
+cell 32 of 64 done (P-Ward-8 corezone delta=-0.693 c=0.00) at 168 s
+cell 31 of 64 done (P-Spectral-8 corezone delta=-0.693 c=0.00) at 169 s
+cell 29 of 64 done (P-Spectral-12 corezone delta=-0.693 c=0.00) at 170 s
+cell 30 of 64 done (P-Spectral-16 corezone delta=-0.693 c=0.00) at 171 s
+cell 33 of 64 done (P-CLARA-8 naive delta=0.000 c=0.35) at 172 s
+cell 34 of 64 done (P-Kmeans-12 naive delta=0.000 c=0.35) at 174 s
+cell 36 of 64 done (P-Kmeans-8 naive delta=0.000 c=0.35) at 174 s
+cell 35 of 64 done (P-Kmeans-16 naive delta=0.000 c=0.35) at 175 s
+cell 37 of 64 done (P-Spectral-12 naive delta=0.000 c=0.35) at 219 s
+cell 40 of 64 done (P-Ward-8 naive delta=0.000 c=0.35) at 220 s
+cell 39 of 64 done (P-Spectral-8 naive delta=0.000 c=0.35) at 220 s
+cell 38 of 64 done (P-Spectral-16 naive delta=0.000 c=0.35) at 220 s
+cell 44 of 64 done (P-Kmeans-8 corezone delta=0.000 c=0.35) at 220 s
+cell 41 of 64 done (P-CLARA-8 corezone delta=0.000 c=0.35) at 222 s
+cell 42 of 64 done (P-Kmeans-12 corezone delta=0.000 c=0.35) at 223 s
+cell 47 of 64 done (P-Spectral-8 corezone delta=0.000 c=0.35) at 224 s
+cell 43 of 64 done (P-Kmeans-16 corezone delta=0.000 c=0.35) at 224 s
+cell 48 of 64 done (P-Ward-8 corezone delta=0.000 c=0.35) at 225 s
+cell 45 of 64 done (P-Spectral-12 corezone delta=0.000 c=0.35) at 227 s
+cell 46 of 64 done (P-Spectral-16 corezone delta=0.000 c=0.35) at 228 s
+cell 49 of 64 done (P-CLARA-8 naive delta=-0.693 c=0.35) at 276 s
+cell 51 of 64 done (P-Kmeans-16 naive delta=-0.693 c=0.35) at 276 s
+cell 50 of 64 done (P-Kmeans-12 naive delta=-0.693 c=0.35) at 276 s
+cell 53 of 64 done (P-Spectral-12 naive delta=-0.693 c=0.35) at 277 s
+cell 52 of 64 done (P-Kmeans-8 naive delta=-0.693 c=0.35) at 278 s
+cell 54 of 64 done (P-Spectral-16 naive delta=-0.693 c=0.35) at 278 s
+cell 57 of 64 done (P-CLARA-8 corezone delta=-0.693 c=0.35) at 279 s
+cell 60 of 64 done (P-Kmeans-8 corezone delta=-0.693 c=0.35) at 280 s
+cell 58 of 64 done (P-Kmeans-12 corezone delta=-0.693 c=0.35) at 280 s
+cell 55 of 64 done (P-Spectral-8 naive delta=-0.693 c=0.35) at 280 s
+cell 59 of 64 done (P-Kmeans-16 corezone delta=-0.693 c=0.35) at 281 s
+cell 56 of 64 done (P-Ward-8 naive delta=-0.693 c=0.35) at 282 s
+cell 63 of 64 done (P-Spectral-8 corezone delta=-0.693 c=0.35) at 327 s
+cell 64 of 64 done (P-Ward-8 corezone delta=-0.693 c=0.35) at 327 s
+cell 62 of 64 done (P-Spectral-16 corezone delta=-0.693 c=0.35) at 328 s
+cell 61 of 64 done (P-Spectral-12 corezone delta=-0.693 c=0.35) at 329 s
+          pool size n_K8 n_K12 n_K16
+    SR-cluster  331  132    99   100
+    CR-cluster   40   26     8     6
+    CC-cluster   40   32     6     2
+          TRIM   40   24    11     5
+          CORE   40   16    20     4
+          FULL   40   37     3     0
+         SR-K8  132  132     0     0
+    SR-FULLmix  181  132    49     0
+      SR-Spec8   36   36     0     0
+     P-CLARA-8   36   36     0     0
+   P-Kmeans-12   49    0    49     0
+   P-Kmeans-16   50    0     0    50
+    P-Kmeans-8   31   31     0     0
+ P-Spectral-12   50    0    50     0
+ P-Spectral-16   50    0     0    50
+  P-Spectral-8   36   36     0     0
+      P-Ward-8   29   29     0     0
+wrote step3_cluster_site_panel_rangenone_nrep1500.csv after 329 s
+=== panel exit 0 at 14:29:59

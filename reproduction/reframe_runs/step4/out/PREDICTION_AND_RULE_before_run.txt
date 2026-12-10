@@ -1,0 +1,23 @@
+Written 2026-12-02 14:54 EST, before any step 4 run. Approved by Patrick: "yes" (to rerunning the cluster rows with cluster ANCOVA added beside the old analysis).
+
+What runs (step4/icc_objectives_step4.R, 1,500 replicates, ICC 0.05, naive and core-zone, the same seeds as before):
+  A. reproduction: deposited split structure, the 8 repro cells (old columns must equal step3/out/step3_cluster_split_repro_rangenone_nrep1500.csv)
+  B. no sharing, c 0.35 and 0.5 (step 1 ladder, 72 cells)        old columns must equal step1/out/step1_icc_objectives_site_ladder_nrep1500.csv
+  C. no sharing, c 0 (step 3 run A, 36 cells)                     must equal step3/out/step3_cluster_site_c0_rangenone_nrep1500.csv
+  D. no sharing, the eight partitions (step 3 run B, 64 cells)    must equal step3/out/step3_cluster_site_panel_rangenone_nrep1500.csv
+  E. shared at 10 km and F. at 50 km, c 0 and 0.35 (step 2, 72 cells each)  must equal step2/out/ (cluster files for each range)
+
+Prediction (from check3/neon_df_check_output.txt, naive analysis, 4,000 replicates, three pools):
+  - ANCOVA bias with no contamination: within 0.01 of zero in every pool.
+  - ANCOVA bias at c = 0.35: about 0.02 to 0.03 below the two-stage analysis in every pool.
+  - ANCOVA Type I error: 0.035 to 0.060 under every structure.
+  - ANCOVA power: 0.01 to 0.09 below the two-stage analysis.
+  - The ladder's order on bias holds, and the gap between the cluster rows and the site rows widens.
+
+Rule:
+  - Any old column that does not reproduce exactly: stop and find out why before reading any new number.
+  - The fix fails if, in any naive cell at 1,500 replicates (Monte Carlo error about 0.0056 near 0.05), ANCOVA's Type I error
+    is above 0.067 (three Monte Carlo errors), or its bias with no contamination and no effect, or with no contamination and the
+    effect, is above 0.015 in absolute value (about three Monte Carlo errors of a bias near 0.15 RMSE / sqrt(1500) = 0.004).
+    Then we talk before anything else.
+  - Core-zone rows are reported, not judged by this rule: censoring changes which clusters remain.

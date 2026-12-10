@@ -1,0 +1,202 @@
+\begin{thebibliography}{33}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
+
+\bibitem[{Anaya-Izquierdo and Alexander(2021)}]{anaya2021spatial}
+Anaya-Izquierdo K, Alexander N (2021) Spatial regression and spillover effects
+  in cluster randomized trials with count outcomes. Biometrics 77(2):490--505.
+  \doi{10.1111/biom.13316}
+
+\bibitem[{Aronow and Samii(2017)}]{aronow2017}
+Aronow PM, Samii C (2017) Estimating average causal effects under general
+  interference, with application to a social network experiment. Annals of
+  Applied Statistics 11(4):1912--1947. \doi{10.1214/16-AOAS1005}
+
+\bibitem[{Cai et~al.(2026)Cai, Suo, Ndip, Khairallah, Zhang, Zeng, Yan, Shao,
+  Chen, and Li}]{cai2026cmsb}
+Cai J, Suo S, Ndip V, et~al (2026) Cluster minimal sufficient balance ({CMSB}):
+  An efficient covariate balancing randomization method for cluster randomized
+  trials. BMC Medical Research Methodology 26:20.
+  \doi{10.1186/s12874-025-02758-0}
+
+\bibitem[{Crisp et~al.(2023)Crisp, Halloran, Longini, Vazquez-Prokopec, and
+  Dean}]{crisp2023covariate}
+Crisp AM, Halloran ME, Longini IM, et~al (2023) Covariate-constrained
+  randomization with cluster selection and substitution. Clinical Trials
+  20(3):284--292. \doi{10.1177/17407745231160556}
+
+\bibitem[{Dong et~al.(2020)Dong, Du, and Gardner}]{dong2020jhu}
+Dong E, Du H, Gardner L (2020) An interactive web-based dashboard to track
+  {COVID-19} in real time. The Lancet Infectious Diseases 20(5):533--534.
+  \doi{10.1016/S1473-3099(20)30120-1}
+
+\bibitem[{Eckles et~al.(2017)Eckles, Karrer, and Ugander}]{eckles2017design}
+Eckles D, Karrer B, Ugander J (2017) Design and analysis of experiments in
+  networks: Reducing bias from interference. Journal of Causal Inference
+  5(1):20150021. \doi{10.1515/jci-2015-0021}
+
+\bibitem[{Gillies(1961)}]{Gillies1961Dispersion}
+Gillies MT (1961) Studies on the dispersion and survival of {{\emph{Anopheles
+  gambiae}}} {G}iles in {E}ast {A}frica, by means of marking and release
+  experiments. Bulletin of Entomological Research 52(1):99--127.
+  \doi{10.1017/S0007485300055309}
+
+\bibitem[{Hartigan and Wong(1979)}]{hartigan1979as136}
+Hartigan JA, Wong MA (1979) Algorithm {AS} 136: A {$K$}-means clustering
+  algorithm. Journal of the Royal Statistical Society, Series C (Applied
+  Statistics) 28(1):100--108. \doi{10.2307/2346830}
+
+\bibitem[{Hayes and Moulton(2017)}]{hayes2017cluster}
+Hayes RJ, Moulton LH (2017) Cluster Randomised Trials, 2nd edn. Chapman \&
+  Hall/CRC Biostatistics Series, Chapman and Hall/CRC, Boca Raton, FL,
+  \doi{10.4324/9781315370286}
+
+\bibitem[{Hudgens and Halloran(2008)}]{hudgens2008}
+Hudgens MG, Halloran ME (2008) Toward causal inference with interference.
+  Journal of the American Statistical Association 103(482):832--842.
+  \doi{10.1198/016214508000000292}
+
+\bibitem[{Iben(2026)}]{iben2026crtdeposit}
+Iben P (2026) Contamination-resilient cluster randomized trial design under
+  spatial interference. Open Science Framework, \doi{10.17605/OSF.IO/XPA4S},
+  \urlprefix\url{https://osf.io/xpa4s/}, historical code and data release,
+  version 1.2.0
+
+\bibitem[{Kaufman and Rousseeuw(1990)}]{kaufman1990finding}
+Kaufman L, Rousseeuw PJ (1990) Finding Groups in Data: An Introduction to
+  Cluster Analysis. John Wiley \& Sons, \doi{10.1002/9780470316801}
+
+\bibitem[{Leung(2022)}]{leung2022rateoptimal}
+Leung MP (2022) Rate-optimal cluster-randomized designs for spatial
+  interference. The Annals of Statistics 50(5):3064--3087.
+  \doi{10.1214/22-AOS2224}, arXiv:2111.04219
+
+\bibitem[{Leung(2026)}]{leung2025crosscluster}
+Leung MP (2026) Cluster-randomized trials with cross-cluster interference.
+  Journal of the American Statistical Association 121(554):1361--1371.
+  \doi{10.1080/01621459.2025.2566416}
+
+\bibitem[{Li et~al.(2017)Li, Turner, Heagerty, Murray, Vollmer, and
+  DeLong}]{li2017}
+Li F, Turner EL, Heagerty PJ, et~al (2017) An evaluation of constrained
+  randomization for the design and analysis of group-randomized trials with
+  binary outcomes. Statistics in Medicine 36(24):3791--3806.
+  \doi{10.1002/sim.7410}
+
+\bibitem[{von Luxburg(2007)}]{von2007tutorial}
+von Luxburg U (2007) A tutorial on spectral clustering. Statistics and
+  Computing 17(4):395--416. \doi{10.1007/s11222-007-9033-z}
+
+\bibitem[{Maechler et~al.(2026)Maechler, Rousseeuw, Struyf, Hubert, and
+  Hornik}]{maechler2022cluster}
+Maechler M, Rousseeuw P, Struyf A, et~al (2026) cluster: Cluster Analysis
+  Basics and Extensions.
+  \urlprefix\url{https://CRAN.R-project.org/package=cluster}, {R} package
+  version 2.1.8.2
+
+\bibitem[{Morris et~al.(2019)Morris, White, and
+  Crowther}]{morris2019simulation}
+Morris TP, White IR, Crowther MJ (2019) Using simulation studies to evaluate
+  statistical methods. Statistics in Medicine 38(11):2074--2102.
+  \doi{10.1002/sim.8086}
+
+\bibitem[{Moulton(2004)}]{moulton2004covariate}
+Moulton LH (2004) Covariate-based constrained randomization of group-randomized
+  trials. Clinical Trials 1(3):297--305. \doi{10.1191/1740774504cn024oa}
+
+\bibitem[{Multerer et~al.(2021)Multerer, Glass, Vanobberghen, and
+  Smith}]{multerer2021contamination}
+Multerer L, Glass TR, Vanobberghen F, et~al (2021) Analysis of contamination in
+  cluster randomized trials of malaria interventions. Trials 22:613.
+  \doi{10.1186/s13063-021-05543-8}
+
+\bibitem[{Murtagh and Legendre(2014)}]{murtagh2014ward}
+Murtagh F, Legendre P (2014) {W}ard's hierarchical agglomerative clustering
+  method: Which algorithms implement {W}ard's criterion? Journal of
+  Classification 31(3):274--295. \doi{10.1007/s00357-014-9161-z}
+
+\bibitem[{Nsobya et~al.(2021)Nsobya, Walakira, Namirembe, Kiggundu, Nankabirwa,
+  Ruhamyankaka, Arinaitwe, Conrad, Kamya, Dorsey, and
+  Rosenthal}]{nsobya2021deletions}
+Nsobya SL, Walakira A, Namirembe E, et~al (2021) {Deletions of pfhrp2 and
+  pfhrp3 genes were uncommon in rapid diagnostic test-negative Plasmodium
+  falciparum isolates from Uganda}. Malaria Journal 20(1):4.
+  \doi{10.1186/s12936-020-03547-4}
+
+\bibitem[{Pfeffer et~al.(2018)Pfeffer, Lucas, May, Harris, Rozier, Twohig,
+  Dalrymple, Guerra, Moyes, Thorn, Nguyen, Bhatt, Cameron, Weiss, Howes,
+  Battle, Gibson, and Gething}]{pfeffer2018malariaatlas}
+Pfeffer DA, Lucas TCD, May D, et~al (2018) {malariaAtlas}: an {R} interface to
+  global malariometric data hosted by the {Malaria Atlas Project}. Malaria
+  Journal 17(1):352. \doi{10.1186/s12936-018-2500-5}
+
+\bibitem[{Raab and Butcher(2001)}]{raab2001balance}
+Raab GM, Butcher I (2001) Balance in cluster randomized trials. Statistics in
+  Medicine 20(3):351--365.
+  \doi{10.1002/1097-0258(20010215)20:3<351::AID-SIM797>3.0.CO;2-C}
+
+\bibitem[{Smith et~al.(2026)Smith, Felber, Alexander, Aboa, Adjobi, Zahouli,
+  and M{\"u}ller}]{smith2026diffusion}
+Smith TA, Felber LN, Alexander NA, et~al (2026) A diffusion model for mosquito
+  control trials with spillover: application to calculations of power, sample
+  size, and bias. Trials 27(1):327. \doi{10.1186/s13063-026-09597-4}
+
+\bibitem[{Verdonschot and
+  Besse-Lototskaya(2014)}]{Verdonschot2014FlightDistance}
+Verdonschot PFM, Besse-Lototskaya AA (2014) Flight distance of mosquitoes
+  ({Culicidae}): A metadata analysis to support the management of barrier zones
+  around rewetted and newly constructed wetlands. Limnologica 45:69--79.
+  \doi{10.1016/j.limno.2013.11.002}
+
+\bibitem[{Walther et~al.(2026)Walther, Van~Deinse, and
+  Lin}]{walther2026spatial}
+Walther A, Van~Deinse T, Lin FC (2026) Spatial cluster randomized trials --
+  sampling design with spillover effects \& spatial dependence. BMC Medical
+  Research Methodology 26(1):255. \doi{10.1186/s12874-026-02968-0}
+
+\bibitem[{Wanzirah et~al.(2015)Wanzirah, Tusting, Arinaitwe, Katureebe,
+  Maxwell, Rek, Bottomley, Staedke, Kamya, Dorsey, and
+  Lindsay}]{wanzirah2015house}
+Wanzirah H, Tusting LS, Arinaitwe E, et~al (2015) {Mind the Gap: House
+  Structure and the Risk of Malaria in Uganda}. PLOS ONE 10(1):e0117396.
+  \doi{10.1371/journal.pone.0117396}
+
+\bibitem[{Watson and Smith(2026)}]{watson2025design}
+Watson SI, Smith TA (2026) Design and analysis of randomized trials to estimate
+  spatio-temporally heterogeneous treatment effects. Journal of the American
+  Statistical Association 121(553):502--512.
+  \doi{10.1080/01621459.2025.2527424}
+
+\bibitem[{Watson et~al.(2026)Watson, Hancock, Fraser-Govil, DeWalt, and
+  Smith}]{watson2026embracing}
+Watson SI, Hancock P, Fraser-Govil J, et~al (2026) Embracing spillover: Spatial
+  effects in experiments. arXiv preprint arXiv:2607.06506,
+  \doi{10.48550/arXiv.2607.06506}
+
+\bibitem[{Wesolowski et~al.(2012)Wesolowski, Eagle, Tatem, Smith, Noor, Snow,
+  and Buckee}]{wesolowski2012quantifying}
+Wesolowski A, Eagle N, Tatem AJ, et~al (2012) Quantifying the impact of human
+  mobility on malaria. Science 338(6104):267--270.
+  \doi{10.1126/science.1223467}
+
+\bibitem[{{World Health Organization}(2018)}]{hdx_yemen_cholera}
+{World Health Organization} (2018) {Y}emen: Cholera outbreak epidemiology
+  update data. Dataset distributed by the Humanitarian Data Exchange, United
+  Nations Office for the Coordination of Humanitarian Affairs. Source: World
+  Health Organization Yemen. Resource used: \emph{Yemen \mbox{Governorate}
+  Level Cholera Epidemiology \mbox{Data.csv}},
+  \urlprefix\url{https://data.humdata.org/dataset/yemen-cholera-outbreak-daily-epidemiology-update},
+  governorate-level records span 22 May 2017 to 18 February 2018; country-level
+  records extend to 7 July 2018. License CC BY-IGO. No DOI assigned
+
+\bibitem[{Yu et~al.(2019)Yu, Li, Gallis, and Turner}]{yu2019cvcrand}
+Yu H, Li F, Gallis JA, et~al (2019) cvcrand: A package for
+  covariate-constrained randomization and the clustered permutation test for
+  cluster randomized trials. The R Journal 11(2):191--204.
+  \doi{10.32614/RJ-2019-027}
+
+\end{thebibliography}

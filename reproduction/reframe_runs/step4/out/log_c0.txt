@@ -1,0 +1,52 @@
+Warning message:
+NAs introduced by coercion 
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+36 cells x 1500 replicates on 12 cores
+cell 11 of 36 done (CR-cluster corezone delta=0.000 c=0.00) at 50 s
+cell 12 of 36 done (CC-cluster corezone delta=0.000 c=0.00) at 51 s
+cell 10 of 36 done (SR-cluster corezone delta=0.000 c=0.00) at 58 s
+cell 9 of 36 done (SR-Spec8 naive delta=0.000 c=0.00) at 59 s
+cell 8 of 36 done (SR-FULLmix naive delta=0.000 c=0.00) at 59 s
+cell 3 of 36 done (CC-cluster naive delta=0.000 c=0.00) at 60 s
+cell 2 of 36 done (CR-cluster naive delta=0.000 c=0.00) at 60 s
+cell 5 of 36 done (CORE naive delta=0.000 c=0.00) at 60 s
+cell 7 of 36 done (SR-K8 naive delta=0.000 c=0.00) at 60 s
+cell 6 of 36 done (FULL naive delta=0.000 c=0.00) at 60 s
+cell 4 of 36 done (TRIM naive delta=0.000 c=0.00) at 60 s
+cell 1 of 36 done (SR-cluster naive delta=0.000 c=0.00) at 60 s
+cell 13 of 36 done (TRIM corezone delta=0.000 c=0.00) at 101 s
+cell 14 of 36 done (CORE corezone delta=0.000 c=0.00) at 111 s
+cell 18 of 36 done (SR-Spec8 corezone delta=0.000 c=0.00) at 115 s
+cell 16 of 36 done (SR-K8 corezone delta=0.000 c=0.00) at 115 s
+cell 17 of 36 done (SR-FULLmix corezone delta=0.000 c=0.00) at 116 s
+cell 15 of 36 done (FULL corezone delta=0.000 c=0.00) at 117 s
+cell 20 of 36 done (CR-cluster naive delta=-0.693 c=0.00) at 122 s
+cell 19 of 36 done (SR-cluster naive delta=-0.693 c=0.00) at 122 s
+cell 23 of 36 done (CORE naive delta=-0.693 c=0.00) at 122 s
+cell 22 of 36 done (TRIM naive delta=-0.693 c=0.00) at 122 s
+cell 21 of 36 done (CC-cluster naive delta=-0.693 c=0.00) at 122 s
+cell 24 of 36 done (FULL naive delta=-0.693 c=0.00) at 123 s
+cell 25 of 36 done (SR-K8 naive delta=-0.693 c=0.00) at 162 s
+cell 29 of 36 done (CR-cluster corezone delta=-0.693 c=0.00) at 165 s
+cell 30 of 36 done (CC-cluster corezone delta=-0.693 c=0.00) at 167 s
+cell 31 of 36 done (TRIM corezone delta=-0.693 c=0.00) at 172 s
+cell 26 of 36 done (SR-FULLmix naive delta=-0.693 c=0.00) at 172 s
+cell 28 of 36 done (SR-cluster corezone delta=-0.693 c=0.00) at 172 s
+cell 27 of 36 done (SR-Spec8 naive delta=-0.693 c=0.00) at 176 s
+cell 36 of 36 done (SR-Spec8 corezone delta=-0.693 c=0.00) at 176 s
+cell 34 of 36 done (SR-K8 corezone delta=-0.693 c=0.00) at 177 s
+cell 35 of 36 done (SR-FULLmix corezone delta=-0.693 c=0.00) at 178 s
+cell 32 of 36 done (CORE corezone delta=-0.693 c=0.00) at 180 s
+cell 33 of 36 done (FULL corezone delta=-0.693 c=0.00) at 180 s
+       pool size n_K8 n_K12 n_K16
+ SR-cluster  331  132    99   100
+ CR-cluster   40   26     8     6
+ CC-cluster   40   32     6     2
+       TRIM   40   24    11     5
+       CORE   40   16    20     4
+       FULL   40   37     3     0
+      SR-K8  132  132     0     0
+ SR-FULLmix  181  132    49     0
+   SR-Spec8   36   36     0     0
+wrote step4_cluster_site_c0_rangenone_nrep1500.csv after 180 s

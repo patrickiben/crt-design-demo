@@ -1,0 +1,130 @@
+{
+  "frozen_input_sha256": {
+    "cache/map_pr_uganda.rds": "af35283836339090ec15a87c6f922d17fc1639c350db5fbfc59720d09e3c0b99",
+    "data/map_uganda_sites_frozen_20260905.csv": "806c9185bf6436fd7250e5c3173c9c56ebad596d79a2264c27c0723f007298e3"
+  },
+  "pairs": [
+    {
+      "subcounty": "Kihihi",
+      "district": "Kanungu",
+      "map_nsobya_name": "Kahihi",
+      "nsobya_map_site": 8,
+      "wanzirah_map_site": 10,
+      "nsobya_map_lat_lon": [
+        -0.2833,
+        30.6
+      ],
+      "wanzirah_map_lat_lon": [
+        -0.75086,
+        29.701
+      ],
+      "wanzirah_published_lat_lon": [
+        -0.7508611111111111,
+        29.701
+      ],
+      "great_circle_km": 112.67201906982629,
+      "wanzirah_map_vs_reference_m": 0.1235499184986423,
+      "paired_map_period": [
+        2012,
+        5,
+        2012,
+        6
+      ],
+      "paired_map_age_years": [
+        0.5,
+        15.0
+      ],
+      "sample_n": 1077,
+      "microscopy_positive": 419,
+      "microscopy_positive_rdt_negative": 20,
+      "map_rdt_positive": 399,
+      "merged_examinations": 2154,
+      "merged_baseline": "409/1077",
+      "microscopy_positive_fraction": "419/1077"
+    },
+    {
+      "subcounty": "Walukuba",
+      "district": "Jinja",
+      "map_nsobya_name": "Walukuba",
+      "nsobya_map_site": 50,
+      "wanzirah_map_site": 28,
+      "nsobya_map_lat_lon": [
+        1.8417,
+        31.3788
+      ],
+      "wanzirah_map_lat_lon": [
+        0.44256,
+        33.22564
+      ],
+      "wanzirah_published_lat_lon": [
+        0.4425555555555556,
+        33.22563888888889
+      ],
+      "great_circle_km": 257.6003734053898,
+      "wanzirah_map_vs_reference_m": 0.5094084700986653,
+      "paired_map_period": [
+        2012,
+        3,
+        2012,
+        4
+      ],
+      "paired_map_age_years": [
+        0.5,
+        15.0
+      ],
+      "sample_n": 1039,
+      "microscopy_positive": 189,
+      "microscopy_positive_rdt_negative": 19,
+      "map_rdt_positive": 170,
+      "merged_examinations": 2078,
+      "merged_baseline": "359/2078",
+      "microscopy_positive_fraction": "189/1039"
+    },
+    {
+      "subcounty": "Nagongera",
+      "district": "Tororo",
+      "map_nsobya_name": "Nagongera",
+      "nsobya_map_site": 33,
+      "wanzirah_map_site": 32,
+      "nsobya_map_lat_lon": [
+        0.7758,
+        34.0147
+      ],
+      "wanzirah_map_lat_lon": [
+        0.76961,
+        34.02614
+      ],
+      "wanzirah_published_lat_lon": [
+        0.7696111111111111,
+        34.02613888888889
+      ],
+      "great_circle_km": 1.4460759236728797,
+      "wanzirah_map_vs_reference_m": 0.17471808938598085,
+      "paired_map_period": [
+        2012,
+        1,
+        2012,
+        2
+      ],
+      "paired_map_age_years": [
+        0.5,
+        15.0
+      ],
+      "sample_n": 1400,
+      "microscopy_positive": 885,
+      "microscopy_positive_rdt_negative": 57,
+      "map_rdt_positive": 828,
+      "merged_examinations": 2800,
+      "merged_baseline": "1713/2800",
+      "microscopy_positive_fraction": "177/280"
+    }
+  ],
+  "all_unordered_pairs": 1596,
+  "incident_pairs": 165,
+  "all_pair_weight": 3755384.4868017305,
+  "incident_weight": 2352225.936042316,
+  "frozen_gravity_weight_incident_to_Nsobya_sites": 0.6263608811053024,
+  "paired_sample_examinations": 3516,
+  "archived_total_assay_examinations": 13797,
+  "examinations_counting_paired_assays_once": 10281
+}

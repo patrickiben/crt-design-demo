@@ -1,0 +1,28 @@
+PUBLIC MAP geography: 57 sites (examined>=30, prev in (0,1))
+A. Deposited setup (mass = examined count). Deposited naive bias: binomial SR 0.289, CRR 0.164; site-level (ICC 0.05) SR 0.278, CRR 0.239
+SR  (all 6,000)                                            mean s: equal 0.570  N-weighted 0.541 | rough naive bias: equal 0.277  N-weighted 0.263
+CCR (balance only)                                         mean s: equal 0.576  N-weighted 0.562 | rough naive bias: equal 0.279  N-weighted 0.273
+CRR (balance + flux, deposited)                            mean s: equal 0.511  N-weighted 0.364 | rough naive bias: equal 0.248  N-weighted 0.177
+
+B. Flux concentration: of 1596 pairs, top 1 carries 35.3%, top 5 97.6%, top 10 99.3% of all gravity flux
+   top pair: sites 23 and 22, examined 247 and 248, 0.21 km apart
+   share of a site's own gravity owed to its single biggest neighbor: median 0.52, range 0.11 to 1.00
+   Spearman correlation across the 6,000 allocations, total flux vs mean s: equal-weight 0.53, N-weighted 0.62
+
+C. Same masses, but pick the elite 40 by mean exposure share s instead of total flux
+elite by balance + equal-weight mean s                     mean s: equal 0.476  N-weighted 0.428 | rough naive bias: equal 0.231  N-weighted 0.208
+elite by balance + N-weighted mean s                       mean s: equal 0.502  N-weighted 0.324 | rough naive bias: equal 0.243  N-weighted 0.157
+
+D. Equal masses (pure 1/d^2, no mass information), design and truth both
+SR                                                         mean s: equal 0.572  N-weighted 0.546 | rough naive bias: equal 0.277  N-weighted 0.265
+CRR (balance + flux)                                       mean s: equal 0.512  N-weighted 0.432 | rough naive bias: equal 0.248  N-weighted 0.210
+elite by balance + equal-weight mean s                     mean s: equal 0.472  N-weighted 0.454 | rough naive bias: equal 0.229  N-weighted 0.220
+
+E. Crossed: design on one mass, truth on the other
+design examined-mass flux, truth equal masses              mean s: equal 0.513  N-weighted 0.359 | rough naive bias: equal 0.249  N-weighted 0.174
+design equal-mass flux, truth examined masses              mean s: equal 0.514  N-weighted 0.439 | rough naive bias: equal 0.249  N-weighted 0.213
+
+F. Masses shuffled among sites (same spread as examined counts, unrelated to the binomial weight), 20 shuffles, design and truth both
+   mean s under SR: equal 0.565, N-weighted 0.542
+   mean s under CRR: equal 0.508 (range 0.493 to 0.527), N-weighted 0.436 (range 0.355 to 0.491)
+   rough naive bias under CRR: equal 0.246, N-weighted 0.211 (SR about 0.263)

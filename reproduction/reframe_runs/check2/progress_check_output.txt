@@ -1,0 +1,416 @@
+
+== A. Ladder cells, c = 0.35, effect log 0.5, naive, unit-level analysis (bias, RMSE, SD, coverage, power, MC error of bias)
+ struct    unit     design   bias   rmse        sd  cover reject   mcse_bias
+   none    site         SR 0.2775 0.3154 0.1499030 0.4140 0.8640 0.004740349
+   none    site         CR 0.2744 0.3073 0.1383399 0.4170 0.8930 0.004374692
+   none    site        CRR 0.2394 0.2737 0.1326625 0.5140 0.9400 0.004195156
+   none cluster SR-cluster 0.1512 0.2085 0.1435647 0.8400 0.9167 0.003706823
+   none cluster      SR-K8 0.1282 0.1924 0.1434661 0.9127 0.8693 0.003704279
+   none cluster SR-FULLmix 0.1314 0.1967 0.1463726 0.8927 0.8707 0.003779324
+   none cluster   SR-Spec8 0.1386 0.2031 0.1484576 0.8847 0.8593 0.003833158
+   none cluster CR-cluster 0.1407 0.2013 0.1439625 0.8380 0.8967 0.003717096
+   none cluster CC-cluster 0.1284 0.1915 0.1420764 0.8900 0.8887 0.003668396
+   none cluster       TRIM 0.1381 0.1960 0.1390841 0.8387 0.9220 0.003591136
+   none cluster       CORE 0.1379 0.1907 0.1317197 0.8647 0.9293 0.003400988
+   none cluster       FULL 0.1098 0.1759 0.1374219 0.9120 0.9187 0.003548217
+   10km    site         SR 0.2800 0.3190 0.1528431 0.4290 0.8450 0.004833322
+   10km    site         CR 0.2783 0.3133 0.1438958 0.4070 0.8710 0.004550385
+   10km    site        CRR 0.2365 0.2726 0.1355674 0.5330 0.9300 0.004287016
+   10km cluster SR-cluster 0.1407 0.2166 0.1646787 0.8567 0.8660 0.004251985
+   10km cluster      SR-K8 0.1386 0.2140 0.1630523 0.8907 0.7913 0.004209991
+   10km cluster SR-FULLmix 0.1381 0.2133 0.1625585 0.8820 0.8180 0.004197244
+   10km cluster   SR-Spec8 0.1356 0.2135 0.1649087 0.9007 0.7887 0.004257925
+   10km cluster CR-cluster 0.1484 0.2155 0.1562616 0.8547 0.8460 0.004034657
+   10km cluster CC-cluster 0.1289 0.2082 0.1634993 0.8793 0.8473 0.004221534
+   10km cluster       TRIM 0.1391 0.2111 0.1587904 0.8560 0.8607 0.004099951
+   10km cluster       CORE 0.1392 0.2005 0.1443039 0.8860 0.8780 0.003725910
+   10km cluster       FULL 0.1151 0.1936 0.1556694 0.9120 0.8627 0.004019366
+   50km    site         SR 0.2877 0.3248 0.1507440 0.3780 0.8670 0.004766943
+   50km    site         CR 0.2732 0.3079 0.1420006 0.4270 0.8920 0.004490453
+   50km    site        CRR 0.2285 0.2654 0.1349997 0.5180 0.9440 0.004269064
+   50km cluster SR-cluster 0.1513 0.2300 0.1732291 0.8487 0.8067 0.004472755
+   50km cluster      SR-K8 0.1338 0.2232 0.1786499 0.9040 0.7307 0.004612722
+   50km cluster SR-FULLmix 0.1272 0.2176 0.1765500 0.9040 0.7567 0.004558503
+   50km cluster   SR-Spec8 0.1332 0.2295 0.1868904 0.8947 0.7233 0.004825489
+   50km cluster CR-cluster 0.1425 0.2232 0.1717905 0.8787 0.7820 0.004435613
+   50km cluster CC-cluster 0.1242 0.2208 0.1825568 0.8993 0.7533 0.004713597
+   50km cluster       TRIM 0.1372 0.2181 0.1695399 0.8753 0.8013 0.004377501
+   50km cluster       CORE 0.1305 0.1994 0.1507651 0.9067 0.8407 0.003892738
+   50km cluster       FULL 0.1123 0.2139 0.1820492 0.9093 0.7760 0.004700491
+
+== B. Same cells, boundary-censored
+ struct    unit     design   bias   rmse        sd  cover reject   mcse_bias
+   none    site         SR 0.2372 0.2887 0.1645717 0.6580 0.8150 0.005204215
+   none    site         CR 0.2315 0.2813 0.1598044 0.6500 0.8560 0.005053458
+   none    site        CRR 0.1743 0.2347 0.1571738 0.7780 0.9180 0.004970272
+   none cluster SR-cluster 0.0960 0.2105 0.1873346 0.9170 0.8233 0.004990712
+   none cluster      SR-K8 0.0732 0.2010 0.1871971 0.9437 0.7469 0.005199920
+   none cluster SR-FULLmix 0.0839 0.2126 0.1953447 0.9324 0.7416 0.005384851
+   none cluster   SR-Spec8 0.0777 0.2078 0.1927266 0.9339 0.7250 0.005473068
+   none cluster CR-cluster 0.0997 0.2121 0.1872066 0.9120 0.7714 0.005246951
+   none cluster CC-cluster 0.0749 0.1992 0.1845823 0.9331 0.8064 0.005831177
+   none cluster       TRIM 0.0889 0.2123 0.1927902 0.9030 0.8053 0.005390757
+   none cluster       CORE 0.0884 0.2054 0.1854039 0.9113 0.8287 0.004787108
+   none cluster       FULL 0.0673 0.2041 0.1926850 0.9347 0.7733 0.004975106
+   10km    site         SR 0.2320 0.2925 0.1781355 0.6510 0.8080 0.005633139
+   10km    site         CR 0.2295 0.2856 0.1699915 0.6360 0.8340 0.005375603
+   10km    site        CRR 0.1847 0.2558 0.1769733 0.7110 0.8810 0.005596387
+   10km cluster SR-cluster 0.0930 0.2256 0.2055392 0.9166 0.7173 0.005464072
+   10km cluster      SR-K8 0.0774 0.2351 0.2219938 0.9257 0.6424 0.006209769
+   10km cluster SR-FULLmix 0.0752 0.2293 0.2166182 0.9383 0.6626 0.005978092
+   10km cluster   SR-Spec8 0.0864 0.2368 0.2204751 0.9231 0.6245 0.006238474
+   10km cluster CR-cluster 0.1020 0.2378 0.2148135 0.9085 0.6711 0.005983222
+   10km cluster CC-cluster 0.0844 0.2201 0.2032748 0.9337 0.7069 0.006396213
+   10km cluster       TRIM 0.0807 0.2315 0.2169787 0.9224 0.7252 0.006045875
+   10km cluster       CORE 0.0859 0.2264 0.2094711 0.9147 0.7427 0.005408521
+   10km cluster       FULL 0.0665 0.2254 0.2153669 0.9327 0.6847 0.005560750
+   50km    site         SR 0.2373 0.2964 0.1775997 0.5940 0.8080 0.005616197
+   50km    site         CR 0.2272 0.2882 0.1773116 0.6210 0.8410 0.005607085
+   50km    site        CRR 0.1769 0.2549 0.1835222 0.7110 0.8900 0.005803482
+   50km cluster SR-cluster 0.1046 0.2410 0.2171171 0.9135 0.6646 0.005733496
+   50km cluster      SR-K8 0.0793 0.2455 0.2323398 0.9309 0.5621 0.006473894
+   50km cluster SR-FULLmix 0.0874 0.2454 0.2293085 0.9345 0.5817 0.006364772
+   50km cluster   SR-Spec8 0.0825 0.2508 0.2368425 0.9340 0.5387 0.006761413
+   50km cluster CR-cluster 0.0959 0.2419 0.2220784 0.9265 0.6430 0.006241506
+   50km cluster CC-cluster 0.0638 0.2391 0.2304308 0.9264 0.6680 0.007265100
+   50km cluster       TRIM 0.0837 0.2365 0.2211935 0.9326 0.6643 0.006158536
+   50km cluster       CORE 0.0919 0.2297 0.2105148 0.9287 0.6873 0.005435469
+   50km cluster       FULL 0.0737 0.2469 0.2356436 0.9387 0.5940 0.006084292
+
+== C. No contamination, effect log 0.5 (SD and power with nothing biased)
+ struct    unit     design      est    bias   rmse        sd  cover reject
+   none    site         SR adjusted -0.0123 0.3907 0.3905063 0.9510 0.4770
+   none    site         SR corezone -0.0032 0.1625 0.1624685 0.9390 0.9880
+   none    site         SR    naive -0.0060 0.1245 0.1243553 0.9590 1.0000
+   none    site         CR adjusted -0.0181 0.3760 0.3755641 0.9610 0.4780
+   none    site         CR corezone -0.0018 0.1607 0.1606899 0.9380 0.9860
+   none    site         CR    naive  0.0071 0.1322 0.1320092 0.9440 1.0000
+   none    site        CRR adjusted -0.0052 0.2778 0.2777513 0.9600 0.6820
+   none    site        CRR corezone -0.0031 0.1560 0.1559692 0.9480 0.9940
+   none    site        CRR    naive -0.0033 0.1306 0.1305583 0.9470 0.9990
+   10km    site         SR adjusted  0.0001 0.4226 0.4226000 0.9210 0.4930
+   10km    site         SR corezone -0.0048 0.1735 0.1734336 0.9180 0.9850
+   10km    site         SR    naive  0.0011 0.1324 0.1323954 0.9350 1.0000
+   10km    site         CR adjusted -0.0120 0.4185 0.4183279 0.9190 0.4890
+   10km    site         CR corezone  0.0053 0.1727 0.1726187 0.9340 0.9860
+   10km    site         CR    naive -0.0035 0.1298 0.1297528 0.9540 1.0000
+   10km    site        CRR adjusted -0.0123 0.3367 0.3364753 0.9060 0.6680
+   10km    site        CRR corezone -0.0008 0.1842 0.1841983 0.8920 0.9840
+   10km    site        CRR    naive  0.0028 0.1315 0.1314702 0.9390 0.9980
+   10km cluster SR-cluster corezone  0.0250 0.2165 0.2150517 0.9484 0.7677
+   10km cluster SR-cluster    naive  0.0261 0.1650 0.1629227 0.9440 0.9313
+   10km cluster      SR-K8 corezone  0.0321 0.2376 0.2354216 0.9379 0.6618
+   10km cluster      SR-K8    naive  0.0218 0.1793 0.1779698 0.9547 0.8887
+   10km cluster SR-FULLmix corezone  0.0369 0.2232 0.2201287 0.9452 0.6745
+   10km cluster SR-FULLmix    naive  0.0173 0.1759 0.1750472 0.9433 0.9107
+   10km cluster   SR-Spec8 corezone  0.0373 0.2265 0.2234076 0.9382 0.6396
+   10km cluster   SR-Spec8    naive  0.0201 0.1669 0.1656852 0.9427 0.9213
+   10km cluster CR-cluster corezone  0.0480 0.2227 0.2174656 0.9417 0.7306
+   10km cluster CR-cluster    naive  0.0253 0.1717 0.1698258 0.9413 0.9127
+   10km cluster CC-cluster corezone  0.0274 0.2296 0.2279592 0.9337 0.7327
+   10km cluster CC-cluster    naive  0.0258 0.1712 0.1692448 0.9533 0.9027
+   10km cluster       TRIM corezone  0.0353 0.2224 0.2195807 0.9478 0.7477
+   10km cluster       TRIM    naive  0.0265 0.1701 0.1680231 0.9473 0.9293
+   10km cluster       CORE corezone  0.0398 0.2154 0.2116911 0.9353 0.7713
+   10km cluster       CORE    naive  0.0216 0.1663 0.1648913 0.9400 0.9507
+   10km cluster       FULL corezone  0.0303 0.2357 0.2337443 0.9320 0.6807
+   10km cluster       FULL    naive  0.0116 0.1712 0.1708066 0.9633 0.9100
+   50km    site         SR adjusted  0.0097 0.4699 0.4697999 0.8790 0.4770
+   50km    site         SR corezone -0.0135 0.1693 0.1687609 0.9230 0.9910
+   50km    site         SR    naive  0.0059 0.1249 0.1247606 0.9470 0.9990
+   50km    site         CR adjusted  0.0094 0.4470 0.4469012 0.8780 0.5340
+   50km    site         CR corezone -0.0005 0.1759 0.1758993 0.9040 0.9820
+   50km    site         CR    naive -0.0021 0.1254 0.1253824 0.9420 0.9980
+   50km    site        CRR adjusted -0.0112 0.3863 0.3861376 0.8520 0.6520
+   50km    site        CRR corezone  0.0053 0.1803 0.1802221 0.8830 0.9830
+   50km    site        CRR    naive  0.0002 0.1233 0.1232998 0.9440 1.0000
+   50km cluster SR-cluster corezone  0.0389 0.2365 0.2332789 0.9224 0.7100
+   50km cluster SR-cluster    naive  0.0249 0.1806 0.1788752 0.9527 0.9013
+   50km cluster      SR-K8 corezone  0.0294 0.2420 0.2402075 0.9486 0.6031
+   50km cluster      SR-K8    naive  0.0189 0.1925 0.1915699 0.9560 0.8333
+   50km cluster SR-FULLmix corezone  0.0331 0.2360 0.2336673 0.9449 0.5949
+   50km cluster SR-FULLmix    naive  0.0298 0.2011 0.1988798 0.9427 0.8240
+   50km cluster   SR-Spec8 corezone  0.0370 0.2426 0.2397619 0.9430 0.5562
+   50km cluster   SR-Spec8    naive  0.0123 0.1873 0.1868957 0.9460 0.8667
+   50km cluster CR-cluster corezone  0.0593 0.2477 0.2404970 0.9286 0.6550
+   50km cluster CR-cluster    naive  0.0240 0.1913 0.1897885 0.9493 0.8753
+   50km cluster CC-cluster corezone  0.0139 0.2461 0.2457071 0.9248 0.6854
+   50km cluster CC-cluster    naive  0.0274 0.1929 0.1909441 0.9467 0.8447
+   50km cluster       TRIM corezone  0.0419 0.2362 0.2324539 0.9347 0.7076
+   50km cluster       TRIM    naive  0.0276 0.1934 0.1914205 0.9293 0.8800
+   50km cluster       CORE corezone  0.0304 0.2204 0.2182934 0.9500 0.7420
+   50km cluster       CORE    naive  0.0195 0.1759 0.1748158 0.9513 0.9073
+   50km cluster       FULL corezone  0.0144 0.2403 0.2398682 0.9433 0.6613
+   50km cluster       FULL    naive  0.0223 0.1959 0.1946266 0.9567 0.8240
+
+== D. Type I error, no contamination, no effect, every design and analysis (MC error = sqrt(p(1-p)/nrep))
+ struct    unit     design      est reject   mcse
+   none    site         SR adjusted 0.0480 0.0068
+   none    site         SR corezone 0.0490 0.0068
+   none    site         SR    naive 0.0540 0.0071
+   none    site         CR adjusted 0.0440 0.0065
+   none    site         CR corezone 0.0400 0.0062
+   none    site         CR    naive 0.0370 0.0060
+   none    site        CRR adjusted 0.0490 0.0068
+   none    site        CRR corezone 0.0530 0.0071
+   none    site        CRR    naive 0.0620 0.0076
+   10km    site         SR adjusted 0.1000 0.0095
+   10km    site         SR corezone 0.0700 0.0081
+   10km    site         SR    naive 0.0470 0.0067
+   10km    site         CR adjusted 0.0910 0.0091
+   10km    site         CR corezone 0.0680 0.0080
+   10km    site         CR    naive 0.0430 0.0064
+   10km    site        CRR adjusted 0.0970 0.0094
+   10km    site        CRR corezone 0.0860 0.0089
+   10km    site        CRR    naive 0.0480 0.0068
+   10km cluster SR-cluster corezone 0.0629 0.0065
+   10km cluster SR-cluster    naive 0.0587 0.0061
+   10km cluster      SR-K8 corezone 0.0735 0.0072
+   10km cluster      SR-K8    naive 0.0533 0.0058
+   10km cluster SR-FULLmix corezone 0.0703 0.0071
+   10km cluster SR-FULLmix    naive 0.0600 0.0061
+   10km cluster   SR-Spec8 corezone 0.0663 0.0070
+   10km cluster   SR-Spec8    naive 0.0633 0.0063
+   10km cluster CR-cluster corezone 0.0677 0.0070
+   10km cluster CR-cluster    naive 0.0733 0.0067
+   10km cluster CC-cluster corezone 0.0738 0.0081
+   10km cluster CC-cluster    naive 0.0613 0.0062
+   10km cluster       TRIM corezone 0.0611 0.0067
+   10km cluster       TRIM    naive 0.0600 0.0061
+   10km cluster       CORE corezone 0.0700 0.0066
+   10km cluster       CORE    naive 0.0653 0.0064
+   10km cluster       FULL corezone 0.0660 0.0064
+   10km cluster       FULL    naive 0.0733 0.0067
+   50km    site         SR adjusted 0.1070 0.0098
+   50km    site         SR corezone 0.0940 0.0092
+   50km    site         SR    naive 0.0470 0.0067
+   50km    site         CR adjusted 0.1190 0.0102
+   50km    site         CR corezone 0.0980 0.0094
+   50km    site         CR    naive 0.0540 0.0071
+   50km    site        CRR adjusted 0.1620 0.0117
+   50km    site        CRR corezone 0.1180 0.0102
+   50km    site        CRR    naive 0.0630 0.0077
+   50km cluster SR-cluster corezone 0.0731 0.0069
+   50km cluster SR-cluster    naive 0.0640 0.0063
+   50km cluster      SR-K8 corezone 0.0538 0.0063
+   50km cluster      SR-K8    naive 0.0620 0.0062
+   50km cluster SR-FULLmix corezone 0.0612 0.0066
+   50km cluster SR-FULLmix    naive 0.0653 0.0064
+   50km cluster   SR-Spec8 corezone 0.0579 0.0067
+   50km cluster   SR-Spec8    naive 0.0573 0.0060
+   50km cluster CR-cluster corezone 0.0538 0.0063
+   50km cluster CR-cluster    naive 0.0647 0.0064
+   50km cluster CC-cluster corezone 0.0642 0.0076
+   50km cluster CC-cluster    naive 0.0633 0.0063
+   50km cluster       TRIM corezone 0.0654 0.0068
+   50km cluster       TRIM    naive 0.0727 0.0067
+   50km cluster       CORE corezone 0.0627 0.0063
+   50km cluster       CORE    naive 0.0607 0.0062
+   50km cluster       FULL corezone 0.0767 0.0069
+   50km cluster       FULL    naive 0.0600 0.0061
+
+== E. Deposited cluster two-stage Type I with NO between-site variance at all (tau = 0), c = 0, no effect
+       pool estimator reject_cl n_cl
+ SR-cluster     naive    0.0773 1500
+ CR-cluster     naive    0.0540 1500
+ CC-cluster     naive    0.0447 1500
+       TRIM     naive    0.0593 1500
+       CORE     naive    0.0600 1500
+       FULL     naive    0.0687 1500
+      SR-K8     naive    0.0527 1500
+ SR-FULLmix     naive    0.0567 1500
+   SR-Spec8     naive    0.0640 1500
+ SR-cluster  corezone    0.0699 1417
+ CR-cluster  corezone    0.0698 1275
+ CC-cluster  corezone    0.0752 1011
+       TRIM  corezone    0.0802 1284
+       CORE  corezone    0.0667 1500
+       FULL  corezone    0.0807 1500
+      SR-K8  corezone    0.0501 1317
+ SR-FULLmix  corezone    0.0768 1302
+   SR-Spec8  corezone    0.0542 1274
+range 0.0447 to 0.0807
+
+== F. Site adjusted analysis, c = 0.35, effect log 0.5
+ struct unit design    bias   rmse        sd cover reject
+   none site     SR  0.0152 0.3400 0.3396601 0.944  0.572
+   none site     CR  0.0120 0.3381 0.3378870 0.945  0.575
+   none site    CRR  0.0128 0.2790 0.2787062 0.932  0.734
+   10km site     SR  0.0028 0.4032 0.4031903 0.883  0.573
+   10km site     CR -0.0087 0.3950 0.3949042 0.891  0.572
+   10km site    CRR  0.0119 0.3237 0.3234812 0.872  0.706
+   50km site     SR -0.0297 0.4379 0.4368917 0.854  0.607
+   50km site     CR  0.0284 0.4311 0.4301635 0.850  0.564
+   50km site    CRR  0.0107 0.3863 0.3861518 0.813  0.723
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+Warning message:
+In eval(parse(text = readLines(file)[lines]), e) :
+  NAs introduced by coercion
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+Warning message:
+In eval(parse(text = readLines(file)[lines]), e) :
+  NAs introduced by coercion
+
+== G. Are the site rows and cluster rows built on the same 57 sites, counts, baselines and strata?
+max |lat diff| 0.00e+00, max |lon diff| 0.00e+00, max |N diff| 0, max |p0 diff| 1.11e-16
+site-script strata:
+ 1  2 
+28 29 
+cluster-script strata (county):
+ 1  3 
+28 29 
+cross-table, same site order:
+           cluster_script
+site_script  1  3
+          1 28  0
+          2  0 29
+
+== H. Noise-free naive bias at c = 0.35 by design (deterministic; compare with the simulated bias in A, structure 'none')
+site SR   (2000 allocations): mean exposure 0.570 | noise-free bias, site-level least squares 0.278
+site CR   (1500 allocations): mean exposure 0.576 | noise-free bias, site-level least squares 0.281
+site CRR  (  40 allocations): mean exposure 0.511 | noise-free bias, site-level least squares 0.235
+       pool   n expo_site_equal expo_cluster_equal bias_two_stage bias_two_stage_size_weighted bias_site_level_ols_same_allocations
+ SR-cluster 331           0.230              0.262          0.147                        0.154                                0.115
+ CR-cluster  40           0.236              0.254          0.144                        0.148                                0.115
+ CC-cluster  40           0.189              0.226          0.133                        0.140                                0.095
+       TRIM  40           0.237              0.252          0.138                        0.142                                0.113
+       CORE  40           0.243              0.263          0.136                        0.128                                0.106
+       FULL  40           0.214              0.239          0.113                        0.127                                0.084
+      SR-K8 132           0.195              0.228          0.130                        0.150                                0.096
+ SR-FULLmix 181           0.198              0.230          0.131                        0.149                                0.098
+   SR-Spec8  36           0.197              0.234          0.135                        0.141                                0.098
+
+== I. Each partition on its own (the panel of algorithms): allocations, clusters, noise-free naive bias, mean exposure
+   partition allocations  K smallest_cluster largest_cluster expo_site_equal bias_two_stage bias_size_weighted
+     CLARA 8          36  8                2              15           0.207          0.125              0.149
+   Kmeans 12          49 12                2              11           0.222          0.141              0.145
+   Kmeans 16          50 16                2               9           0.259          0.153              0.143
+    Kmeans 8          31  8                2              15           0.190          0.131              0.157
+ Spectral 12          50 12                2               9           0.249          0.154              0.161
+ Spectral 16          50 16                2               9           0.283          0.184              0.176
+  Spectral 8          36  8                2              15           0.197          0.135              0.141
+      Ward 8          29  8                2              15           0.182          0.127              0.156
+methods in the full candidate file before de-duplication:
+          
+            8 12 16
+  CLARA    36  0  0
+  Kmeans   36 50 50
+  Spectral 36 50 50
+  Ward     36  0  0
+
+== J. Contamination strength above which clusters beat sites on RMSE (rough: bias taken as proportional to c, variance from the c = 0 cells)
+10km: sites SR  vs clusters SR-cluster  SD 0.132 vs 0.165  -> clusters ahead on RMSE above c = 0.14
+10km: sites SR  vs clusters SR-K8       SD 0.132 vs 0.179  -> clusters ahead on RMSE above c = 0.17
+10km: sites SR  vs clusters FULL        SD 0.132 vs 0.171  -> clusters ahead on RMSE above c = 0.15
+10km: sites CRR vs clusters SR-cluster  SD 0.132 vs 0.165  -> clusters ahead on RMSE above c = 0.18
+10km: sites CRR vs clusters SR-K8       SD 0.132 vs 0.179  -> clusters ahead on RMSE above c = 0.22
+10km: sites CRR vs clusters FULL        SD 0.132 vs 0.171  -> clusters ahead on RMSE above c = 0.19
+50km: sites SR  vs clusters SR-cluster  SD 0.125 vs 0.181  -> clusters ahead on RMSE above c = 0.19
+50km: sites SR  vs clusters SR-K8       SD 0.125 vs 0.193  -> clusters ahead on RMSE above c = 0.20
+50km: sites SR  vs clusters FULL        SD 0.125 vs 0.196  -> clusters ahead on RMSE above c = 0.20
+50km: sites CRR vs clusters SR-cluster  SD 0.123 vs 0.181  -> clusters ahead on RMSE above c = 0.27
+50km: sites CRR vs clusters SR-K8       SD 0.123 vs 0.193  -> clusters ahead on RMSE above c = 0.28
+50km: sites CRR vs clusters FULL        SD 0.123 vs 0.196  -> clusters ahead on RMSE above c = 0.27
+
+== K. Replicates in which each analysis returned a result (of 1,000 site, 1,500 cluster): smallest count by structure and analysis
+ struct    unit      est nrep
+   none    site adjusted 1000
+   10km    site adjusted 1000
+   50km    site adjusted 1000
+   none cluster corezone 1002
+   10km cluster corezone 1010
+   50km cluster corezone  998
+   none    site corezone 1000
+   10km    site corezone 1000
+   50km    site corezone 1000
+   none cluster    naive 1500
+   10km cluster    naive 1500
+   50km cluster    naive 1500
+   none    site    naive 1000
+   10km    site    naive 1000
+   50km    site    naive 1000
+cluster boundary-censored cells below 1,500:
+ struct     design   delta    c nrep
+   50km CC-cluster -0.6931 0.00  998
+   none CC-cluster -0.6931 0.35 1002
+   50km CC-cluster -0.6931 0.35 1006
+   50km CC-cluster  0.0000 0.35 1008
+   10km CC-cluster -0.6931 0.00 1010
+   10km CC-cluster -0.6931 0.35 1010
+   10km CC-cluster  0.0000 0.35 1013
+   none CC-cluster -0.6931 0.50 1015
+   none CC-cluster  0.0000 0.50 1018
+   50km CC-cluster  0.0000 0.00 1028
+   none CC-cluster  0.0000 0.35 1033
+   10km CC-cluster  0.0000 0.00 1044
+84 cells in all
+
+== L. Cluster two-stage estimate with NO contamination (c = 0), effect log 0.5: is it unbiased before any contamination?
+ struct     design      est   bias   mcse_bias
+   10km SR-cluster corezone 0.0250 0.005757790
+   10km      SR-K8 corezone 0.0321 0.006557223
+   10km SR-FULLmix corezone 0.0369 0.006070350
+   10km   SR-Spec8 corezone 0.0373 0.006329056
+   10km CR-cluster corezone 0.0480 0.006024463
+   10km CC-cluster corezone 0.0274 0.007172928
+   10km       TRIM corezone 0.0353 0.006127899
+   10km       CORE corezone 0.0398 0.005465841
+   10km       FULL corezone 0.0303 0.006035252
+   10km SR-cluster    naive 0.0261 0.004206645
+   10km      SR-K8    naive 0.0218 0.004595160
+   10km SR-FULLmix    naive 0.0173 0.004519699
+   10km   SR-Spec8    naive 0.0201 0.004277975
+   10km CR-cluster    naive 0.0253 0.004384883
+   10km CC-cluster    naive 0.0258 0.004369882
+   10km       TRIM    naive 0.0265 0.004338338
+   10km       CORE    naive 0.0216 0.004257474
+   10km       FULL    naive 0.0116 0.004410206
+   50km SR-cluster corezone 0.0389 0.006197129
+   50km      SR-K8 corezone 0.0294 0.006700929
+   50km SR-FULLmix corezone 0.0331 0.006465860
+   50km   SR-Spec8 corezone 0.0370 0.006743830
+   50km CR-cluster corezone 0.0593 0.006772548
+   50km CC-cluster corezone 0.0139 0.007777724
+   50km       TRIM corezone 0.0419 0.006482110
+   50km       CORE corezone 0.0304 0.005636311
+   50km       FULL corezone 0.0144 0.006193369
+   50km SR-cluster    naive 0.0249 0.004618539
+   50km      SR-K8    naive 0.0189 0.004946314
+   50km SR-FULLmix    naive 0.0298 0.005135054
+   50km   SR-Spec8    naive 0.0123 0.004825626
+   50km CR-cluster    naive 0.0240 0.004900319
+   50km CC-cluster    naive 0.0274 0.004930156
+   50km       TRIM    naive 0.0276 0.004942456
+   50km       CORE    naive 0.0195 0.004513724
+   50km       FULL    naive 0.0223 0.005025238
+deposited, no between-site variance, c = 0, effect log 0.5:
+       pool estimator bias_cl rmse_cl n_cl
+ SR-cluster     naive  0.0213  0.0774 1500
+ CR-cluster     naive  0.0245  0.0771 1500
+ CC-cluster     naive  0.0175  0.0753 1500
+       TRIM     naive  0.0193  0.0777 1500
+       CORE     naive  0.0221  0.0749 1500
+       FULL     naive  0.0188  0.0784 1500
+      SR-K8     naive  0.0206  0.0783 1500
+ SR-FULLmix     naive  0.0221  0.0804 1500
+   SR-Spec8     naive  0.0246  0.0800 1500
+ SR-cluster  corezone  0.0366  0.1105 1419
+ CR-cluster  corezone  0.0477  0.1127 1281
+ CC-cluster  corezone  0.0225  0.0998  998
+       TRIM  corezone  0.0358  0.1064 1262
+       CORE  corezone  0.0405  0.1083 1500
+       FULL  corezone  0.0319  0.1071 1500
+      SR-K8  corezone  0.0294  0.1015 1308
+ SR-FULLmix  corezone  0.0351  0.1076 1304
+   SR-Spec8  corezone  0.0350  0.1053 1247
+
+== M. Can the gravity mass change the ladder? Noise-free naive bias at c = 0.35 with the mass replaced (equal masses; the examined counts shuffled among sites, 20 times)
+   Site rows: site-level least squares. Cluster rows: two-stage. Cluster designs are unchanged (built from coordinates; FULL keeps its deposited selection).
+                   SR CRR_deposited_choice CRR_rechosen clusters_all clusters_K8 clusters_FULL
+examined_counts 0.276                0.235        0.235        0.147       0.130         0.113
+equal_masses    0.279                0.241        0.241        0.134       0.119         0.090
+shuffled_mean   0.276                0.241        0.240        0.152       0.134         0.108
+shuffled_min    0.270                0.229        0.221        0.138       0.121         0.079
+shuffled_max    0.281                0.254        0.263        0.164       0.147         0.123
+shuffles in which every cluster row stays below the re-chosen two-criterion site row: 20 of 20; smallest gap 0.064

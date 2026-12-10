@@ -1,0 +1,18 @@
+Written 2026-12-02 18:01 EST, before af2_numbers.R first ran.
+
+Claim to test: the two-stage analysis is biased toward no effect without contamination because its first stage
+regresses the site logits on stratum and baseline without the arm. On noise-free logits (u = 0, c = 0, effect delta),
+the first-stage residuals are delta * (a - Pa), where Pa is the fit of the arm indicator on stratum and baseline. The
+two-stage estimate is then delta * (1 - D), where D is the treated-minus-control difference of the cluster means of Pa.
+D tends to be positive, because the fit of a on baseline carries the sign of the arm difference in baseline, so the
+product does not cancel over allocations.
+
+Predictions:
+1. For each of the nine cluster pools, the noise-free two-stage estimate equals delta * (1 - D) to within 1e-10.
+2. For each pool, the mean of D over the pool is positive, and the noise-free two-stage bias at c = 0 is positive
+   (toward no effect), between 0.010 and 0.035.
+3. The noise-free bias agrees with the simulated two-stage bias at c = 0 with independent variance (step 4 files)
+   to within 0.010 in every pool.
+4. Noise-free cluster ANCOVA at c = 0 has zero bias (largest absolute value below 1e-10) in every pool.
+If 1 or 4 fails, the derivation or the code is wrong: stop and look. If 2 or 3 fails, the mechanism is not the whole
+story, and Additional file 2 states only what the runs show.

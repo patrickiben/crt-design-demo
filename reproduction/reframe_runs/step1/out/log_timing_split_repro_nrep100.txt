@@ -1,0 +1,22 @@
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+8 cells x 100 replicates on 8 cores
+cell 6 of 8 done (CC-cluster corezone delta=-0.693 c=0.35) at 3 s
+cell 5 of 8 done (SR-cluster corezone delta=-0.693 c=0.35) at 3 s
+cell 1 of 8 done (SR-cluster naive delta=-0.693 c=0.35) at 3 s
+cell 8 of 8 done (SR-K8 corezone delta=-0.693 c=0.35) at 3 s
+cell 2 of 8 done (CC-cluster naive delta=-0.693 c=0.35) at 3 s
+cell 3 of 8 done (FULL naive delta=-0.693 c=0.35) at 3 s
+cell 4 of 8 done (SR-K8 naive delta=-0.693 c=0.35) at 3 s
+cell 7 of 8 done (FULL corezone delta=-0.693 c=0.35) at 4 s
+       pool size n_K8 n_K12 n_K16
+ SR-cluster  331  132    99   100
+ CR-cluster   40   26     8     6
+ CC-cluster   40   32     6     2
+       TRIM   40   24    11     5
+       CORE   40   16    20     4
+       FULL   40   37     3     0
+      SR-K8  132  132     0     0
+ SR-FULLmix  181  132    49     0
+   SR-Spec8   36   36     0     0
+wrote step1_icc_objectives_split_repro_nrep100.csv after 4 s

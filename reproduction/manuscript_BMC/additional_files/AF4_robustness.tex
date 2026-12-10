@@ -1,0 +1,292 @@
+% Additional file 4 of the BMC Medical Research Methodology version (draft), 2026-12-02.
+% Tables 4.1 to 4.10 are input from ../../reframe_runs/additional_files_numbers/out/, written by af4_numbers.R; no table number is typed here.
+% The numbers in the text are those of out/af4_numbers_output.txt, out/af4_tilt_output.txt, and the deposited files named in Section 9.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hangindent=1em}p{#1}}
+\newcommand{\twoline}[2]{\begin{tabular}[b]{@{}c@{}}#1\\#2\end{tabular}}
+\usepackage[tableposition=top,skip=6pt]{caption}
+\usepackage[nohyphen]{underscore}
+\renewcommand{\thetable}{4.\arabic{table}}
+\renewcommand{\theequation}{4.\arabic{equation}}
+\makeatletter % the primitive input, so that \bottomrule can follow the rows inside a tabular
+\newcommand{\tablerows}[1]{\@@input ../../reframe_runs/additional_files_numbers/out/af4_table_4_#1.tex }
+\makeatother
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Additional file 4: Robustness}\\[6pt]
+Supplement to ``Comparing design and analysis strategies for contamination control in spatial cluster randomized trials: a simulation study using archived Ugandan survey coordinates''\\[4pt]
+Patrick Iben
+\end{center}
+
+\noindent The main text simulated between-site variance and analyzed each design at the unit it randomized. The deposited code also ran every design with no between-site variance ($\sigma=0$), analyzed by binomial regression, and ran its robustness checks in that setting. This file reports those runs: the site designs on the survey geography (Section~2); the cluster pools (Section~3); the analysis adjusted for exposure on whole clusters with between-cluster variance (Section~4); kernels that the designs did not assume (Section~5); the fraction of sites excluded, the pool size, and the candidate set (Section~6); the geographies of Yemen and Louisiana (Section~7); and the gravity mass (Section~8). Section~1 describes the analysis and how the arm-label tilt was removed from these runs, and Section~9 names the file that produced each number. This file gives both the simulated values and the values with the tilt removed; the main text quotes the bias with the tilt removed.
+
+% ----------------------------------------------------------------------------------------------
+\section{The analysis without between-site variance, and the tilt}
+\paragraph{The analysis.} In these runs, the number infected at each site was binomial with no between-site variance, so the only variation between replicates came from the allocation drawn from the pool and from binomial sampling. Each replicate was analyzed by logistic regression of the site counts $(y_i,N_i-y_i)$ on arm, stratum (when both strata remained), and $b_i$, with a Wald interval. Its three forms were those of the main text: unadjusted; with sites above the 70th percentile of $s_i$ excluded; and adjusted for exposure, with $s_i$, its interaction with arm, and $s_i(\bar b_i-b_i)$ added. Whole clusters were analyzed by the same regression on their sites. The analysis weighted each site by its examined count, while the main site regression weighted sites equally and the main cluster analysis of covariance (ANCOVA) weighted cluster means equally. Section~4 examines coverage and rejection when between-cluster and between-site variance are present.
+
+\paragraph{Rejection with a zero target effect.} The tables report rejection at the 0.05 level when $\delta=0$ at the same contamination strength as the other columns, as the deposited files did. With $c>0$ and a zero target effect, the blend still moved each site's log odds toward the baseline of its cross-arm neighbors, $\eta_i=b_i+c\,s_i(\bar b_i-b_i)$, so assignment could change outcomes even when the target effect was zero. At $c>0$, the rejection rate describes tests of a zero target effect under this mechanism. At $c=0$, the outcomes in these zero-between-site-variance runs can be drawn before randomization and held fixed under every assignment, so rejection measures sharp-null Type I error (Sections~3 and~7).
+
+\paragraph{Removing the tilt.} As in the main text, each pool's noise-free bias with a zero target effect was subtracted from its simulated bias. For the binomial analysis, the noise-free bias was the logistic regression fitted to the expected proportions $\operatorname{expit}(\eta_i)$ with weights $N_i$, with no between-site variance and no binomial sampling, for every allocation of the pool, averaged over the allocations. The original setup and seed regenerated the pools. Mean leakage and covariate imbalance agreed to the reported precision wherever the deposit supplied these diagnostics. Three checks were made.
+\begin{itemize}
+\item The noise-free bias with an effect ($\delta=\log 0.5$) differed from the simulated bias by at most 0.0202 across the unadjusted analysis and the analysis with the most exposed sites excluded, and by at most 0.0184 at $c\le 0.5$. By run, the largest differences were 0.020 for the main site pools (at $c=0.7$), 0.015 for the pools of the sensitivity run, 0.008 for the eight candidate sets, 0.004 for the cluster pools, 0.009 in Yemen, and 0.018 in Louisiana. The binomial fit is nonlinear in $\eta$, so its noise-free value only approximates the expected fitted estimate. The exact arm-label identity in Additional file~1 applies to least squares on the latent logits. It is approximate for empirical logits calculated from finite binomial counts.
+\item The analysis adjusted for exposure recovered $\delta$ to numerical precision in the noise-free calculation whenever the contamination was generated by the kernel it assumed (largest absolute bias $8.7\times10^{-16}$), so its rows under the assumed kernel needed no removal.
+\item Because the analysis is not linear, subtraction did not give the fair-coin bias exactly. Computed directly, as the mean over each allocation and its arm-swapped complement, the two differed by at most 0.005 in the unadjusted analyses and those with the most exposed sites excluded, and by at most 0.008 in all rows.
+\end{itemize}
+Most deposited summaries round simulated values to three decimals. The tilt-corrected table values subtract the noise-free tilt from the archived bias, so their last digit can differ from a correction applied before rounding. Rankings compare these point estimates. The tables report coverage, power, and rejection from the simulations. Monte Carlo standard errors (MCSEs) use the successful fits recovered by rerunning the original programs. For bias we used the standard deviation of the estimates divided by the square root of that count. For coverage and rejection we used the binomial MCSE. The captions give the maximum MCSEs to four decimal places. Differences in MCSE units use the unrounded bias estimates and combine the two empirical variances, treating draws from different designs as independent \citep{morris2019simulation}.
+
+% ----------------------------------------------------------------------------------------------
+\section{Site designs on the survey geography}
+Table~4.1 gives four site designs at $c=0.35$: simple randomization; selection for balance (the best quartile of the 6,000 candidates by covariate imbalance); selection for balance and low exposure (the top 40 by the sum of the ranks on imbalance and on cross-arm leakage); and selection for low cross-arm flux alone (the top 40 by cross-arm gravity flux, labeled leakage in the deposited files). The mean cross-arm leakage of the four pools was $3.89\times10^6$, $4.10\times10^6$, $5.32\times10^5$, and $3.67\times10^4$, and their mean covariate imbalance was 0.422, 0.159, 0.090, and 0.496. Selection for balance raised the leakage a little.
+
+With the tilts removed, the unadjusted bias was 0.286 under simple randomization, 0.2725 under selection for balance, 0.186 under selection for balance and low exposure, and 0.175 under selection for low cross-arm flux alone. As simulated, the last two were 0.164 and 0.198, so selection for low cross-arm flux alone appeared to do worse than the combined selection. That order came from the two pools' tilts, $-0.022$ and 0.023: with them removed, selection for low cross-arm flux alone had the lower bias, by 0.011 (2.3 Monte Carlo standard errors). With the most exposed sites excluded, it was again the lower, 0.106 against 0.135. Rejection with a zero target effect was 0.414 to 0.707 in the unadjusted analysis and 0.045 to 0.058 in the analysis adjusted for exposure. The analysis adjusted for exposure had bias $-0.001$ to 0.005 and coverage 0.944 to 0.963, and its root-mean-square error (RMSE) fell from 0.149 under simple randomization to 0.091 under selection for low cross-arm flux alone.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Site designs on the survey geography with no between-site variance, binomial analysis, $c=0.35$, $\delta=\log 0.5$ (1,000 replicates per cell). Bias: as simulated, and with the pool's arm-label tilt removed (Section~1). Rejection with a zero target effect: at the 0.05 level when $\delta=0$ at the same $c$, with the original arm labels (Section~1). Maximum MCSEs: bias 0.0074, coverage 0.0158.}
+\begin{tabular}{@{}L{1.2in}L{1.4in}rrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Bias} & & & & \\
+\cmidrule(lr){3-4}
+Analysis & Design & Simulated & \twoline{Tilt}{removed} & RMSE & Coverage & \twoline{Rejection,}{zero target} & Power\\
+\midrule
+\tablerows{1}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across contamination strengths (Table~4.2), selection for balance and low exposure had the lower unadjusted bias at every $c>0$, with or without the tilt removed. With it removed, its bias was 0.108, 0.186, 0.278, and 0.385 at $c=0.2$, 0.35, 0.5, and 0.7, against 0.152, 0.286, 0.405, and 0.5375 under simple randomization; removing the tilt narrowed the gap between the two designs at every strength. Coverage fell below 0.5 by $c=0.2$ under both designs, and at $c\ge 0.5$, it was lower under the combined selection (0.092 and 0.066 against 0.126 and 0.097).
+
+\begin{table}[htbp]\centering\small
+\caption{Unadjusted analysis of simple randomization (SR) and of selection for balance and low exposure (combined) across contamination strength $c$, survey geography, no between-site variance, binomial analysis, $\delta=\log 0.5$ (1,000 replicates per cell). At $c=0$, the tilt is zero.}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Bias, SR} & \multicolumn{2}{c}{Bias, combined} & \multicolumn{2}{c}{Coverage}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+$c$ & Simulated & Tilt removed & Simulated & Tilt removed & SR & Combined\\
+\midrule
+\tablerows{2}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------------------------
+\section{Whole clusters without between-cluster variance}
+Table~4.3 gives the six cluster pools of the deposited comparison of objectives, drawn from the 331 candidate allocations of whole clusters (Additional file~2). At $c=0$, coverage was 0.935 to 0.955 and rejection with a zero target effect 0.033 to 0.065 over the six pools and three analyses. As simulated, the composite pool had the lowest unadjusted bias at every $c>0$ (0.052, 0.089, and 0.132 at $c=0.2$, 0.35, and 0.5). Its tilt was $-0.010$ at $c=0.35$. With the tilts removed, its lead over uniform randomization shrank to 0.099 against 0.104 at $c=0.35$ (1.5 Monte Carlo standard errors), and the top 40 by leakage had the lowest unadjusted bias at every $c>0$ (0.052, 0.093, and 0.137). As under the cluster analysis of covariance of the main text (Additional file~1), most of the composite pool's lead came from its arm labels.
+
+With the most exposed sites excluded and the tilts removed, the bias was 0.015 to 0.024 at $c=0.2$, 0.022 to 0.041 at $c=0.35$, and 0.0285 to 0.058 at $c=0.5$, with coverage 0.811 to 0.939. The analysis adjusted for exposure had RMSE 0.076 to 0.102 and coverage 0.943 to 0.959 at every $c>0$. In the noise-free calculation for the analysis with the most exposed sites excluded, allocations whose retained sites all fell in one arm gave no estimate and were left out of the pool mean: six of the 331 allocations of uniform randomization; six, four, and six of the 40 in the top 40 by balance, by leakage, and by both; and none in the two composite pools.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Cluster pools with no between-site variance, binomial analysis of the sites, $\delta=\log 0.5$ (1,500 attempts per cell, with 1,244 to 1,500 successful fits for the nonzero effect and 1,255 to 1,500 for the zero target effect). Pools: uniform over all 331 candidate allocations; the top 40 by Population Balance, by Mobility Network Leakage, and by the two combined; the top 40 by the composite without its three topological metrics; and the top 40 by the composite (Additional file~2). Rejection: with a zero target effect at the same $c$. At $c=0$, the tilt is zero. Maximum MCSEs at $c>0$: bias 0.0031, coverage 0.0129. Sim., simulated; Cov., coverage; Rej., rejection.}
+\begin{tabular}{@{}L{1.3in}rrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Unadjusted} & \multicolumn{4}{c}{Most exposed excluded} & \multicolumn{3}{c}{Adjusted for exposure}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-12}
+ & \multicolumn{2}{c}{Bias} & & & \multicolumn{2}{c}{Bias} & & & & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){6-7}
+Pool & Sim. & \twoline{Tilt}{removed} & Cov. & Rej. & Sim. & \twoline{Tilt}{removed} & Cov. & Rej. & RMSE & Cov. & Rej.\\
+\midrule
+\tablerows{3}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------------------------
+\section{The analysis adjusted for exposure on whole clusters with between-cluster variance}
+The main text did not analyze cluster designs with the exposure terms. Table~4.4 summarizes the two exposure-adjusted models evaluated on whole clusters with between-cluster variance. The latent intracluster correlation coefficient (ICC) of 0, 0.02, or 0.05 was split equally between a cluster intercept and a site intercept added on the latent log-odds scale before the contamination blend, at $c=0$, 0.35, and 0.5, over nine pools. The adjusted analysis was fitted in two forms: the binomial regression of Section~1, and a binomial generalized linear mixed model (GLMM) with cluster and site random intercepts and a Wald interval.
+
+With no between-cluster variance, both forms kept their coverage (0.937 to 0.961). With an ICC of 0.02 or 0.05, the binomial form had coverage 0.274 to 0.564 and rejection with a zero target effect 0.423 to 0.739. The mixed model had coverage 0.745 to 0.857 and rejection with a zero target effect 0.126 to 0.249, which was 0.143 to 0.229 at $c=0$. Both Wald intervals fell below 95\% coverage with positive ICC in these scenarios. The main comparison used a cluster-level analysis without the exposure terms.
+
+\begin{samepage}
+Refitting all 162 scenarios on Linux with the same R and package versions reproduced every entry in Table~4.4 and all recorded fit and test counts. In six scenarios, stored mixed-model bias or RMSE differed between platforms. The largest absolute differences were 0.0001 for bias and 0.0003 for RMSE, both on the log odds scale.\par
+\end{samepage}
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{The analysis adjusted for exposure on whole clusters with between-cluster variance, survey geography, $\delta=\log 0.5$ (deposited run; 1,500 replicates per cell). The latent ICC was split equally between a cluster and a site intercept. Each cell gives the range over nine pools: the six of Table~4.3 and three comparators sampling allocations without using their scores, over all $K=8$ candidates, within partitions drawn in the composite pool's proportions, or within the featured spectral $K=8$ partition. Binomial: the binomial regression of Section~1. GLMM: cluster and site random intercepts, Wald interval. Rejection: with a zero target effect, at the same $c$.}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Binomial} & \multicolumn{3}{c}{GLMM}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+ICC & $c$ & RMSE & Coverage & Rejection & RMSE & Coverage & Rejection\\
+\midrule
+\tablerows{4}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------------------------
+\section{Kernels that the designs did not assume}
+The deposited sensitivity run drew its own candidate set (seed 20260906). The designs and the analysis adjusted for exposure assumed the kernel $N_iN_jd_{ij}^{-2}$, while the contamination was generated by $N_iN_j$ times $d_{ij}^{-1}$, $d_{ij}^{-3}$, or $\exp(-d_{ij}/10~\mathrm{km})$, each with its own $\kappa_i$, half its row sum (Additional file~1, Section~2). The tilt of each pool was computed under the generating kernel (Table~4.5).
+
+With the tilts removed, the unadjusted bias under the three kernels that were not assumed was 0.180 to 0.243 under selection for balance and low exposure, 0.2495 to 0.285 under simple randomization, and 0.266 to 0.304 under selection for balance. As simulated, it was 0.170 to 0.223, 0.250 to 0.284, and 0.281 to 0.315. The combined selection stayed the lowest under every kernel, with or without the exposed sites excluded. Selection for balance stayed above simple randomization except under exponential decay, where their estimated biases differed by 0.1 Monte Carlo standard errors (0.286 against 0.285).
+
+The analysis adjusted for exposure lost its coverage once its kernel was wrong: 0.726 to 0.752 under $d^{-1}$, 0.884 to 0.894 under $d^{-3}$, and 0.510 to 0.729 under exponential decay. With the tilts removed, its bias was 0.121 to 0.1455 under $d^{-1}$ and $-0.073$ to $-0.047$ under $d^{-3}$. Under exponential decay, its simulated bias under the combined selection was small (0.005), but that pool's noise-free bias with a zero target effect was $-0.094$; with it removed, the bias was 0.099, against 0.055 under simple randomization and 0.0545 under selection for balance.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{Kernels that the designs and analyses did not assume, survey geography (sensitivity run, its own candidate set), no between-site variance, binomial analysis, $c=0.35$, $\delta=\log 0.5$ (1,000 replicates per cell). The designs and the analysis adjusted for exposure assumed $N_iN_jd_{ij}^{-2}$; the contamination was generated by $N_iN_j$ times the kernel in the first column. Tilt removed: with the noise-free bias with a zero target effect under the generating kernel subtracted. Maximum MCSEs: bias 0.0085, coverage 0.0158. Sim., simulated; Cov., coverage.}
+\begin{tabular}{@{}L{0.85in}L{0.95in}rrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Unadjusted} & \multicolumn{3}{c}{Most exposed excluded} & \multicolumn{4}{c}{Adjusted for exposure}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-12}
+Kernel & Design & Sim. & \twoline{Tilt}{removed} & Cov. & Sim. & \twoline{Tilt}{removed} & Cov. & Sim. & \twoline{Tilt}{removed} & RMSE & Cov.\\
+\midrule
+\tablerows{5}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------------------------
+\section{Fraction excluded, pool size, and candidate set}
+When 20, 30, or 40\% of the sites were excluded (Table~4.6a), the combined selection kept the lowest bias with the tilts removed (0.161, 0.143, and 0.128, against 0.185 to 0.238 under the other two designs), and its coverage was 0.287, 0.348, and 0.481.
+
+In the sensitivity candidate set, the top 10, 20, 40, and 80 allocations by the combined rank had mean leakage $2.22\times10^5$, $4.70\times10^5$, $5.65\times10^5$, and $6.66\times10^5$ and mean imbalance 0.049, 0.064, 0.086, and 0.107 (Table~4.6b). As simulated, the unadjusted bias rose with the pool size, from 0.154 to 0.220. With the tilts removed, it rose only from 0.189 to 0.221, so about half of the apparent gain from a smaller pool came from the tilts of the smaller pools. With the most exposed sites excluded, the bias with the tilts removed rose from 0.128 to 0.157. The analysis adjusted for exposure had RMSE 0.093 to 0.103 and coverage 0.945 to 0.953 at every size.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Fraction of sites excluded (a) and pool size (b), survey geography, sensitivity candidate set, no between-site variance, binomial analysis, $c=0.35$, $\delta=\log 0.5$ (1,000 replicates per cell). (a) The analysis with the most exposed sites excluded, dropping 20, 30, or 40\% of the sites (30\% in the other tables). (b) The top 10, 20, 40, or 80 allocations by the sum of the ranks on imbalance and leakage. Leakage: the pool's mean cross-arm leakage; imbalance: its mean covariate imbalance. Maximum MCSEs: bias 0.0049, coverage 0.0158. Sim., simulated; Cov., coverage.}
+\textbf{(a)}\par\smallskip
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Simple randomization} & \multicolumn{3}{c}{Balance} & \multicolumn{3}{c}{Balance and low exposure}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Excluded & Sim. & \twoline{Tilt}{removed} & Cov. & Sim. & \twoline{Tilt}{removed} & Cov. & Sim. & \twoline{Tilt}{removed} & Cov.\\
+\midrule
+\tablerows{6a}
+\bottomrule
+\end{tabular}
+
+\bigskip
+\textbf{(b)}\par\smallskip
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Unadjusted} & \multicolumn{3}{c}{Most exposed excluded} & \multicolumn{2}{c}{Adjusted}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-11}
+Pool & \twoline{Leakage}{($\times10^3$)} & Imbalance & Sim. & \twoline{Tilt}{removed} & Cov. & Sim. & \twoline{Tilt}{removed} & Cov. & RMSE & Cov.\\
+\midrule
+\tablerows{6b}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across eight candidate sets (Table~4.7), each drawn from its own seed, the combined selection's unadjusted bias was 0.167 to 0.221 as simulated and 0.179 to 0.208 with the tilts removed, against 0.268 to 0.284 and 0.270 to 0.285 under simple randomization. With the most exposed sites excluded, its bias with the tilts removed was 0.135 to 0.146. The candidate set of the main runs (seed 20260610) gave the lowest value, 0.135, and the lowest simulated value (0.113). Across the eight candidate sets, coverage with the most exposed sites excluded ranged from 0.283 to 0.479 for the combined selection (mean 0.380). The analysis adjusted for exposure had bias $-0.007$ to 0.005 and coverage 0.929 to 0.970 under both designs.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Eight candidate sets, survey geography, no between-site variance, binomial analysis, $c=0.35$, $\delta=\log 0.5$ (1,000 replicates per cell and seed). Each seed (20260610, the candidate set of Tables~4.1 and~4.2, and 101, 202, 303, 404, 505, 606, and 707) drew its own 6,000 candidate allocations. The seed-20260610 run regenerated the same candidate pool as Table~4.1 (identical mean leakage and covariate imbalance) but evaluated it on fresh outcome draws (\texttt{PROPOSED\_pool\_seed\_stability\_MAP.csv} rather than \texttt{PROPOSED\_oc\_results\_MAP.csv}), so its entries differ from Table~4.1 by Monte Carlo variation. Smallest, mean, and largest over the eight seeds; RMSE and rejection with a zero target effect are means. Maximum MCSEs: bias 0.0077, coverage 0.0158.}
+\begin{tabular}{@{}L{1.35in}rrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Bias, simulated} & \multicolumn{3}{c}{Bias, tilt removed} & \multicolumn{3}{c}{Coverage} & & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Design and analysis & Min. & Mean & Max. & Min. & Mean & Max. & Min. & Mean & Max. & RMSE & \twoline{Rejection,}{zero target}\\
+\midrule
+\tablerows{7}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------------------------
+\section{Yemen and Louisiana}
+\paragraph{Yemen.} The units were the 20 governorates with centroid coordinates, with their cumulative suspected cholera cases and attack rates per 1,000 at the last date in the archived surveillance data, 18 February 2018, from surveillance reported by the World Health Organization and the Yemen Ministry of Public Health and Population through the Humanitarian Data Exchange \citep{hdx_yemen_cholera}; the outbreak was analyzed by \citet{camacho2018cholera}. Two reporting units without a governorate code or centroid, Mukalla (Moklla in the source) and Say'on, held 591 of the 1,063,786 cases and were left out. The baseline risk was the attack rate divided by 1,000, and the gravity mass was the implied population, cases times 1,000 divided by the attack rate, floored at $5\times10^4$. The binomial denominator was a hypothetical survey of 800 people per governorate. The kernel was the gravity kernel at friction exponent two, with distances between centroids floored at 5~km. Two strata, north and south of the median latitude, blocked a pool of 6,000 balanced allocations. Covariate imbalance was the sum, over the standardized baseline risk and the logarithm of the implied population, of the absolute difference in arm means. The designs were those of Table~4.1, and each cell had 1,000 replicates.
+
+\paragraph{Louisiana.} The units were the 64 parishes, with their centroids, the 2019 population estimates of the United States Census Bureau, and their cumulative confirmed cases of coronavirus disease 2019 (COVID-19) to 15 April 2020 from the county time series in the Johns Hopkins University Center for Systems Science and Engineering repository \citep{jhu_csse_repository}, which supported the dashboard described by \citet{dong2020jhu}. The baseline risk was cases divided by population, 0.000146 to 0.0148. The binomial denominator was again 800 people per parish. The kernel was directed: the flux from parish $i$ to parish $j$ was $S_iR_j/d_{ij}^2$, with production mass $S_i$ the baseline risk times the population and attraction mass $R_j$ the population times one minus the baseline risk, and distances floored at 5~km. Each parish's exposure was its cross-arm inflow. Strata and covariate imbalance were as in Yemen. Five designs were compared: simple randomization; selection for balance; selection for balance and low total flux, the cross-arm sum of the symmetric part of the kernel; selection for balance and low net flux, the absolute difference between the flux from treated to control parishes and that from control to treated; and selection for low total flux only. Each cell had 2,500 replicates.
+
+\paragraph{Yemen: results.} Without contamination, over the three designs tested, coverage was 0.938 to 0.959, rejection with a zero target effect 0.041 to 0.059, and the bias of the unadjusted analysis and of the analysis with the most exposed sites excluded $-0.005$ to 0.004. The unadjusted tilts were small (noise-free bias with a zero target effect $-0.001$ to 0.0035). Selection for balance lowered neither the mean cross-arm leakage ($1.79\times10^{11}$ against $1.73\times10^{11}$ under simple randomization) nor the unadjusted bias (0.314 against 0.2975, with the tilts removed). Selection for balance and low exposure lowered both: its leakage was $2.52\times10^{10}$, and its bias, 0.257, was 7.9 Monte Carlo standard errors below that of simple randomization. Selection for low cross-arm flux alone had the lowest leakage, $1.65\times10^{10}$, at a covariate imbalance of 1.573 (against 0.745, 0.291, and 0.173 for the other three designs), and its bias was 0.2675. With the most exposed sites excluded, the bias with the tilts removed was 0.221 under the combined selection, against 0.264 to 0.282 under the other designs, and among the strengths run, its coverage advantage over simple randomization was largest at $c=0.35$ (Table~4.8b). The analysis adjusted for exposure had bias $-0.057$ to 0.007 and coverage 0.942 to 0.963, with RMSE 0.480 to 1.706 on 20 governorates.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Governorates of Yemen, 800 people surveyed per governorate, no between-site variance, binomial analysis, $\delta=\log 0.5$ (1,000 replicates per cell). (a) $c=0.35$; columns as in Table~4.1. Maximum MCSEs: bias 0.0070 for the unadjusted analysis and that with the most exposed sites excluded, and 0.0540 for the analysis adjusted for exposure; coverage 0.0158. (b) Coverage of the analysis with the most exposed sites excluded across contamination strength $c$.}
+\textbf{(a)}\par\smallskip
+\begin{tabular}{@{}L{1.2in}L{1.4in}rrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Bias} & & & & \\
+\cmidrule(lr){3-4}
+Analysis & Design & Simulated & \twoline{Tilt}{removed} & RMSE & Coverage & \twoline{Rejection,}{zero target} & Power\\
+\midrule
+\tablerows{8}
+\bottomrule
+\end{tabular}
+
+\bigskip
+\textbf{(b)}\par\smallskip
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Design & $c=0$ & $c=0.1$ & $c=0.2$ & $c=0.35$ & $c=0.5$\\
+\midrule
+\tablerows{8b}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Louisiana: results.} In the calibration run without contamination, coverage over the four designs tested was 0.946 to 0.958, rejection with a zero target effect 0.041 to 0.055, and the bias of the unadjusted analysis and of the analysis with the most exposed sites excluded $-0.024$ to 0.006. With contamination (Table~4.9), the unadjusted bias with the tilts removed was 0.297 under simple randomization, 0.300 under selection for balance, 0.285 under selection for balance and low total flux, 0.303 under selection for balance and low net flux, and 0.261 under selection for low total flux only. As simulated, it was 0.296, 0.298, 0.272, 0.293, and 0.246. The gain of selection for balance and low total flux over simple randomization thus fell by about half, from 0.024 to 0.012. That gap was 1.9 Monte Carlo standard errors and about the size of the difference between the noise-free and simulated biases for that pool (0.011), so it is not established. Selection for low total flux alone gave the lowest bias, at a covariate imbalance of 0.703 (against 0.368, 0.147, 0.085, and 0.058 for the other four designs).
+
+The objective on net flux did what it targeted. It lowered the net-flux imbalance from $1.04\times10^6$ under simple randomization to $3.95\times10^4$, against $7.00\times10^5$ under the objective on total flux. It left the total cross-arm flux at $6.99\times10^6$, however, against $6.33\times10^6$ under simple randomization and $4.08\times10^6$ under the objective on total flux. Each parish's exposure was its own cross-arm inflow, and a small net flux does not make the inflows small. With the tilts removed, the unadjusted bias under the objective on net flux was 0.303, against 0.285 under the objective on total flux (3.0 Monte Carlo standard errors), and with the most exposed sites excluded, 0.256 against 0.243 (1.6). A design objective on the directed flux did not improve on the symmetric one. With baseline risks this small and 800 people per parish, few events occurred, and the analysis adjusted for exposure had RMSE 1.136 to 1.712 and power 0.083 to 0.101, with bias $-0.059$ to 0.011 and coverage 0.947 to 0.956.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Parishes of Louisiana, 800 people surveyed per parish, directed kernel, no between-site variance, binomial analysis, $\delta=\log 0.5$ (2,500 replicates per cell). (a) $c=0.35$; columns as in Table~4.1. Maximum MCSEs: bias 0.0067 for the unadjusted analysis and that with the most exposed sites excluded, and 0.0342 for the analysis adjusted for exposure; coverage 0.0097. (b) Coverage of the unadjusted analysis across contamination strength $c$. At zero contamination, this sweep used a separate set of simulated trials.}
+\textbf{(a)}\par\smallskip
+\begin{tabular}{@{}L{1.2in}L{1.45in}rrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Bias} & & & & \\
+\cmidrule(lr){3-4}
+Analysis & Design & Simulated & \twoline{Tilt}{removed} & RMSE & Coverage & \twoline{Rejection,}{zero target} & Power\\
+\midrule
+\tablerows{9}
+\bottomrule
+\end{tabular}
+
+\bigskip
+\textbf{(b)}\par\smallskip
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Design & $c=0$ & $c=0.1$ & $c=0.2$ & $c=0.35$ & $c=0.5$\\
+\midrule
+\tablerows{9b}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------------------------
+\section{The gravity mass}
+The main text replaced the gravity mass by equal masses and by 20 shuffles of the examined counts among the sites, chose the combined site design again under each mass, and kept the cluster designs (main text, Methods). Table~4.10 gives the noise-free unadjusted bias of each version at $c=0.35$, under the analyses of the main text. Across the 22 versions, the site rows with the tilts removed were 0.272 to 0.282 under simple randomization and 0.237 to 0.253 under the combined selection chosen again, and the cluster rows under cluster ANCOVA with fair-coin arm labels were 0.080 to 0.134. The smallest gap between the combined site design and the highest of the three cluster rows of the same version was 0.115 (the ninth shuffle). The two-stage analysis, with the arm labels as drawn, was 0.008 to 0.040 above cluster ANCOVA in every cell.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Noise-free unadjusted bias at $c=0.35$ under 22 versions of the gravity mass: the examined counts, equal masses, and 20 random shuffles of the counts among the sites (smallest, mean, and largest over the shuffles, each taken per column). Sites: least squares on the site logits, as in the main text, with each pool's tilt removed; simple randomization used 500 allocations drawn from its pool, and selection for balance and low exposure was chosen again under each mass. Clusters: uniform over all 331 allocations (All), uniform over the allocations at $K=8$, and the composite pool (Comp.), analyzed with the arm labels as drawn, by the two-stage analysis and by cluster ANCOVA, and with the arm labels assigned by a fair coin, by cluster ANCOVA. SR, simple randomization; Combined, selection for balance and low exposure.}
+\begin{tabular}{@{}L{1.05in}rrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Sites} & \multicolumn{3}{c}{Two-stage, as drawn} & \multicolumn{3}{c}{ANCOVA, as drawn} & \multicolumn{3}{c}{ANCOVA, fair coin}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+Mass & SR & Combined & All & $K=8$ & Comp. & All & $K=8$ & Comp. & All & $K=8$ & Comp.\\
+\midrule
+\tablerows{10}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------------------------
+\section{Where the numbers come from}
+{\raggedright Paths are relative to the version 2 package; \texttt{reframe_runs/} holds the files added for the revised paper, and the files carried over from the earlier version 1.2.0 deposit named below are in \texttt{supporting/}.
+\begin{itemize}
+\item Tables~4.1 and~4.2 and the leakage and imbalance of Section~2: \texttt{PROPOSED_oc_results_MAP.csv}, \texttt{PROPOSED_oc_sensitivity_MAP.csv}, and \texttt{PROPOSED_oc_design_summary_MAP.csv}, from \texttt{PROPOSED_estimand_and_calibration_MAP.R}; the design with low cross-arm flux only, \texttt{PROPOSED_cc_baseline_MAP_oc.csv} and \texttt{PROPOSED_cc_baseline_MAP_diagnostics.csv}, from \texttt{PROPOSED_cc_baseline_MAP.R}.
+\item Table~4.3: \texttt{PROPOSED_objectives_oc_MAP.csv} and \texttt{PROPOSED_objectives_pools_MAP.csv}, from \texttt{PROPOSED_objectives_oc_MAP.R}.
+\item Table~4.4: \texttt{PROPOSED_icc_objectives_MAP.csv}, from \texttt{PROPOSED_icc_objectives_MAP.R}.
+\item Tables~4.5 and~4.6: \texttt{PROPOSED_sensitivity_kernel_MAP.csv}, \texttt{PROPOSED_sensitivity_censoring_MAP.csv}, and \texttt{PROPOSED_sensitivity_poolsize_MAP.csv}, from \texttt{PROPOSED_sensitivity_MAP.R}. Table~4.7: \texttt{PROPOSED_pool_seed_stability_MAP.csv}, from \texttt{PROPOSED_pool_seed_stability_MAP.R}.
+\item Table~4.8 and the Yemen figures of Section~7: \texttt{PROPOSED_third_trial_oc.csv}, \texttt{PROPOSED_third_trial_oc_c0.csv}, \texttt{PROPOSED_third_trial_sweep.csv}, and \texttt{PROPOSED_third_trial_diagnostics.csv}, from \texttt{PROPOSED_third_trial_cholera.R}; \texttt{PROPOSED_cc_baseline_cholera_oc.csv} and \texttt{PROPOSED_cc_baseline_cholera_diagnostics.csv}, from \texttt{PROPOSED_cc_baseline_cholera.R}; data in \texttt{supporting/data/yemen_cholera_governorate.csv}.
+\item Table~4.9 and the Louisiana figures of Section~7: \texttt{PROPOSED_covid_directional_oc.csv}, \texttt{PROPOSED_covid_directional_oc_c0.csv}, \texttt{PROPOSED_covid_directional_sweep.csv}, and \texttt{PROPOSED_covid_directional_diagnostics.csv}, from \texttt{PROPOSED_covid_directional.R}; \texttt{PROPOSED_cc_baseline_covid_oc.csv} and \texttt{PROPOSED_cc_baseline_covid_diagnostics.csv}, from \texttt{PROPOSED_cc_baseline_covid.R}; data in \texttt{supporting/data/covid_louisiana_parishes.csv}.
+\item Table~4.10: \texttt{reframe_runs/mass_check_ancova/out/part2_mass_versions.csv}, from \texttt{mass_check_ancova.R}; \texttt{reframe_runs/armswap_check/out/mass_versions_fair_coin.csv}, from \texttt{armswap_mass_check.R}; and \texttt{reframe_runs/armswap_check/out/mass_versions_site_corrected.csv}, from \texttt{armswap_site_check.R}.
+\item The tilts, the noise-free checks of Section~1, and the allocations left out in Section~3: \texttt{reframe_runs/additional_files_numbers/af4_tilt.R}, which regenerated every pool from its deposited seed and setup lines, with the claims written before it ran in \texttt{CLAIMS_TO_TEST_af4_before_run.txt}, the verdicts in \texttt{RESULTS_af4_tilt_verdicts.txt}, its output in \texttt{out/af4_tilt_output.txt}, and the values of every pool in \texttt{out/af4_tilt_by_pool.csv}.
+\item The rows of Tables~4.1 to~4.10, the numbers reconstructed from rounded operating characteristics, and the original approximate Monte Carlo standard errors: \texttt{reframe_runs/additional_files_numbers/af4_numbers.R}, with its output in \texttt{out/af4_numbers_output.txt}. The empirical MCSEs and successful fit counts use the rerun of the original simulations in \texttt{reframe_runs/mc_uncertainty/}.
+\end{itemize}
+\texttt{af4_numbers.R} wrote the table rows to \texttt{reframe_runs/additional_files_numbers/out/}. This document reads those rows unchanged. \par}
+
+\bibliographystyle{plainnat}
+\bibliography{../BMC_verified_references}
+
+\end{document}

@@ -1,0 +1,15 @@
+# Uganda survey coordinates and paired assays
+
+From the root of the two overlaid archives, run `python3 reframe_runs/survey_provenance/verify.py`. The calculation requires Python 3 and Rscript with base R. It reads the pinned Malaria Atlas Project Uganda survey RDS, the frozen 57-site analysis table and three rows of published operands. It compares the calculation to `result.json`. To save a fresh result, append `--output survey-result.json`. All computations run offline.
+
+## What the publications supply
+
+The three rows in `published_operands.csv` contain the district totals, microscopy-positive counts and microscopy-positive/RDT-negative counts from Nsobya et al., Table 1. Each site's stored MAP RDT-positive count equals microscopy positive minus microscopy positive/RDT negative. The published table omits the smear-negative/RDT-positive cell needed for the marginal RDT-positive count. The archived baseline averages the stored microscopy and RDT rates. Nsobya describes 2012 and 2013 survey rounds, while the six MAP assay records give 2012 for both start and end. Counting the matched assay samples once gives 3,516 examinations across the three sites. The sources do not identify unique individuals across survey rounds. [Nsobya et al., Methods and Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC7777526/#Tab1)
+
+The DMS (degrees, minutes, seconds) coordinate operands come from Wanzirah et al., Methods, “Study site”, and describe the three named subcounties. Their positions match the three Wanzirah MAP records within one metre. The archive spells Kihihi “Kahihi” in its Nsobya records. The corresponding Nsobya coordinates are 112.672 km, 257.600 km and 1.446 km from the published Kihihi, Walukuba and Nagongera reference positions. These references locate subcounties. The publications do not identify identical households or participant locations across studies. [Wanzirah et al., Methods, Study site](https://doi.org/10.1371/journal.pone.0117396)
+
+## What the frozen analysis supplies
+
+The RDS provides paired assay numerators, sample sizes, year and month bounds, ages and positions. The script joins its paired microscopy/RDT coordinates and the three Wanzirah coordinates separately to the 57-site table. It verifies the paired counts and the resulting baseline. It also recomputes the share of gravity weight incident to any of the three Nsobya coordinates. Every unordered off-diagonal pair contributes its archived examined-count product divided by its squared great-circle distance in kilometres, floored at 0.05 km before squaring. Summing the incident pairs once gives 62.6361% of all unordered weight. The archived counts and coordinates describe the geometry of the simulation. The papers do not provide observed travel flows.
+
+The DOI and article locator for each count and coordinate are recorded in the operand CSV. Each raw input SHA-256 is recorded in the script and JSON output. The output also gives the all-pairs and incident weight sums, the number of pairs, and the result for each paired assay site.

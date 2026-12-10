@@ -1,0 +1,17 @@
+Written 2026-12-02 16:52 EST, before armswap_mass_check.R ran.
+
+Question: the mass check (mass_check_ancova/out/mass_check_ancova_output.txt) gives the cluster ANCOVA rows as drawn,
+0.070 to 0.135 across the 22 mass versions, smallest gap below the re-chosen two-criterion site row 0.092. The composite
+pool (FULL) is tilted (armswap_check_output.txt), and its row is the low end (shuffled min 0.070). Recompute the three
+cluster rows with a fair arm-label coin (mean over a and 1 - a) under the same 22 mass versions.
+
+Predictions:
+1. The drawn values reproduce part2_mass_versions.csv (anc columns) exactly; otherwise stop, the shuffles differ.
+2. FULL fair-coin bias exceeds FULL as drawn in every version, by about 0.01 to 0.03 (0.021 at the examined counts).
+3. SR-cluster and SR-K8 move by less than 0.01 (their noise-free null bias was below 0.01 at the examined counts).
+4. The low end of the cluster range rises from 0.070 to about 0.08 to 0.09; the high end stays near 0.135.
+5. Every cluster row stays below the re-chosen two-criterion site row in all 22 versions. The smallest gap stays 0.092
+   unless the corrected FULL row exceeds the uniform-over-331 row in some shuffle; then it shrinks.
+
+Rule: if prediction 5 fails (a cluster row reaches the site row in any version), the Results sentence "every cluster
+design stayed below that site design" is false and must be rewritten, and Patrick told.

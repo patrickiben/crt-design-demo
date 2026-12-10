@@ -1,32 +1,62 @@
 {
   "schema_version": 2,
-  "editions": {
-    "study_guide": "Concise orientation, key results, boundaries and answered self-checks.",
-    "companion": "Complete source-guided walkthrough; the coverage map specifies all included source material and structural exclusions."
+  "manuscript_basis": {
+    "canonical_tex": "../manuscript/CRT_HSORM_manuscript.tex",
+    "canonical_tex_sha256": "1e95d041df3ff1b54e5cceaff5e666128d63951e7f2211a6419c601251e784db",
+    "submitted_pdf": "../manuscript/CRT_HSORM_manuscript_sn.pdf",
+    "submitted_pdf_sha256": "7e9ac45fb94338dacc79774cccca4004f4afd87259c784c5b0e47fde316b42f5",
+    "submitted_pdf_pages": 43
   },
   "study_guide_markdown": {
     "file": "STUDY_GUIDE.md",
-    "sha256": "e88e3e76b29869fb865de7c06217bdda5909f982d4aa160b110f43958c0ac416",
-    "words": 2649
+    "sha256": "6d2dff68dd6abc91c6b77487d06e6430ae7b3627d9aeedf74e072770a54ce44a",
+    "words": 4437
   },
   "study_guide_pdf": {
     "file": "STUDY_GUIDE.pdf",
-    "sha256": "fdf9c552ce481d75ca154e113ed0f79ca7271119e6a229965f6c6fb7fce1eb53",
-    "pages": 6
+    "sha256": "517bf35786467ff2f4a9084b3e06930dcb07edeb7cd15458ca0804a04a4ae2da",
+    "pages": 10
   },
   "companion_markdown": {
     "file": "COMPANION.md",
-    "sha256": "75a4c12dac2c5ee47a67cadfd6b24ddd264c7bc6be2d4b4bad521082cc577b14",
-    "words": 48795
+    "sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+    "words": 49536
   },
   "companion_pdf": {
     "file": "COMPANION.pdf",
-    "sha256": "d3a433a86288d97cdeb30e3805dd062cae50b38424f8bdcd9b7af8f756d3a880",
-    "pages": 97
+    "sha256": "925abc592704ccb1a112c8a9735532d11830ec6e06ea0ac53ef9b68ae1cd51be",
+    "pages": 98
   },
-  "complete_coverage": {
-    "file": "COMPLETE_COVERAGE.md",
-    "sha256": "3055345d8e9c1af32cc51c0e5dda3b60b7c35831fdfa58aa28ab1d406df564e5"
+  "companion_interleaved_pdf": {
+    "file": "CRT_HSORM_Companion_Interleaved.pdf",
+    "sha256": "6adf308ac236991b7e5449abc84b4dbfef3983d0c6351ec6c1c07c1dd26cb2a8",
+    "pages": 129
   },
-  "basis": "Exact manuscript version and source SHA-256 specified in README.md."
+  "online_resources_companion_markdown": {
+    "file": "CRT_HSORM_Online_Resources_Companion.md",
+    "sha256": "be680677f3f4a17af2588620171e0d749ff4645be65515339931f4880fe51179",
+    "words": 15525
+  },
+  "online_resources_companion_pdf": {
+    "file": "CRT_HSORM_Online_Resources_Companion.pdf",
+    "sha256": "4fce336b7eea6a28319892c863d0193db379e059b71366d8fa21d1adfcaed276",
+    "pages": 30
+  },
+  "slides_pdf": {
+    "file": "CRT_HSORM_Slides.pdf",
+    "sha256": "a9870c2b20040d6fff86300992120930cde8eb440ac09a046be73dc13149df1f",
+    "pages": 18
+  },
+  "interactive_lab_html": {
+    "file": "CRT_HSORM_Interactive_Lab.html",
+    "sha256": "8d4ef2d82004b9910bd6db7a2cc4035c5ecc3a4abfb8df1fa966318193a5ab89"
+  },
+  "g14_manifest": {
+    "file": "G14_MANIFEST.json",
+    "sha256": "99d3c60df679f0bfb8a58486f883f5ef06492b92a7cb5220ba03c9994a51978a"
+  },
+  "g14_gate_receipt": {
+    "file": "g14_gate_receipt_2026-12-09.json",
+    "sha256": "498bef9508f211854aad14fb6542810248cad7243b492f064c3cd36c95638fe3"
+  }
 }

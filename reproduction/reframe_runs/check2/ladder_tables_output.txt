@@ -1,0 +1,66 @@
+TABLE 1 (no sharing)
+| Design | Naive bias | Naive RMSE | Naive coverage | Naive power | Boundary-censored bias | Boundary-censored RMSE | Boundary-censored coverage |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Sites, simple randomization | 0.2775 | 0.315 | 0.414 | 0.864 | 0.237 | 0.289 | 0.658 |
+| Sites, balance only | 0.274 | 0.307 | 0.417 | 0.893 | 0.2315 | 0.281 | 0.650 |
+| Sites, two-criterion | 0.239 | 0.274 | 0.514 | 0.940 | 0.174 | 0.235 | 0.778 |
+| Whole clusters, uniform over all three resolutions | 0.151 | 0.2085 | 0.840 | 0.917 | 0.096 | 0.2105 | 0.917 |
+| Whole clusters, uniform at K = 8 | 0.128 | 0.192 | 0.913 | 0.869 | 0.073 | 0.201 | 0.944 |
+| Whole clusters, full ten-metric composite | 0.110 | 0.176 | 0.912 | 0.919 | 0.067 | 0.204 | 0.935 |
+
+TABLE 2 (shared, 10 km / 50 km)
+| Design | Naive bias | Naive RMSE | Naive coverage | Naive power | Boundary-censored RMSE | Boundary-censored coverage |
+|---|---|---|---|---|---|---|
+| Sites, simple randomization | 0.280 / 0.288 | 0.319 / 0.325 | 0.429 / 0.378 | 0.845 / 0.867 | 0.2925 / 0.296 | 0.651 / 0.594 |
+| Sites, balance only | 0.278 / 0.273 | 0.313 / 0.308 | 0.407 / 0.427 | 0.871 / 0.892 | 0.286 / 0.288 | 0.636 / 0.621 |
+| Sites, two-criterion | 0.2365 / 0.2285 | 0.273 / 0.265 | 0.533 / 0.518 | 0.930 / 0.944 | 0.256 / 0.255 | 0.711 / 0.711 |
+| Whole clusters, uniform over all three resolutions | 0.141 / 0.151 | 0.217 / 0.230 | 0.857 / 0.849 | 0.866 / 0.807 | 0.226 / 0.241 | 0.917 / 0.9135 |
+| Whole clusters, uniform at K = 8 | 0.139 / 0.134 | 0.214 / 0.223 | 0.891 / 0.904 | 0.791 / 0.731 | 0.235 / 0.2455 | 0.926 / 0.931 |
+| Whole clusters, full ten-metric composite | 0.115 / 0.112 | 0.194 / 0.214 | 0.912 / 0.909 | 0.863 / 0.776 | 0.225 / 0.247 | 0.933 / 0.939 |
+
+TABLE 3 (Type I error, c = 0, no effect); site cells read simple / balance only / two-criterion
+| Analysis | No sharing | Shared, 10 km | Shared, 50 km |
+|---|---|---|---|
+| Sites, naive | 0.054 / 0.037 / 0.062 | 0.047 / 0.043 / 0.048 | 0.047 / 0.054 / 0.063 |
+| Sites, boundary-censored | 0.049 / 0.040 / 0.053 | 0.070 / 0.068 / 0.086 | 0.094 / 0.098 / 0.118 |
+| Sites, spillover-adjusted | 0.048 / 0.044 / 0.049 | 0.100 / 0.091 / 0.097 | 0.107 / 0.119 / 0.162 |
+| Clusters, two-stage (naive and boundary-censored), nine pools | not run | 0.053 to 0.074 | 0.054 to 0.077 |
+
+FACTS
+cluster two-stage Type I, deposited, no between-site variance: 0.045 to 0.081 
+naive bias c=0.35: sites all designs 0.2285 to 0.288 | two-criterion 0.2285 to 0.239 | simple 0.2775 to 0.288 | clusters nine pools 0.110 to 0.151 
+naive RMSE c=0.35: sites 0.265 to 0.325 | clusters 0.176 to 0.230 
+  none : cluster naive bias 0.110 to 0.151 RMSE 0.176 to 0.2085 power 0.859 to 0.929 coverage 0.838 to 0.913 | site naive RMSE 0.274 to 0.315 power 0.864 to 0.940 
+  k10 : cluster naive bias 0.115 to 0.148 RMSE 0.194 to 0.217 power 0.789 to 0.878 coverage 0.855 to 0.912 | site naive RMSE 0.273 to 0.319 power 0.845 to 0.930 
+  k50 : cluster naive bias 0.112 to 0.151 RMSE 0.199 to 0.230 power 0.723 to 0.841 coverage 0.849 to 0.909 | site naive RMSE 0.265 to 0.325 power 0.867 to 0.944 
+cluster boundary-censored c=0.35: RMSE 0.199 to 0.251 power 0.539 to 0.829 coverage 0.903 to 0.944 bias 0.064 to 0.105 
+  none : site adjusted RMSE 0.279 to 0.340 coverage 0.932 to 0.945 power 0.572 to 0.734 bias 0.012 to 0.015 
+  k10 : site adjusted RMSE 0.324 to 0.403 coverage 0.872 to 0.891 power 0.572 to 0.706 bias -0.009 to 0.012 
+  k50 : site adjusted RMSE 0.386 to 0.438 coverage 0.813 to 0.854 power 0.564 to 0.723 bias -0.030 to 0.028 
+  k10 : no contamination, naive RMSE sites 0.130 to 0.132 clusters 0.165 to 0.179 | power sites 0.998 to 1.000 clusters 0.889 to 0.951 | cluster bias 0.012 to 0.0265 
+  k50 : no contamination, naive RMSE sites 0.123 to 0.125 clusters 0.176 to 0.201 | power sites 0.998 to 1.000 clusters 0.824 to 0.907 | cluster bias 0.012 to 0.030 
+  none: no contamination, site naive RMSE 0.1245 to 0.132 bias -0.006 to 0.007 
+site boundary-censored and adjusted Type I under sharing, all designs: 0.068 to 0.162 
+cluster Type I under sharing: 0.053 to 0.077 
+power gap, two-criterion site row minus each cluster pool: none 0.011 to 0.081 | 10 km 0.052 to 0.141 | 50 km 0.103 to 0.221 
+cluster naive bias at c = 0.5 over c = 0.35 (proportional would be 1.429):
+       pool bias_cl_035 bias_cl_050 ratio
+ CC-cluster      0.1284      0.1810 1.410
+       CORE      0.1379      0.1850 1.342
+ CR-cluster      0.1407      0.1989 1.414
+       FULL      0.1098      0.1484 1.352
+ SR-cluster      0.1512      0.2040 1.349
+ SR-FULLmix      0.1314      0.1725 1.313
+      SR-K8      0.1282      0.1709 1.333
+   SR-Spec8      0.1386      0.1897 1.369
+       TRIM      0.1381      0.1896 1.373
+deposited, no between-site variance, no contamination: naive RMSE clusters 0.075 to 0.080 sites 0.063 to 0.067 
+share of the true effect: 40.0% 39.6% 34.5% | clusters 15.8% to 21.8%
+
+CROSSOVER, redone: contamination strength above which clusters have the lower naive RMSE.
+Site bias taken as b35 * c / 0.35. Cluster bias taken as b0 + (b35 - b0) * c / 0.35, with b0 its bias at c = 0. Variance from the c = 0 cells (RMSE^2 - bias^2).
+k10, sites SR : 0.15 to 0.18 across the nine cluster pools (uniform all 0.15, K = 8 0.18, full composite 0.15)
+k10, sites CRR: 0.19 to 0.23 across the nine cluster pools (uniform all 0.19, K = 8 0.23, full composite 0.19)
+k50, sites SR : 0.17 to 0.22 across the nine cluster pools (uniform all 0.19, K = 8 0.21, full composite 0.20)
+k50, sites CRR: 0.24 to 0.29 across the nine cluster pools (uniform all 0.27, K = 8 0.28, full composite 0.27)
+check at the simulated strength 0.35 (clusters should be ahead): 50 km, two-criterion vs uniform all: site_rmse_035 0.2654  cluster_rmse_035 0.23 

@@ -1,0 +1,89 @@
+started 2026-12-02 12:38:14 EST
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+72 cells x 1500 replicates on 8 cores
+cell 6 of 72 done (FULL naive delta=0.000 c=0.35) at 58 s
+cell 7 of 72 done (SR-K8 naive delta=0.000 c=0.35) at 58 s
+cell 3 of 72 done (CC-cluster naive delta=0.000 c=0.35) at 58 s
+cell 5 of 72 done (CORE naive delta=0.000 c=0.35) at 58 s
+cell 4 of 72 done (TRIM naive delta=0.000 c=0.35) at 59 s
+cell 8 of 72 done (SR-FULLmix naive delta=0.000 c=0.35) at 59 s
+cell 1 of 72 done (SR-cluster naive delta=0.000 c=0.35) at 59 s
+cell 2 of 72 done (CR-cluster naive delta=0.000 c=0.35) at 59 s
+cell 11 of 72 done (CR-cluster corezone delta=0.000 c=0.35) at 107 s
+cell 13 of 72 done (TRIM corezone delta=0.000 c=0.35) at 109 s
+cell 12 of 72 done (CC-cluster corezone delta=0.000 c=0.35) at 109 s
+cell 16 of 72 done (SR-K8 corezone delta=0.000 c=0.35) at 113 s
+cell 10 of 72 done (SR-cluster corezone delta=0.000 c=0.35) at 114 s
+cell 14 of 72 done (CORE corezone delta=0.000 c=0.35) at 116 s
+cell 9 of 72 done (SR-Spec8 naive delta=0.000 c=0.35) at 117 s
+cell 15 of 72 done (FULL corezone delta=0.000 c=0.35) at 117 s
+cell 17 of 72 done (SR-FULLmix corezone delta=0.000 c=0.35) at 161 s
+cell 18 of 72 done (SR-Spec8 corezone delta=0.000 c=0.35) at 162 s
+cell 19 of 72 done (SR-cluster naive delta=-0.693 c=0.35) at 168 s
+cell 20 of 72 done (CR-cluster naive delta=-0.693 c=0.35) at 173 s
+cell 21 of 72 done (CC-cluster naive delta=-0.693 c=0.35) at 175 s
+cell 22 of 72 done (TRIM naive delta=-0.693 c=0.35) at 176 s
+cell 23 of 72 done (CORE naive delta=-0.693 c=0.35) at 177 s
+cell 24 of 72 done (FULL naive delta=-0.693 c=0.35) at 177 s
+cell 25 of 72 done (SR-K8 naive delta=-0.693 c=0.35) at 219 s
+cell 26 of 72 done (SR-FULLmix naive delta=-0.693 c=0.35) at 220 s
+cell 29 of 72 done (CR-cluster corezone delta=-0.693 c=0.35) at 224 s
+cell 30 of 72 done (CC-cluster corezone delta=-0.693 c=0.35) at 225 s
+cell 31 of 72 done (TRIM corezone delta=-0.693 c=0.35) at 226 s
+cell 27 of 72 done (SR-Spec8 naive delta=-0.693 c=0.35) at 228 s
+cell 28 of 72 done (SR-cluster corezone delta=-0.693 c=0.35) at 228 s
+cell 32 of 72 done (CORE corezone delta=-0.693 c=0.35) at 233 s
+cell 34 of 72 done (SR-K8 corezone delta=-0.693 c=0.35) at 271 s
+cell 33 of 72 done (FULL corezone delta=-0.693 c=0.35) at 274 s
+cell 35 of 72 done (SR-FULLmix corezone delta=-0.693 c=0.35) at 276 s
+cell 36 of 72 done (SR-Spec8 corezone delta=-0.693 c=0.35) at 277 s
+cell 37 of 72 done (SR-cluster naive delta=0.000 c=0.50) at 281 s
+cell 38 of 72 done (CR-cluster naive delta=0.000 c=0.50) at 283 s
+cell 39 of 72 done (CC-cluster naive delta=0.000 c=0.50) at 284 s
+cell 40 of 72 done (TRIM naive delta=0.000 c=0.50) at 289 s
+cell 41 of 72 done (CORE naive delta=0.000 c=0.50) at 328 s
+cell 42 of 72 done (FULL naive delta=0.000 c=0.50) at 331 s
+cell 47 of 72 done (CR-cluster corezone delta=0.000 c=0.50) at 332 s
+cell 43 of 72 done (SR-K8 naive delta=0.000 c=0.50) at 333 s
+cell 44 of 72 done (SR-FULLmix naive delta=0.000 c=0.50) at 334 s
+cell 45 of 72 done (SR-Spec8 naive delta=0.000 c=0.50) at 338 s
+cell 48 of 72 done (CC-cluster corezone delta=0.000 c=0.50) at 338 s
+cell 46 of 72 done (SR-cluster corezone delta=0.000 c=0.50) at 339 s
+cell 49 of 72 done (TRIM corezone delta=0.000 c=0.50) at 375 s
+cell 52 of 72 done (SR-K8 corezone delta=0.000 c=0.50) at 385 s
+cell 53 of 72 done (SR-FULLmix corezone delta=0.000 c=0.50) at 386 s
+cell 50 of 72 done (CORE corezone delta=0.000 c=0.50) at 387 s
+cell 51 of 72 done (FULL corezone delta=0.000 c=0.50) at 388 s
+cell 54 of 72 done (SR-Spec8 corezone delta=0.000 c=0.50) at 390 s
+cell 55 of 72 done (SR-cluster naive delta=-0.693 c=0.50) at 395 s
+cell 56 of 72 done (CR-cluster naive delta=-0.693 c=0.50) at 396 s
+cell 57 of 72 done (CC-cluster naive delta=-0.693 c=0.50) at 431 s
+cell 58 of 72 done (TRIM naive delta=-0.693 c=0.50) at 442 s
+cell 59 of 72 done (CORE naive delta=-0.693 c=0.50) at 443 s
+cell 60 of 72 done (FULL naive delta=-0.693 c=0.50) at 444 s
+cell 61 of 72 done (SR-K8 naive delta=-0.693 c=0.50) at 446 s
+cell 62 of 72 done (SR-FULLmix naive delta=-0.693 c=0.50) at 448 s
+cell 64 of 72 done (SR-cluster corezone delta=-0.693 c=0.50) at 451 s
+cell 63 of 72 done (SR-Spec8 naive delta=-0.693 c=0.50) at 453 s
+cell 65 of 72 done (CR-cluster corezone delta=-0.693 c=0.50) at 475 s
+cell 66 of 72 done (CC-cluster corezone delta=-0.693 c=0.50) at 491 s
+cell 67 of 72 done (TRIM corezone delta=-0.693 c=0.50) at 491 s
+cell 68 of 72 done (CORE corezone delta=-0.693 c=0.50) at 500 s
+cell 70 of 72 done (SR-K8 corezone delta=-0.693 c=0.50) at 501 s
+cell 69 of 72 done (FULL corezone delta=-0.693 c=0.50) at 502 s
+cell 72 of 72 done (SR-Spec8 corezone delta=-0.693 c=0.50) at 504 s
+cell 71 of 72 done (SR-FULLmix corezone delta=-0.693 c=0.50) at 505 s
+       pool size n_K8 n_K12 n_K16
+ SR-cluster  331  132    99   100
+ CR-cluster   40   26     8     6
+ CC-cluster   40   32     6     2
+       TRIM   40   24    11     5
+       CORE   40   16    20     4
+       FULL   40   37     3     0
+      SR-K8  132  132     0     0
+ SR-FULLmix  181  132    49     0
+   SR-Spec8   36   36     0     0
+wrote step1_icc_objectives_site_ladder_nrep1500.csv after 505 s
+exit 0
+ended 2026-12-02 12:46:39 EST

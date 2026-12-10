@@ -1,0 +1,151 @@
+RUN A: 36 cluster cells, no contamination, no sharing (all between-site variance at the site), ICC 0.05
+ 36 rows
+
+Type I error (no effect):
+       pool estimator reject_cl n_cl   mcse
+ CC-cluster  corezone    0.0689  972 0.0081
+       CORE  corezone    0.0660 1500 0.0064
+ CR-cluster  corezone    0.0635 1275 0.0068
+       FULL  corezone    0.0727 1500 0.0067
+ SR-cluster  corezone    0.0621 1417 0.0064
+ SR-FULLmix  corezone    0.0516 1317 0.0061
+      SR-K8  corezone    0.0591 1302 0.0065
+   SR-Spec8  corezone    0.0506 1266 0.0062
+       TRIM  corezone    0.0531 1261 0.0063
+ CC-cluster     naive    0.0667 1500 0.0064
+       CORE     naive    0.0647 1500 0.0064
+ CR-cluster     naive    0.0667 1500 0.0064
+       FULL     naive    0.0547 1500 0.0059
+ SR-cluster     naive    0.0640 1500 0.0063
+ SR-FULLmix     naive    0.0593 1500 0.0061
+      SR-K8     naive    0.0600 1500 0.0061
+   SR-Spec8     naive    0.0527 1500 0.0058
+       TRIM     naive    0.0613 1500 0.0062
+range 0.051 to 0.073 (naive 0.053 to 0.067, boundary-censored 0.051 to 0.073)
+
+Effect log 0.5, cluster rows:
+       pool estimator bias_cl rmse_cl cover_cl reject_cl n_cl
+ CC-cluster  corezone  0.0130  0.2032   0.9520    0.8390 1000
+       CORE  corezone  0.0324  0.1969   0.9413    0.8460 1500
+ CR-cluster  corezone  0.0450  0.2010   0.9394    0.8228 1270
+       FULL  corezone  0.0260  0.1989   0.9407    0.8087 1500
+ SR-cluster  corezone  0.0378  0.1906   0.9404    0.8478 1426
+ SR-FULLmix  corezone  0.0405  0.2106   0.9324    0.7614 1316
+      SR-K8  corezone  0.0378  0.2030   0.9490    0.7575 1295
+   SR-Spec8  corezone  0.0217  0.1966   0.9488    0.7582 1249
+       TRIM  corezone  0.0378  0.1991   0.9409    0.8494 1268
+ CC-cluster     naive  0.0189  0.1495   0.9613    0.9427 1500
+       CORE     naive  0.0232  0.1449   0.9493    0.9740 1500
+ CR-cluster     naive  0.0290  0.1496   0.9387    0.9613 1500
+       FULL     naive  0.0148  0.1570   0.9433    0.9600 1500
+ SR-cluster     naive  0.0256  0.1441   0.9487    0.9720 1500
+ SR-FULLmix     naive  0.0194  0.1558   0.9553    0.9393 1500
+      SR-K8     naive  0.0211  0.1598   0.9600    0.9373 1500
+   SR-Spec8     naive  0.0286  0.1526   0.9500    0.9453 1500
+       TRIM     naive  0.0156  0.1559   0.9427    0.9640 1500
+
+naive, clusters: bias 0.015 to 0.029, RMSE 0.144 to 0.160, coverage 0.939 to 0.961, power 0.937 to 0.974
+naive, sites (deposited, same structure): bias -0.006 to 0.007, RMSE 0.1245 to 0.132, coverage 0.944 to 0.959, power 0.999 to 1.000
+boundary-censored, clusters: bias 0.013 to 0.045, RMSE 0.191 to 0.211, coverage 0.932 to 0.952, power 0.7575 to 0.849, replicates with a result 1000 to 1500
+
+RULE A
+- Type I: largest 0.073 -> at or below 0.085: 'does not change' stands
+- Power: smallest naive 0.937 -> 0.90 to 0.95: a small but real cost; give the range
+- RMSE: clusters 0.144 to 0.160 against sites 0.1245 to 0.132; largest cluster minus largest site 0.028 -> more than 0.02: give the gap
+
+Prediction A was: Type I 0.045 to 0.085; naive bias 0.012 to 0.030; naive power 0.93 to 0.99; naive RMSE 0.13 to 0.15.
+
+
+RUN B: the panel, each of the eight partitions as its own pool, no sharing, ICC 0.05
+ 64 rows
+
+Naive, c = 0.35, effect log 0.5:
+          pool bias_cl predicted    diff mcse_bias rmse_cl cover_cl reject_cl n_cl
+     P-CLARA-8  0.1254     0.125  0.0004    0.0034  0.1832   0.8887    0.9113 1500
+      P-Ward-8  0.1327     0.127  0.0057    0.0040  0.2048   0.8947    0.8253 1500
+    P-Kmeans-8  0.1350     0.131  0.0040    0.0039  0.2030   0.8887    0.8500 1500
+  P-Spectral-8  0.1346     0.135 -0.0004    0.0038  0.1981   0.8840    0.8680 1500
+   P-Kmeans-12  0.1363     0.141 -0.0047    0.0036  0.1941   0.8487    0.9560 1500
+ P-Spectral-12  0.1498     0.154 -0.0042    0.0037  0.2085   0.7980    0.9420 1500
+   P-Kmeans-16  0.1530     0.153  0.0000    0.0035  0.2054   0.7900    0.9567 1500
+ P-Spectral-16  0.1879     0.184  0.0039    0.0036  0.2342   0.7447    0.9180 1500
+largest |simulated - predicted| 0.0057 (tolerance 0.012)
+
+Boundary-censored, c = 0.35, effect log 0.5:
+          pool bias_cl rmse_cl cover_cl reject_cl n_cl
+     P-CLARA-8  0.0766  0.1973   0.9475    0.7858 1410
+      P-Ward-8  0.0900  0.2176   0.9303    0.6811 1248
+    P-Kmeans-8  0.0787  0.2052   0.9436    0.7040 1277
+  P-Spectral-8  0.0832  0.2126   0.9318    0.7142 1291
+   P-Kmeans-12  0.0978  0.1984   0.9200    0.8513 1500
+ P-Spectral-12  0.1049  0.2115   0.8900    0.8447 1500
+   P-Kmeans-16  0.1139  0.2059   0.8947    0.8660 1500
+ P-Spectral-16  0.1201  0.2099   0.8953    0.8653 1500
+
+No contamination, effect log 0.5:
+          pool estimator bias_cl rmse_cl cover_cl reject_cl n_cl
+     P-CLARA-8  corezone  0.0216  0.1929   0.9449    0.8143 1416
+      P-Ward-8  corezone  0.0325  0.2034   0.9642    0.7220 1230
+    P-Kmeans-8  corezone  0.0357  0.2039   0.9474    0.7424 1254
+  P-Spectral-8  corezone  0.0415  0.2046   0.9460    0.7355 1259
+   P-Kmeans-12  corezone  0.0434  0.1904   0.9333    0.8660 1500
+ P-Spectral-12  corezone  0.0366  0.1948   0.9287    0.8960 1500
+   P-Kmeans-16  corezone  0.0370  0.1842   0.9400    0.9200 1500
+ P-Spectral-16  corezone  0.0369  0.1875   0.9400    0.9133 1500
+     P-CLARA-8     naive  0.0286  0.1482   0.9627    0.9547 1500
+      P-Ward-8     naive  0.0175  0.1668   0.9553    0.9113 1500
+    P-Kmeans-8     naive  0.0203  0.1582   0.9573    0.9300 1500
+  P-Spectral-8     naive  0.0183  0.1458   0.9560    0.9653 1500
+   P-Kmeans-12     naive  0.0221  0.1460   0.9433    0.9867 1500
+ P-Spectral-12     naive  0.0265  0.1382   0.9333    0.9893 1500
+   P-Kmeans-16     naive  0.0274  0.1404   0.9340    0.9953 1500
+ P-Spectral-16     naive  0.0235  0.1427   0.9347    0.9933 1500
+
+No effect (Type I at c = 0; at c = 0.35 a rejection rate under contamination with no effect):
+          pool estimator    c reject_cl n_cl
+     P-CLARA-8  corezone 0.00    0.0687 1427
+      P-Ward-8  corezone 0.00    0.0695 1237
+    P-Kmeans-8  corezone 0.00    0.0496 1250
+  P-Spectral-8  corezone 0.00    0.0571 1261
+   P-Kmeans-12  corezone 0.00    0.0467 1500
+ P-Spectral-12  corezone 0.00    0.0680 1500
+   P-Kmeans-16  corezone 0.00    0.0533 1500
+ P-Spectral-16  corezone 0.00    0.0587 1500
+     P-CLARA-8     naive 0.00    0.0673 1500
+      P-Ward-8     naive 0.00    0.0647 1500
+    P-Kmeans-8     naive 0.00    0.0700 1500
+  P-Spectral-8     naive 0.00    0.0593 1500
+   P-Kmeans-12     naive 0.00    0.0587 1500
+ P-Spectral-12     naive 0.00    0.0553 1500
+   P-Kmeans-16     naive 0.00    0.0567 1500
+ P-Spectral-16     naive 0.00    0.0527 1500
+     P-CLARA-8  corezone 0.35    0.0597 1424
+      P-Ward-8  corezone 0.35    0.0638 1253
+    P-Kmeans-8  corezone 0.35    0.0691 1245
+  P-Spectral-8  corezone 0.35    0.0627 1213
+   P-Kmeans-12  corezone 0.35    0.0647 1500
+ P-Spectral-12  corezone 0.35    0.0673 1500
+   P-Kmeans-16  corezone 0.35    0.0553 1500
+ P-Spectral-16  corezone 0.35    0.0560 1500
+     P-CLARA-8     naive 0.35    0.0553 1500
+      P-Ward-8     naive 0.35    0.0527 1500
+    P-Kmeans-8     naive 0.35    0.0667 1500
+  P-Spectral-8     naive 0.35    0.0547 1500
+   P-Kmeans-12     naive 0.35    0.0587 1500
+ P-Spectral-12     naive 0.35    0.0720 1500
+   P-Kmeans-16     naive 0.35    0.0820 1500
+ P-Spectral-16     naive 0.35    0.0547 1500
+Type I at c = 0, all 16 panel cells: 0.047 to 0.070
+
+BUILT-IN CHECK: Spectral 8 partition = deposited pool SR-Spec8 (step 1 run, c = 0.35, naive). Different seeds only.
+  measure  panel  step1 tolerance    diff within
+     bias 0.1346 0.1386     0.012 -0.0040   TRUE
+     RMSE 0.1981 0.2031     0.012 -0.0050   TRUE
+ coverage 0.8840 0.8847     0.030 -0.0007   TRUE
+    power 0.8680 0.8593     0.030  0.0087   TRUE
+check passed
+
+RULE B
+spread across the four algorithms at K = 8: 0.0096 (0.125 to 0.135); K = 12 mean 0.1431; K = 16 mean minus K = 8 mean: 0.0385
+-> the resolution matters more than the algorithm: stands
+same comparison within one algorithm: K-means 8/12/16 0.135 / 0.136 / 0.153; Spectral 8/12/16 0.135 / 0.150 / 0.188

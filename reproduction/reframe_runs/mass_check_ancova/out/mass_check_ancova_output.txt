@@ -1,0 +1,38 @@
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+== 1. Noise-free cluster ANCOVA at the examined counts against the simulated cluster ANCOVA (step 4, no sharing)
+        pool allocations noisefree_two_stage simulated_two_stage noisefree_ancova simulated_ancova diff_two_stage diff_ancova
+  SR-cluster         331              0.1466              0.1512           0.1244           0.1290        -0.0046     -0.0046
+  CR-cluster          40              0.1438              0.1407           0.1187           0.1133         0.0031      0.0054
+  CC-cluster          40              0.1332              0.1284           0.1084           0.0995         0.0048      0.0089
+        TRIM          40              0.1376              0.1381           0.1161           0.1183        -0.0005     -0.0022
+        CORE          40              0.1356              0.1379           0.1132           0.1159        -0.0023     -0.0027
+        FULL          40              0.1130              0.1098           0.0895           0.0852         0.0032      0.0043
+       SR-K8         132              0.1297              0.1282           0.1046           0.1071         0.0015     -0.0025
+  SR-FULLmix         181              0.1311              0.1314           0.1060           0.1080        -0.0003     -0.0020
+    SR-Spec8          36              0.1351              0.1386           0.1068           0.1084        -0.0035     -0.0016
+     CLARA 8          36              0.1254              0.1254           0.0982           0.0999         0.0000     -0.0017
+   Kmeans 12          49              0.1405              0.1363           0.1216           0.1170         0.0042      0.0046
+   Kmeans 16          50              0.1527              0.1530           0.1364           0.1374        -0.0003     -0.0010
+    Kmeans 8          31              0.1310              0.1350           0.1082           0.1085        -0.0040     -0.0003
+ Spectral 12          50              0.1543              0.1498           0.1302           0.1276         0.0045      0.0026
+ Spectral 16          50              0.1835              0.1879           0.1616           0.1639        -0.0044     -0.0023
+  Spectral 8          36              0.1351              0.1346           0.1068           0.1056         0.0005      0.0012
+      Ward 8          29              0.1266              0.1327           0.1060           0.1120        -0.0061     -0.0060
+largest |noise-free - simulated|: two-stage 0.0061, ANCOVA 0.0089 (rule: ANCOVA above 0.015 in any pool means not a stand-in)
+
+== 2. Can the gravity mass change the ladder? Noise-free naive bias at c = 0.35 with the mass replaced (equal masses; the examined counts shuffled among sites, 20 times)
+   Site rows: site-level least squares. Cluster rows: two-stage (as in check2, section M) and cluster ANCOVA. Cluster designs are unchanged.
+                   SR CRR_deposited_choice CRR_rechosen clusters_all clusters_K8 clusters_FULL anc_clusters_all anc_clusters_K8 anc_clusters_FULL
+examined_counts 0.276                0.235        0.235        0.147       0.130         0.113            0.124           0.105             0.089
+equal_masses    0.279                0.241        0.241        0.134       0.119         0.090            0.103           0.080             0.073
+shuffled_mean   0.276                0.241        0.240        0.152       0.134         0.108            0.123           0.098             0.091
+shuffled_min    0.270                0.229        0.221        0.138       0.121         0.079            0.112           0.087             0.070
+shuffled_max    0.281                0.254        0.263        0.164       0.147         0.123            0.135           0.113             0.109
+
+reproduction of check2 section M (site and two-stage columns, three decimals): largest difference 0.0000
+shuffles in which every cluster row stays below the re-chosen two-criterion site row: two-stage 20 of 20 (smallest gap 0.064); ANCOVA 20 of 20 (smallest gap 0.092)
+equal masses: re-chosen two-criterion 0.241; largest cluster row two-stage 0.134, ANCOVA 0.103
+ANCOVA minus two-stage across the 22 mass versions: -0.040 to -0.008
+ANCOVA cluster rows across the 22 mass versions: 0.070 to 0.135; re-chosen two-criterion site row 0.221 to 0.263; simple randomization 0.270 to 0.281

@@ -1,0 +1,281 @@
+% Additional file 2 of the BMC Medical Research Methodology version (draft), 2026-12-02.
+% Tables 2.1 to 2.6 are input from ../../reframe_runs/additional_files_numbers/out/, written by af3_numbers.R; no table number is typed here.
+% Figures 2.2 to 2.5 are the deposited figures in ../../figures/, unchanged.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hangindent=1em}p{#1}}
+\newcommand{\twoline}[2]{\begin{tabular}[b]{@{}r@{}}#1\\#2\end{tabular}}
+\usepackage[tableposition=top,skip=6pt]{caption}
+\usepackage[nohyphen]{underscore}
+\renewcommand{\thetable}{2.\arabic{table}}
+\renewcommand{\thefigure}{2.\arabic{figure}}
+\renewcommand{\theequation}{2.\arabic{equation}}
+\makeatletter % the primitive input, so that \bottomrule can follow the rows inside a tabular
+\newcommand{\tablerows}[1]{\@@input ../../reframe_runs/additional_files_numbers/out/af3_table_3_#1.tex }
+\makeatother
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Additional file 2: The design engine and the ten-metric composite}\\[6pt]
+Supplement to ``Comparing design and analysis strategies for contamination control in spatial cluster randomized trials: a simulation study using archived Ugandan survey coordinates''\\[4pt]
+Patrick Iben
+\end{center}
+
+\noindent Using the archived Malaria Atlas Project (MAP) coordinates, the deposited code built candidate allocations of whole clusters and ranked them by a composite score of ten diagnostic metrics. In the revised paper, the top 40 allocations of that score form one pool of the design ladder (main text, Methods), and its performance was simulated like that of every other pool. This file describes the engine as it ran (Figure~2.1), defines the ten metrics as the code computed them, and reports the defects found in several of them; one of these defects (Section~4) accounts for much of the pool's concentration at $K=8$. Section~6 shows the allocation with the highest score as a worked example, Section~7 describes a directed form of the flux that the engine reported but did not score, and Section~8 names the file that produced each number. The metric names are those of the code and the figures; where a name does not describe the quantity, the text says what the quantity is.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+  stage/.style={draw=black!55, line width=0.55pt, rounded corners=1.5pt,
+    fill=black!2, align=left, inner xsep=8pt, inner ysep=5pt,
+    font=\sffamily\fontsize{10.5}{12.5}\selectfont},
+  wide/.style={stage, text width=14.55cm},
+  half/.style={stage, text width=6.60cm, minimum height=2.08cm},
+  flow/.style={draw=black!70, line width=0.7pt, ->, >=stealth}]
+\node[wide] (partition) {\textbf{Construct the partitions}\\
+  Divide 57 sites into two latitude strata (28 and 29 sites). Center and scale longitude and latitude for clustering only. Within each stratum, apply five clustering algorithms for $K=8$, 12, or 16 clusters in total. Reject partitions with a single-site cluster.};
+\node[half, below=0.50cm of partition.south, xshift=-3.80cm] (candidates) {
+  \textbf{Candidate allocations}\\
+  Form balanced allocations of whole clusters within strata. Score 344 allocations.};
+\node[half, below=0.50cm of partition.south, xshift=3.80cm] (reference) {
+  \textbf{Reference allocations}\\
+  Draw 1,000 random allocations. For each, choose a partition and then a balanced split.};
+\node[wide, below=0.50cm of candidates.south, xshift=3.80cm] (score) {
+  \textbf{Compute the composite score}\\
+  Standardize ten metrics against the reference allocations. Combine the metrics using weights from correlation, variability, and entropy.};
+\node[wide, below=0.42cm of score] (trial) {
+  \textbf{Select the trial allocation}\\
+  Merge duplicate allocations (331 retained). Draw uniformly from the 40 allocations with the highest composite scores.};
+\draw[flow] (partition.south -| candidates.north) -- (candidates.north);
+\draw[flow] (partition.south -| reference.north) -- (reference.north);
+\draw[flow] (candidates.south) -- (score.north -| candidates.south);
+\draw[flow] (reference.south) -- (score.north -| reference.south);
+\draw[flow] (score.south) -- (trial.north);
+\end{tikzpicture}
+\caption{The design engine used on the survey geography. Section~3 describes criteria importance through intercriteria correlation (CRITIC). Claude (Anthropic) drafted the diagram in TikZ from the design-engine code. Codex (OpenAI) revised its layout.}
+\end{figure}
+
+% ----------------------------------------------------------------------------------------------
+\section{The candidate allocations}
+\paragraph{Clustering.} Clusters were built separately within each of the two latitude strata, with four, six, or eight clusters per stratum and $K=8$, 12, or 16 in total. The features were the site longitude and latitude, each centered and divided by its standard deviation (1.035 degrees of longitude and 0.780 of latitude), so that a degree of latitude weighed 1.33 times a degree of longitude. Five algorithms were run in R 4.6.0: Ward's hierarchical clustering (\texttt{hclust}, method \texttt{ward.D2}) \citep{murtagh2014ward}; average linkage (\texttt{hclust}, method \texttt{average}); k-medoids by partitioning around medoids (\texttt{cluster::pam}, labeled CLARA, for clustering large applications, in the code; with 57 sites, no subsampling was needed) \citep{kaufman1990finding, maechler2022cluster}; Hartigan--Wong k-means with ten starts and at most 50 iterations \citep{hartigan1979as136}; and spectral clustering \citep{von2007tutorial}. The spectral algorithm built the Gaussian affinity $\exp\{-\|x_i-x_j\|^2/(2\sigma^2)\}$, with $\sigma$ the median of the positive pairwise distances in the stratum, took the $K/2$ eigenvectors of the symmetric normalized Laplacian with the smallest eigenvalues, normalized the rows, and clustered them by k-means with ten starts.
+
+\paragraph{Admissible partitions.} A partition was admissible if each stratum had exactly $K/2$ clusters and every cluster held at least two sites. Each algorithm and resolution was tried up to 80 times: once on the coordinates as they were, then with independent Gaussian jitter of standard deviation 0.03 added to the standardized coordinates, about 3.45~km in longitude and 2.60~km in latitude at the mean latitude, against a median nearest-neighbor distance of 5.89~km. The jitter only steered the search; each partition kept was scored on the coordinates without jitter. The first admissible partition was kept, so each algorithm and resolution gave at most one. Eight of the 15 combinations were admissible (Table~2.1): Ward and k-medoids at $K=8$ only, k-means and spectral clustering at all three resolutions, and average linkage at none. This set depended on the random stream. In 20 independent restart streams, k-medoids reached an admissible partition at $K=12$ within 80 attempts in three (at attempts 3, 17, and 65), but it did not in the deposited stream. In the original program, cluster numbers determine how the program assigns successive random draws to allocations and to the bootstrap samples used to score them. Different systems can number the same groups of sites differently. The reproduction script refits each partition, checks its membership site by site, and restores the original cluster numbers before drawing allocations.
+
+\paragraph{A density-based alternative.} HDBSCAN (hierarchical density-based spatial clustering of applications with noise) \citep{campello2013density} was screened on kilometer coordinates, with and without elevation as a third coordinate. With a minimum cluster size of two, it gave 16 clusters and left four sites unassigned; with three, 12 clusters and six sites unassigned; with four, five clusters and 15 sites unassigned, the same in both spaces. A trial must allocate every site, so HDBSCAN was not used.
+
+\paragraph{Allocations.} An allocation assigned half of each stratum's clusters to the treatment arm. At $K=8$, each partition had 36 such allocations, and all were scored; at $K=12$ and 16, each partition had 400 and 4,900, respectively, and 50 were drawn at random. The engine scored 344 allocations. Allocations identical at the site level were merged, keeping the copy with the highest composite score, and 331 remained (Table~2.1). These 331 allocations were also the candidates of the other cluster pools in the main text: the top 40 by Population Balance alone, by Mobility Network Leakage alone, by the two combined, and by the composite without its three topological metrics (Euler Characteristic, Persistence Gap, and Variational Free Energy), the last two with their weights renormalized.
+
+\begin{table}[htbp]\centering\small
+\caption{The eight admissible partitions: the allocations scored, those kept after allocations identical at the site level were merged, the number in the top 40 of the composite, and the median composite score of those kept. The last two columns give the value of the Variational Free Energy metric and its standardized gain $Z$ (Section~3), which were the same for every allocation of a partition (Section~4).}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Algorithm & $K$ & Scored & Kept & Top 40 & \twoline{Median}{composite} & \twoline{Variational}{free energy} & $Z$\\
+\midrule
+\tablerows{1}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------------------------
+\section{The ten metrics}
+The metrics fell into three groups, called pillars in the code: balance between the arms, topology and spatial cohesion, and exposure across the arms (Table~2.2). Distances between sites were haversine distances in kilometers; areas and the persistence point clouds used the Universal Transverse Mercator projection, zone 36N. Elevations came from Amazon Web Services terrain tiles (617 to 1,403~m). Several derived site features entered several metrics: the water-proximity proxy $\omega_i=1-\{\mathrm{rank}(\mathrm{elevation}_i)-1\}/56$, which is a rank of elevation and not a measure of water (Section~4); its median split, called BordersWater in the code; and two interaction features, standardized latitude times $\omega_i$ and standardized elevation times $\omega_i$, the second written $\xi_i$ below.
+
+\begin{table}[htbp]\centering\small
+\caption{The ten metrics by pillar: what each was computed on, the direction preferred, and the two weighting factors and the fused weight of Section~3. The weights are those of the composite. AUC, area under the curve.}
+\begin{tabular}{cL{3.3cm}L{4.3cm}lrrr}
+\toprule
+Pillar & Metric & Computed on & Preferred & CRITIC & Entropy & Weight\\
+\midrule
+\tablerows{2}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Pillar 1: balance between the arms.}
+\begin{itemize}
+\item \emph{Population Balance.} With $\bar x_{Tv}$ and $\bar x_{Cv}$ the arm means of covariate $v$,
+\begin{equation}
+B=\Big\{\sum_{v}w_v\,(\bar x_{Tv}-\bar x_{Cv})^2\Big\}^{1/2},
+\end{equation}
+over four covariates: baseline prevalence times 100, elevation in meters, the log examined count, and $\omega_i$. The weights $w_v$ came from the procedure of Section~3 applied to the $57\times4$ covariate matrix: 0.199, 0.225, 0.290, and 0.286, in that order. The differences entered in raw units, without standardization.
+\item \emph{Wasserstein Distance.} For each of six features, the four covariates above and the two interaction features, each standardized over the 57 sites, the empirical quantile functions of the two arms were compared at 101 equally spaced probabilities, and the mean absolute difference was taken. The engine averaged these approximations to the one-dimensional Wasserstein distance \citep{villani2008optimal} over the six features. It is a feature-by-feature, one-dimensional approximation and does not compare the joint distributions.
+\item \emph{Density Symmetry.} For each arm, $\eta=n_{\mathrm{arm}}/\sum_{i\in\mathrm{arm}}A_i(1+|\xi_i|)$, where $A_i$ was the area in km$^2$ of site $i$'s Voronoi cell \citep{baddeley2015spatial}, clipped to the convex hull of the sites buffered by 20~km. The design engine defined its density symmetry as $1-|\eta_T-\eta_C|/(\eta_T+\eta_C)$, preferred large.
+\end{itemize}
+
+\paragraph{Pillar 2: topology and spatial cohesion.}
+\begin{itemize}
+\item \emph{Euler Characteristic.} The number of connected pieces of the union of the treated arm's Voronoi cells, the zeroth Betti number $b_0$. Holes were not subtracted, and the control arm was not counted, so the quantity is not the Euler characteristic.
+\item \emph{Persistence Gap.} For each arm, a Vietoris--Rips complex was built on the sites' easting, northing, and elevation, all in kilometers, up to the diameter of the full site cloud, and the persistence diagram of its one-dimensional features was computed with the R package for topological data analysis (TDA) and the Geometry Understanding in Higher Dimensions (GUDHI) library (\texttt{TDA::ripsDiag}) \citep{maria2014gudhi, fasy2021tda}. The metric was the cost returned by \texttt{TDA::wasserstein} with $p=2$,
+\begin{equation}
+W=\inf_{\gamma}\sum_{x}\|x-\gamma(x)\|_\infty^{2},
+\end{equation}
+over matchings $\gamma$ of the two diagrams in which unmatched points go to the diagonal, with no outer square root. Each arm needed at least three sites. An earlier build had mixed degrees with meters, which let elevation dominate the distances; the deposited scores used the corrected coordinates (\texttt{CORRECTION_NOTE_persistence_gap.md} in the earlier Open Science Framework (OSF) release).
+\item \emph{Spatial Mixing.} The ratio $R(10)/\max\{R(2),10^{-6}\}$ of the risk asymmetry of Equation~(2.3) at $\lambda=10$ and 2~km, from the same bootstrap resamples as the Contamination AUC.
+\item \emph{Variational Free Energy.} Baseline prevalence (times 100) was fitted by a generalized additive model with a thin-plate spline of longitude and latitude and a smooth of elevation within each level of BordersWater \citep{wood2003thinplate}. The Gaussian fit used the default generalized cross-validation in \texttt{mgcv::gam}. Its residuals were regressed by least squares on the cluster factor of the partition, and the metric was the Bayesian information criterion (BIC) of that regression. It is a BIC, not a variational bound, and the arm does not enter it.
+\end{itemize}
+
+\paragraph{Pillar 3: exposure across the arms.} Let $p_i$ be the baseline prevalence of site $i$ and $N_i$ its examined count.
+\begin{itemize}
+\item \emph{Contamination AUC.} With $W_{ij}=\exp(-d_{ij}/\lambda)$ and $W_{ii}=0$, let $h_i(S)=\max\{10^{-6},\sum_{j\in S}W_{ij}\}$ for an opposite arm $S$. The risk asymmetry at scale $\lambda$ was
+\begin{equation}
+R(\lambda)=\Bigg|\frac{1}{|T|}\sum_{i\in T}\frac{\sum_{j\in C}W_{ij}\,100p_j}{h_i(C)}-\frac{1}{|C|}\sum_{j\in C}\frac{\sum_{i\in T}W_{ji}\,100p_i}{h_j(T)}\Bigg|.
+\end{equation}
+When the sum of the cross-arm weights fell below the floor, the site contributed less than its exposure-weighted mean prevalence. The metric was the trapezoidal integral of $R(\lambda)$ over $\lambda=0.5,1.0,\ldots,10$~km.
+\item \emph{Frontier Risk.} With the mass $p_iN_i$, the share of the total mass at sites that had a site of the other arm within $r$~km was integrated over $r=0.5,1.0,\ldots,5$~km.
+\item \emph{Mobility Network Leakage.} With the flux $F_{ij}=p_iN_i\,p_jN_j/d_{ij}^{\beta}$, the share of the total flux that crossed between the arms was integrated over $\beta=1.0,1.5,\ldots,3.0$.
+\end{itemize}
+Each bootstrap drew whole clusters with replacement. The engine drew six resamples per allocation for each profile, using the same resamples for Contamination AUC and Spatial Mixing. Those two metrics and Mobility Network Leakage averaged the resamples containing both arms. Frontier Risk used all six. The engine also floored the denominators of the Frontier Risk mass share and the Mobility Network Leakage flux share at $10^{-6}$ in their respective units. The corresponding mass and finite-flux sums exceeded the threshold in every draw used.
+
+% ----------------------------------------------------------------------------------------------
+\section{Weighting and the composite score}
+\paragraph{Reference distribution.} Each metric was standardized against 1,000 random allocations. Each random allocation chose one of the eight partitions with equal probability and then a balanced split of each stratum's clusters at random; all 1,000 were kept. With $\mu_j$ and $\sigma_j$ the mean and standard deviation of metric $j$ over these allocations, the standardized gain of allocation $m$ was
+\begin{equation}
+Z_{mj}=o_j\,(x_{mj}-\mu_j)/\sigma_j,
+\end{equation}
+with $o_j=-1$ for the nine metrics preferred small and $o_j=1$ for Density Symmetry, so that a positive $Z$ placed the allocation on the preferred side of the random-allocation mean.
+
+\paragraph{Weights.} One procedure was applied to two matrices: the $57\times4$ covariate matrix, which gave the covariate weights of Population Balance, and the $344\times10$ matrix of standardized gains of all scored allocations, before merging, which gave the metric weights. Each column was first rescaled to $[0,1]$ by its range. Three factors were computed, each normalized to sum to one:
+\begin{itemize}
+\item CRITIC \citep{diakoulaki1995critic}: the column's standard deviation times $\sum_k(1-r_{jk})$, with $r_{jk}$ the signed Pearson correlation between columns;
+\item entropy \citep{shannon1948mathematical}: $1-E_j$, with $E_j=-\sum_i q_{ij}\log q_{ij}/\log N$ and $q_{ij}$ the column's values divided by their sum;
+\item rank stability: the reciprocal of the sum of $10^{-6}$ and the variance of the column's mean rank over 250 bootstrap resamples.
+\end{itemize}
+The weight was the normalized geometric mean of the three factors. The rank-stability factor carried no information: the mean rank of $N$ values is always $(N+1)/2$, so its variance was zero for every column, the factor was the same for all, and the weight reduced to the normalized cube root of the CRITIC and entropy product. Recomputed this way, the weights matched the deposited ones, and the largest absolute difference from the deposited composite was about $2.2\times10^{-16}$; a square root in place of the cube root would have moved it by up to 0.195.
+
+\paragraph{Composite score.} The composite was $S_m=\sum_jw_jZ_{mj}$. The engine ranked all 331 retained allocations by this score. The design specified a uniform draw from the top 40, as in covariate-constrained randomization \citep{li2017}. The code also rescaled $S_m$ to the range 0 to 100 over the 331 allocations and called the result an optimality index. The rescaling is increasing and changes no ranking, and it is not used here. A weighted sum is compensatory \citep{hwang1981multiple}: a large gain on one metric offsets a loss on another. Figure~2.2 shows the composite scores of the 344 scored allocations by partition.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../../figures/composite_boxplot_MAP.png}
+\caption{Composite scores of the 344 scored allocations by partition, as drawn by the deposited code. The dashed line at zero marks the mean composite of the random allocations. Part of the difference between resolutions came from the Variational Free Energy term, which was the same for every allocation of a partition (Section~4 and Table~2.1). Claude (Anthropic) assisted with the R code that computed and plotted these scores.}
+\end{figure}
+
+% ----------------------------------------------------------------------------------------------
+\section{Defects found}
+Table~2.3 lists the defects found in the metrics and the composite. Four of them bear on what the composite selected.
+
+\paragraph{The Variational Free Energy metric scored the partition, not the allocation.} Its regression has the cluster factor but not the arm, so every allocation of a partition received the same value: the metric took eight values in the 344 scored allocations, one per partition (Table~2.1). It had the largest weight of the ten, 0.220, and the largest entropy factor, 0.419. The BIC rose with the number of clusters, from 493 to 494 at $K=8$ to 503 at $K=12$ and 512 to 515 at $K=16$, so its standardized gain was 0.822 to 0.998 for the four partitions at $K=8$, $-0.249$ and $-0.339$ at $K=12$, and $-1.368$ and $-1.7475$ at $K=16$. It thus moved whole partitions up or down the ranking and favored the coarsest. With its term left out and the other weights unchanged, the top 40 held 21 allocations at $K=8$, 15 at $K=12$, and four at $K=16$, against 37, three, and none with it. The composite pool's concentration at $K=8$ came largely from this one term.
+
+\paragraph{The score was not symmetric in the arm labels.} The Euler Characteristic counted the treated arm only, and it differed between an allocation at $K=8$ and its arm-swapped complement for 124 of the 144 scored allocations (62 of 72 unordered pairs), by up to two pieces. The bootstrap metrics drew new resamples for each allocation, so Contamination AUC, Spatial Mixing, and Mobility Network Leakage differed between an allocation and its complement for all 144 scored allocations; Frontier Risk was zero in all of them. As a result, only 20 of the 40 allocations in the pool had their complement in the pool, and the treated arm's mean logit baseline exceeded the control arm's by 0.132 on average. The main text (Results) reports what this tilt did to the pool's bias, and Additional file~1 shows how it was removed.
+
+\paragraph{Population Balance measured elevation.} Its differences entered in raw units, and elevation, in meters, had a standard deviation of 173 against 19.6 for prevalence in percent. Over the 331 allocations, elevation supplied 97.9\% to 99.9998\% of the squared metric, with a median of 99.88\%. Balance on baseline prevalence entered the composite mainly through the Wasserstein Distance, which standardized its features.
+
+\paragraph{Frontier Risk was zero for most allocations.} Its buffers reached 5~km, but 34 of the 57 sites had no other site within 5~km, and the median distance to the nearest site was 5.89~km. It was zero for 297 of the 331 allocations, so it separated only the other 34.
+
+\paragraph{Other defects.} The water-proximity proxy had a Spearman correlation of $-1$ with elevation: it marks low-lying sites and says nothing about water. Spatial Mixing divided by the risk asymmetry at 2~km, which could be near zero, so its distribution over the random allocations was heavy-tailed (mean $5.30\times10^{5}$, standard deviation $2.90\times10^{6}$), and 319 of the 331 allocations had nearly the same gain on it, between 0.18 and 0.19. The rank-stability weight was constant (Section~3). The analyses kept the spectral bandwidth rule, the cap of 50 allocations at $K=12$ and 16, and the reference size of 1,000 draws fixed.
+
+\paragraph{Effect of the cross-arm weight floor.} We recalculated the two risk-asymmetry metrics on the original bootstrap resamples using the actual cross-arm weight sums in Equation~(2.3). We kept the separate denominator floor in the Spatial Mixing ratio. For the allocation that ranked first in the deposited score, Spatial Mixing fell from 6.38 to 0.768. After recalculating the reference gains and composite weights, the two pools shared 31 of their 40 allocations, and the original leader ranked second. The primary trial simulations used the deposited pool. In a separate comparison with fair arm labels, both composite pools had higher root-mean-square error (RMSE) than either original site strategy at zero contamination and lower RMSE at $c=0.35$ under all three variance structures. Across these endpoints, the largest absolute change in estimated RMSE after replacing the deposited pool was 0.0025. Additional file~6 contains the paired score calculations in \texttt{reframe_runs/score_floor/}.
+
+\begin{table}[htbp]\centering\small
+\caption{Defects found in the metrics and the composite.}
+\begin{tabular}{L{3.4cm}L{5.0cm}L{6.1cm}}
+\toprule
+Metric & What the code does & Consequence on this geography\\
+\midrule
+\tablerows{3}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~2.3 shows the mean standardized gain of each partition on each metric. Its Variational Free Energy column is the gain of Table~2.1, the same for every allocation of a partition.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/metric_tradeoffs_heatmap_MAP.png}
+\caption{Mean standardized gain $Z$ of each partition's scored allocations on each metric, as drawn by the deposited code; warmer is better than the random allocations, and cooler is worse. Claude (Anthropic) assisted with the R code that computed the gains and drew the heatmap.}
+\end{figure}
+
+% ----------------------------------------------------------------------------------------------
+\section{The influence of each metric on the ranking}
+Over the 331 allocations, the standardized gains of the ten metrics had a mean absolute Pearson correlation of 0.1595. The largest correlation was 0.820, between Population Balance and the Wasserstein Distance. The participation ratio of the correlation matrix's eigenvalues, $(\sum\lambda)^2/\sum\lambda^2$, was 6.98, and eight principal components were needed for 90\% of the variance. The metrics were thus correlated only weakly, but they share inputs (the same distances, masses, and prevalences), so weak correlation does not mean that they measure different things.
+
+Table~2.4 gives the leave-one-out ablation. Each metric's weighted term was dropped in turn, the other weights were left as they were, and the 331 allocations were ranked again. The Spearman correlation with the full ranking ranged from 0.819, with the Variational Free Energy dropped, to 0.997, with Spatial Mixing dropped. The allocation with the highest score stayed first in seven of the ten reduced rankings and second in the other three. With equal weights, it also stayed first, 34 of the top 40 were the same, the Spearman correlation with the full ranking was 0.956, and the top 40 held 32 allocations at $K=8$ and eight at $K=12$. These checks show which metrics moved the ranking, not whether the ranking selected better trials; the simulation in the main text answers that question.
+
+\begin{table}[htbp]\centering\small
+\caption{Leave-one-out ablation of the composite ranking over the 331 allocations, by weight: the Spearman correlation of the reduced ranking with the full ranking, the mean absolute change of rank, and the rank of the allocation with the highest full score.}
+\begin{tabular}{lrrrr}
+\toprule
+Metric dropped & Weight & Spearman & \twoline{Mean rank}{change} & \twoline{Rank of the}{leader}\\
+\midrule
+\tablerows{4}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------------------------
+\section{The allocation with the highest score}
+The deposited paper featured the allocation with the highest composite, a spectral partition at $K=8$ with a score of 0.859. The best allocations of the Ward and k-medoids partitions at $K=8$ scored 0.809 and 0.798. The design sampled uniformly from all 40 allocations. The highest-scoring allocation illustrates one possible draw. Table~2.5 gives its metrics, and Figure~2.4 shows its standardized gains, which were positive on all ten metrics. Table~2.6 gives its arms.
+
+\begin{table}[htbp]\centering\small
+\caption{The allocation with the highest composite score: each metric's weight, its value for the allocation, the mean and standard deviation (SD) of the metric over the 1,000 random allocations, and the standardized gain $Z$.}
+\begin{tabular}{llrrrrr}
+\toprule
+Metric & Preferred & Weight & Allocation & \twoline{Random}{mean} & \twoline{Random}{SD} & $Z$\\
+\midrule
+\tablerows{5}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{The arms of the allocation with the highest composite score. The site column gives the total and the south/north counts. The archived examination counts include both assays at the three paired-assay sites. The next column counts each paired-assay sample once (Additional file~1). The weighted baseline uses the archived counts. Here $s_i$ denotes saturated cross-arm exposure.}
+\begin{tabular}{lrrrrrr}
+\toprule
+Arm & Sites & \twoline{Examined,}{as used} & \twoline{Examined,}{counted once} & \twoline{Mean}{baseline} & \twoline{Weighted}{baseline} & \twoline{Mean}{$s_i$}\\
+\midrule
+\tablerows{6}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every allocation was balanced in clusters within each stratum, not in sites or people. The spectral clusters differed in size, so this allocation treated 21 sites and left 36 as controls. All three sites recorded twice were in the control arm, whose examined count was 11,233 as used and 7,717 counted once, against 2,564 in the treated arm. The arms also differed in baseline risk: mean prevalence was 0.601 in the treated arm and 0.516 in the control arm, and the mean logit baseline was 0.408 higher in the treated arm. The standardized gain on Population Balance was 1.376. Elevation accounted for 99.1\% of the squared raw balance score, so the gain alone does not establish balance on prevalence. The allocation's Spatial Mixing value, 6.38, meant that the exposure asymmetry at 10~km was about six times that at 2~km, which is not insulation at long range; its positive gain only records that the random allocations had a heavier tail. Its Frontier Risk was zero, as for 297 of the 331 allocations. A trial that drew this allocation would start with these differences between the arms, and its analysis would need to adjust for baseline risk.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{../../figures/optimization_profile_MAP.png}
+\caption{Standardized gains $Z$ of the allocation with the highest composite score, as drawn by the deposited code (the values of Table~2.5, rounded to two decimals in the plot). Claude (Anthropic) assisted with the R code that calculated and plotted this allocation's gains.}
+\end{figure}
+
+% ----------------------------------------------------------------------------------------------
+\section{A directed form of the flux}
+The mobility flux of Pillar 3 is symmetric, $F_{ij}=F_{ji}$. Using the production and attraction terms of spatial interaction models \citep{wilson1971}, the engine defined a directed diagnostic outside the score, with production $p_iN_i$, attraction $N_j$, and friction exponent two:
+\begin{equation}
+F_{i\to j}=\frac{p_iN_i\,N_j}{\tilde d_{ij}^{\,2}},\qquad \mathrm{NET}_i=\sum_{j\ne i}F_{i\to j}-\sum_{j\ne i}F_{j\to i}=N_i\sum_{j\ne i}\frac{N_j\,(p_i-p_j)}{\tilde d_{ij}^{\,2}},
+\end{equation}
+with distances floored at 0.5~km ($\tilde d_{ij}$). By the second form, a site is a net source ($\mathrm{NET}_i>0$) exactly when its prevalence exceeds the mean prevalence of the other sites weighted by $N_j/\tilde d_{ij}^{\,2}$. Figure~2.5 maps $\mathrm{NET}_i$ on the 110 aggregated survey points from 2009 on, before the filter that left 57 sites. High-prevalence sites appear as sources and low-prevalence sites as sinks, which is this identity, not a measured route of transmission. On the Louisiana geography, a design objective built on the directed flux did not improve on the symmetric one (Additional file~4).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/map_directed_3D_uganda.png}
+\caption{Net directed flux $\mathrm{NET}_i$ at the 110 aggregated survey points from 2009 on, placed at their terrain elevation (lifted 130~m for legibility), as drawn by the deposited code. Red, net source; blue, net sink; marker size proportional to $|\mathrm{NET}_i|$. The accompanying package supplies the display grid and this static figure for offline use. The rotatable version is in the earlier OSF code and data release (v1.2.0) \citep{iben2026crtdeposit}. Codex (OpenAI) assisted in adapting the deposited R renderer for offline reproduction from the survey records and archived terrain grid.}
+\end{figure}
+
+% ----------------------------------------------------------------------------------------------
+\section{Where the numbers come from}
+{\raggedright Paths are relative to the version 2 package; \texttt{reframe_runs/} holds the files added for the revised paper, and \texttt{supporting/} holds the files carried over from the earlier version 1.2.0 deposit.
+\begin{itemize}
+\item The engine, its scores, and Figures~2.2 to~2.4: \texttt{supporting/PROPOSED_design_selection_MAP.R}, which saved the 344 scored allocations in \texttt{cache/ds_results.rds}. Figure~2.5 uses the plotting code in \texttt{supporting/PROPOSED_map_vignette_3D.R}. The accompanying archive provides the terrain grid for offline rendering and recalculates the site locations and fluxes from the survey records.
+\item The HDBSCAN screen: \texttt{supporting/PROPOSED_hdbscan_screen_MAP.R} and \texttt{.csv}. The restart streams of k-medoids at $K=12$: \texttt{supporting/PROPOSED_text_claims_MAP.csv}, row \texttt{clara_k12_streams}.
+\item The arm-swap comparisons and the pool's tilt: \texttt{reframe_runs/armswap_check/armswap_metric_check.R} and \texttt{armswap_check.R}, with outputs in \texttt{reframe_runs/armswap_check/out/}.
+\item The rows of Tables~2.1 to~2.6: \texttt{reframe_runs/additional_files_numbers/af3_numbers.R}, with the claims written before it ran in \texttt{CLAIMS_TO_TEST_af3_before_run.txt} and its output in \texttt{out/af3_numbers_output.txt}. It reads the cache, recomputes the weights with the engine's own function, and reproduces the deposited leave-one-out, equal-weight, and profile files (\texttt{supporting/PROPOSED_loo_ablation_MAP.csv}, \texttt{PROPOSED_equal_weights_check_MAP.csv}, \texttt{PROPOSED_selected_design_profile_MAP.csv}, and \texttt{PROPOSED_selected_design_arms_MAP.csv}) exactly.
+\end{itemize}
+For the weight-floor sensitivity, \texttt{reframe_runs/score_floor/compute.R} recalculated the scores and selected the pools. In that directory, \texttt{outcomes.R} simulated the endpoint comparisons and \texttt{outcomes_summary.R} summarized their RMSE. The script \texttt{af3_numbers.R} wrote the table rows to \texttt{reframe_runs/additional_files_numbers/out/}. This file includes those rows directly. The script and its output files keep the prefix \texttt{af3} from an earlier numbering of the additional files: Tables~2.1 to~2.6 are read from \texttt{af3_table_3_1.tex} to \texttt{af3_table_3_6.tex}. \par}
+
+\bibliographystyle{plainnat}
+\bibliography{../BMC_verified_references}
+
+\end{document}

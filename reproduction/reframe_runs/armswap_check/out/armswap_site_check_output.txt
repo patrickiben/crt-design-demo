@@ -1,0 +1,78 @@
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+== 1. Noise-free site least-squares bias at c = 0.35 (mean over each pool), as drawn and with the arm labels flipped
+ design estimator null_drawn null_flip eff_drawn eff_flip fair_minus_drawn additivity_gap
+     SR     naive     0.0037   -0.0037    0.2817   0.2744          -0.0037         0.0000
+     SR  corezone     0.0014   -0.0014    0.2310   0.2281          -0.0014         0.0000
+     CR     naive     0.0012   -0.0012    0.2809   0.2785          -0.0012         0.0000
+     CR  corezone    -0.0014    0.0014    0.2292   0.2319           0.0014         0.0000
+    CRR     naive    -0.0127    0.0127    0.2354   0.2607           0.0127         0.0000
+    CRR  corezone    -0.0062    0.0062    0.1819   0.1942           0.0062        -0.0000
+largest |additivity gap| (fair-coin change with the effect plus the no-effect bias as drawn): 0.0000
+
+== 2. Site rows, c = 0.35, effect log 0.5: bias and RMSE as simulated and with the no-effect bias subtracted
+ structure design estimator   bias bias_corrected   rmse rmse_corrected  power
+      none     SR     naive 0.2775         0.2738 0.3154         0.3122 0.8640
+       k10     SR     naive 0.2800         0.2763 0.3190         0.3158 0.8450
+       k50     SR     naive 0.2877         0.2840 0.3248         0.3216 0.8670
+      none     CR     naive 0.2744         0.2732 0.3073         0.3062 0.8930
+       k10     CR     naive 0.2783         0.2771 0.3133         0.3122 0.8710
+       k50     CR     naive 0.2732         0.2720 0.3079         0.3068 0.8920
+      none    CRR     naive 0.2394         0.2521 0.2737         0.2848 0.9400
+       k10    CRR     naive 0.2365         0.2492 0.2726         0.2836 0.9300
+       k50    CRR     naive 0.2285         0.2412 0.2654         0.2764 0.9440
+      none     SR  corezone 0.2372         0.2358 0.2887         0.2875 0.8150
+       k10     SR  corezone 0.2320         0.2306 0.2925         0.2914 0.8080
+       k50     SR  corezone 0.2373         0.2359 0.2964         0.2952 0.8080
+      none     CR  corezone 0.2315         0.2329 0.2813         0.2824 0.8560
+       k10     CR  corezone 0.2295         0.2309 0.2856         0.2867 0.8340
+       k50     CR  corezone 0.2272         0.2286 0.2882         0.2893 0.8410
+      none    CRR  corezone 0.1743         0.1805 0.2347         0.2393 0.9180
+       k10    CRR  corezone 0.1847         0.1909 0.2558         0.2603 0.8810
+       k50    CRR  corezone 0.1769         0.1831 0.2549         0.2592 0.8900
+naive    SR  bias across structures: simulated 0.2775 to 0.2877, corrected 0.2738 to 0.2840
+naive    CR  bias across structures: simulated 0.2732 to 0.2783, corrected 0.2720 to 0.2771
+naive    CRR bias across structures: simulated 0.2285 to 0.2394, corrected 0.2412 to 0.2521
+corezone SR  bias across structures: simulated 0.2320 to 0.2373, corrected 0.2306 to 0.2359
+corezone CR  bias across structures: simulated 0.2272 to 0.2315, corrected 0.2286 to 0.2329
+corezone CRR bias across structures: simulated 0.1743 to 0.1847, corrected 0.1805 to 0.1909
+
+== 3. Crossover strength (as in armswap_check.R, section 5) with the cluster bias corrected, and the site bias as simulated or corrected
+none against SR : site bias as simulated 0.12 to 0.16 | site bias corrected 0.12 to 0.16
+none against CRR: site bias as simulated 0.12 to 0.18 | site bias corrected 0.11 to 0.17
+k10  against SR : site bias as simulated 0.15 to 0.19 | site bias corrected 0.15 to 0.20
+k10  against CRR: site bias as simulated 0.19 to 0.24 | site bias corrected 0.18 to 0.23
+k50  against SR : site bias as simulated 0.19 to 0.24 | site bias corrected 0.20 to 0.24
+k50  against CRR: site bias as simulated 0.26 to 0.32 | site bias corrected 0.24 to 0.30
+
+== 4. Largest unadjusted cluster RMSE (artifact subtracted) against the smallest site RMSE, unadjusted or most exposed excluded
+none largest cluster 0.2006 | smallest site: simulated 0.2347 (CRR corezone), corrected 0.2393 (CRR corezone)
+k10  largest cluster 0.2152 | smallest site: simulated 0.2558 (CRR corezone), corrected 0.2603 (CRR corezone)
+k50  largest cluster 0.2351 | smallest site: simulated 0.2549 (CRR corezone), corrected 0.2592 (CRR corezone)
+
+== 5. Mass check: noise-free unadjusted site bias at c = 0.35 with the no-effect bias of each version's pool subtracted
+reproduces part2_mass_versions.csv (SR and re-chosen CRR): largest difference 5.00e-16
+         version     SR SR_corrected    CRR CRR_null CRR_corrected largest_cluster_fair
+ examined_counts 0.2764       0.2785 0.2354  -0.0127        0.2480               0.1244
+    equal_masses 0.2794       0.2797 0.2408  -0.0080        0.2489               0.1033
+       shuffle_1 0.2806       0.2821 0.2448  -0.0061        0.2510               0.1161
+       shuffle_2 0.2778       0.2777 0.2418   0.0015        0.2403               0.1223
+       shuffle_3 0.2761       0.2754 0.2485   0.0050        0.2434               0.1123
+       shuffle_4 0.2764       0.2747 0.2210  -0.0159        0.2369               0.1166
+       shuffle_5 0.2702       0.2735 0.2630   0.0152        0.2477               0.1204
+       shuffle_6 0.2761       0.2756 0.2266  -0.0152        0.2419               0.1201
+       shuffle_7 0.2741       0.2758 0.2307  -0.0137        0.2444               0.1261
+       shuffle_8 0.2762       0.2766 0.2531   0.0068        0.2462               0.1244
+       shuffle_9 0.2768       0.2786 0.2273  -0.0199        0.2473               0.1323
+      shuffle_10 0.2807       0.2784 0.2469  -0.0021        0.2491               0.1285
+      shuffle_11 0.2734       0.2760 0.2301  -0.0130        0.2431               0.1259
+      shuffle_12 0.2735       0.2732 0.2446   0.0020        0.2426               0.1195
+      shuffle_13 0.2751       0.2755 0.2373  -0.0078        0.2451               0.1202
+      shuffle_14 0.2767       0.2776 0.2504  -0.0027        0.2532               0.1254
+      shuffle_15 0.2732       0.2774 0.2527   0.0035        0.2492               0.1338
+      shuffle_16 0.2784       0.2788 0.2300  -0.0199        0.2499               0.1328
+      shuffle_17 0.2707       0.2722 0.2426   0.0044        0.2381               0.1196
+      shuffle_18 0.2756       0.2770 0.2333  -0.0142        0.2474               0.1210
+      shuffle_19 0.2755       0.2759 0.2358  -0.0139        0.2496               0.1166
+      shuffle_20 0.2792       0.2770 0.2387  -0.0054        0.2441               0.1194
+simple randomization: 0.270 to 0.281 as drawn, 0.272 to 0.282 corrected; re-chosen CRR: 0.221 to 0.263 as drawn, 0.237 to 0.253 corrected
+smallest gap, re-chosen CRR minus the largest fair-coin cluster row, over the 22 versions: as drawn 0.095, corrected 0.115 (versions below: 0)

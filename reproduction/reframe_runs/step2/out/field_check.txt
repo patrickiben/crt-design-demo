@@ -1,0 +1,2 @@
+range 10 km: site variance mean 0.1730 (target 0.1732) | nearest-neighbor correlation, median 0.279 (target 0.277) | a pair 336 km apart: -0.001 (target 0.000)
+range 50 km: site variance mean 0.1728 (target 0.1732) | nearest-neighbor correlation, median 0.444 (target 0.444) | a pair 336 km apart: -0.000 (target 0.001)

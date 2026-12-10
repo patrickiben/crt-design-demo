@@ -1,0 +1,85 @@
+PART A: four cluster-level estimators, 4000 replicates per cell, 6 s. Monte Carlo error of a rejection rate near 0.05: 0.0034
+
+Type I error, independent sites, c = 0, no effect:
+                 estimator   FULL  SR-K8 SR-cluster
+     a_deposited_two_stage 0.0650 0.0602     0.0608
+      b_Welch_on_residuals 0.0545 0.0475     0.0535
+ c_stratified_on_residuals 0.0490 0.0437     0.0493
+          d_cluster_ANCOVA 0.0380 0.0488     0.0482
+
+Type I error, half the variance shared at 50 km, c = 0, no effect:
+                 estimator   FULL  SR-K8 SR-cluster
+     a_deposited_two_stage 0.0698 0.0673     0.0612
+      b_Welch_on_residuals 0.0597 0.0552     0.0532
+ c_stratified_on_residuals 0.0558 0.0525     0.0460
+          d_cluster_ANCOVA 0.0540 0.0480     0.0480
+
+Bias, independent sites, c = 0, effect log 0.5:
+                 estimator    FULL  SR-K8 SR-cluster
+     a_deposited_two_stage  0.0180 0.0233     0.0236
+      b_Welch_on_residuals  0.0180 0.0233     0.0236
+ c_stratified_on_residuals  0.0180 0.0233     0.0236
+          d_cluster_ANCOVA -0.0004 0.0021     0.0010
+
+Power, independent sites, c = 0, effect log 0.5:
+                 estimator   FULL  SR-K8 SR-cluster
+     a_deposited_two_stage 0.9478 0.9350     0.9660
+      b_Welch_on_residuals 0.9238 0.9067     0.9532
+ c_stratified_on_residuals 0.9300 0.9200     0.9605
+          d_cluster_ANCOVA 0.8890 0.8698     0.9442
+
+RMSE, independent sites, c = 0, effect log 0.5:
+                 estimator   FULL  SR-K8 SR-cluster
+     a_deposited_two_stage 0.1543 0.1551     0.1491
+      b_Welch_on_residuals 0.1543 0.1551     0.1491
+ c_stratified_on_residuals 0.1543 0.1551     0.1491
+          d_cluster_ANCOVA 0.1581 0.1644     0.1546
+
+Bias, independent sites, c = 0.35, effect log 0.5:
+                 estimator   FULL  SR-K8 SR-cluster
+     a_deposited_two_stage 0.1155 0.1303     0.1453
+      b_Welch_on_residuals 0.1155 0.1303     0.1453
+ c_stratified_on_residuals 0.1155 0.1303     0.1453
+          d_cluster_ANCOVA 0.0903 0.1032     0.1231
+
+RMSE, independent sites, c = 0.35, effect log 0.5:
+                 estimator   FULL  SR-K8 SR-cluster
+     a_deposited_two_stage 0.1827 0.1948     0.2054
+      b_Welch_on_residuals 0.1827 0.1948     0.2054
+ c_stratified_on_residuals 0.1827 0.1948     0.2054
+          d_cluster_ANCOVA 0.1777 0.1896     0.1970
+
+Power, independent sites, c = 0.35, effect log 0.5:
+                 estimator   FULL  SR-K8 SR-cluster
+     a_deposited_two_stage 0.9140 0.8730     0.9095
+      b_Welch_on_residuals 0.8782 0.8298     0.8885
+ c_stratified_on_residuals 0.8805 0.8435     0.8932
+          d_cluster_ANCOVA 0.8258 0.7860     0.8555
+
+Neon's table (FULL, 2,000 replicates): Type I 0.0570 / 0.0505 / 0.0455 / 0.0425; bias +0.0184 / +0.0184 / +0.0184 / -0.0027; power 0.943 / 0.924 / 0.928 / 0.893; 50 km Type I 0.0620 / 0.0495 / 0.0470 / 0.0445
+
+
+PART B: exact ratio of the true variance of the site-level estimate to the expected least-squares variance, latent part only,
+with correlation 0.5 * exp(-d / range) + 0.5 * I between sites. Ratio 1 means the standard error is right.
+ range_km design analysis allocations ratio mean_of_ratios approx_type1
+       10     SR    naive        1500 1.002          1.003        0.050
+       10     SR corezone        1500 1.264          1.266        0.081
+       10     SR adjusted        1500 1.425          1.497        0.101
+       10     CR    naive        1500 0.995          0.995        0.049
+       10     CR corezone        1500 1.262          1.263        0.081
+       10     CR adjusted        1500 1.433          1.500        0.102
+       10    CRR    naive          40 1.081          1.081        0.059
+       10    CRR corezone          40 1.411          1.412        0.099
+       10    CRR adjusted          40 1.666          1.728        0.129
+ range_km design analysis allocations ratio mean_of_ratios approx_type1
+       50     SR    naive        1500 1.005          1.005        0.051
+       50     SR corezone        1500 1.450          1.455        0.104
+       50     SR adjusted        1500 1.764          1.921        0.140
+       50     CR    naive        1500 0.994          0.995        0.049
+       50     CR corezone        1500 1.451          1.455        0.104
+       50     CR adjusted        1500 1.804          1.954        0.145
+       50    CRR    naive          40 1.088          1.089        0.060
+       50    CRR corezone          40 1.744          1.748        0.138
+       50    CRR adjusted          40 2.312          2.466        0.197
+Neon's table at 50 km (ratio, approximate Type I): SR 0.990 (0.049) / 1.424 (0.100) / 1.913 (0.153); two-criterion 1.089 (0.061) / 1.748 (0.136) / 2.466 (0.209)
+Simulated Type I at 50 km (step 2): SR 0.047 / 0.094 / 0.107; balance only 0.054 / 0.098 / 0.119; two-criterion 0.063 / 0.118 / 0.162

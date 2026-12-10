@@ -1,0 +1,33 @@
+--- reframe_runs/crossover_check/run.R
++++ reframe_runs/crossover_check/with_balance_only/run_with_CR.R
+@@ -1,6 +1,10 @@
+ #!/usr/bin/env Rscript
+-# Run from this directory. Benchmark: Rscript --vanilla run.R benchmark
+-# Production: Rscript --vanilla run.R production <pairs per batch> <batches per structure> <workers>
++# Run from crossover_check/, the folder above this one, as run.R is run there:
++#   Rscript --vanilla with_balance_only/run_with_CR.R production 200 100 3
++# Variant of crossover_check/run.R (Claude (Opus 5.5), 7 December 2026): the balance-only site pool (CR) is added
++# after the nine cluster pools, and the batches go to with_balance_only/<mode>_batches_with_CR.csv. Otherwise
++# unchanged, seeds included; adding a design changes the random draws of every design.
++# Production: Rscript --vanilla with_balance_only/run_with_CR.R production <pairs per batch> <batches per structure> <workers>
+ argv <- commandArgs(trailingOnly=TRUE)
+ mode <- match.arg(argv[1], c("benchmark", "production", "validation"))
+ get_arg <- function(i, default) if (length(argv)>=i) as.integer(argv[i]) else default
+@@ -48,7 +52,7 @@
+ stopifnot(max(abs(colSums(weights)))<1e-12,max(abs(colSums(weights*arm)-1))<1e-12,
+           max(abs(drop(crossprod(b,weights))))<1e-11)
+ pool <- c(list(SR=S$SR_pool, CRR=S$CRR_pool),
+-          lapply(C$pools, function(j) ncol(S$A)+j))
++          lapply(C$pools, function(j) ncol(S$A)+j), list(CR=S$CR_pool))
+ cdf <- lapply(pool,function(j) seq_along(j)/length(j))
+ j <- C$pools[["SR-FULLmix"]]; p <- C$part[j]
+ w <- as.numeric(C$mix[p])/sum(C$mix)/as.numeric(table(p)[p])
+@@ -128,7 +132,7 @@
+ stopifnot(all(vapply(out,is.data.frame,TRUE)))
+ result <- do.call(rbind,out)
+ elapsed <- proc.time()-start
+-write.csv(result,paste0(mode,"_batches.csv"),row.names=FALSE)
++write.csv(result,file.path("with_balance_only",paste0(mode,"_batches_with_CR.csv")),row.names=FALSE)
+ cat(sprintf("%s: %d independent orientation pairs per batch; %d batches per structure; %d workers; %d grid points; %d designs; %d structures.\n", mode,batch_size,batches,workers,length(grid),length(pool),length(structures)))
+ print(elapsed)
+ cat("R version:",R.version.string," Rcpp:",as.character(packageVersion("Rcpp")),"\n")

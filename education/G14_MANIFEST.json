@@ -1,0 +1,2726 @@
+{
+  "schema_version": "g14-companion-manifest/v2",
+  "edition": "CRT Health Services and Outcomes Research Methodology (HSORM) edition — Real 90-Entry Companion Suite",
+  "status": "PENDING_HUMAN_ROWS",
+  "release_order": "AFTER_G12_FROZEN_MANUSCRIPT",
+  "authoring_note": "Built deterministically from 90 passage-by-passage entries + 28 Online Resource entries by build_hsorm_g14.py.",
+  "source_roles": {
+    "manuscript": "CRT_HSORM_manuscript.tex",
+    "companion": "companion/CRT_HSORM_Companion.md"
+  },
+  "canonical_sources": {
+    "CRT_HSORM_manuscript.tex": {
+      "sha256": "1e95d041df3ff1b54e5cceaff5e666128d63951e7f2211a6419c601251e784db",
+      "lines": 360,
+      "line_locator_basis": "one-based physical line numbers of CRT_HSORM_manuscript.tex (body numerically identical to G12-signed BMC 5m)"
+    },
+    "companion/CRT_HSORM_Companion.md": {
+      "sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+      "lines": 1300,
+      "line_locator_basis": "entry locators refer to CRT_HSORM_manuscript.tex lines"
+    }
+  },
+  "upstream_gates": {
+    "g9": {
+      "status": "GREEN",
+      "evidence_path": "companion/evidence/G9_record.md",
+      "date": "2026-12-08"
+    },
+    "g12": {
+      "status": "GREEN",
+      "manuscript_sha256": "1e95d041df3ff1b54e5cceaff5e666128d63951e7f2211a6419c601251e784db",
+      "journal_pdf_sha256": "e2630c76850c05a4883b5738663d970a4c6fe5d52de15fc533c4b692d7ad1443",
+      "evidence_path": "companion/evidence/g12_hsorm_record_2026-12-08.md",
+      "date": "2026-12-08"
+    }
+  },
+  "entry_count": 90,
+  "entries": [
+    {
+      "index": 1,
+      "key": "E01",
+      "title": "Abstract overview: spillover, the zero-exposure target, and the basic design comparison",
+      "section": "Abstract",
+      "source_range": [
+        36,
+        38
+      ],
+      "source_excerpt_sha256": "1451a9a22007b301c051aeaa47c9658b5a076bbc5f27f823080376040b00af8c",
+      "body_sha256": "6f4f6e4ff6bed402c2b0c454ff75652266ace406ab0cad5e9476f31eae936155",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "conditional-target",
+        "conditional-target-evidence",
+        "conditional-target-producer",
+        "LB1"
+      ]
+    },
+    {
+      "index": 2,
+      "key": "E02",
+      "title": "Abstract headline: when whole clusters beat the original site designs on RMSE",
+      "section": "Abstract",
+      "source_range": [
+        38,
+        38
+      ],
+      "source_excerpt_sha256": "0508d0f63c9be9472fd99e0022bf806ad07a1910dfda4444f6f82b7117a561d1",
+      "body_sha256": "c33b36156a169b09e50ec5706220da19f00a74386c42ec7811d865c0fe8d8509",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "original-crossings",
+        "original-crossings-evidence",
+        "original-crossings-producer",
+        "LB3"
+      ]
+    },
+    {
+      "index": 3,
+      "key": "E03",
+      "title": "Abstract warning: why the post hoc site search beat RMSE yet failed planned inference",
+      "section": "Abstract",
+      "source_range": [
+        38,
+        38
+      ],
+      "source_excerpt_sha256": "0508d0f63c9be9472fd99e0022bf806ad07a1910dfda4444f6f82b7117a561d1",
+      "body_sha256": "30e01e37eaa02538881aeaeb9ab98b24d60eca9bebec21fc04578158e7d177d1",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "baseline-search",
+        "searched-calibration",
+        "candidate-spread",
+        "LB4",
+        "LB5"
+      ]
+    },
+    {
+      "index": 4,
+      "key": "E04",
+      "title": "Keywords and how to orient yourself in this simulation study",
+      "section": "Abstract",
+      "source_range": [
+        40,
+        41
+      ],
+      "source_excerpt_sha256": "c18d2011748bcd5054ad630494d801b4acd26e5b0345712761ca6069761c4f1e",
+      "body_sha256": "e083c57e20b111e56b43683cf15ee7ed03cc221637907d66c95cf06f47f24228",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "source",
+        "survey"
+      ]
+    },
+    {
+      "index": 5,
+      "key": "E05",
+      "title": "Introduction: how cross-border spillover causes contamination and bias toward no effect",
+      "section": "Introduction",
+      "source_range": [
+        44,
+        45
+      ],
+      "source_excerpt_sha256": "568dd7062cb1acfbae58fd7da564588a4fa9cf7a565857122bbfcd3ff6f0c6f9",
+      "body_sha256": "747c135d0589ac6ba18abab7dcb907d4113f6308faaf12477c301be7f279e530",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "algebra"
+      ]
+    },
+    {
+      "index": 6,
+      "key": "E06",
+      "title": "Design-side remedies in prior work: covariate balance, buffers, and spatial separation",
+      "section": "Introduction",
+      "source_range": [
+        47,
+        47
+      ],
+      "source_excerpt_sha256": "1ecea7804404bc427cae9290a6311fdd93f2b8f11f7ff24b1d59aae78dd9e7c2",
+      "body_sha256": "8637ce811bcbdb6b493ba85d7697c622c4ce720dc786996d370d4354976b92ad",
+      "evidence_status": "INTERPRETIVE. This is the author's synthesis or practical guidance, not a separate quantitative measurement.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "source",
+        "LB2"
+      ]
+    },
+    {
+      "index": 7,
+      "key": "E07",
+      "title": "Theoretical interference lineages: Leung's rate-optimal designs and the bias-variance trade-off",
+      "section": "Introduction",
+      "source_range": [
+        47,
+        47
+      ],
+      "source_excerpt_sha256": "1ecea7804404bc427cae9290a6311fdd93f2b8f11f7ff24b1d59aae78dd9e7c2",
+      "body_sha256": "cd12d4adc0046d12143236140317a49bffe8687a9d7da88262c46793f8aa5535",
+      "evidence_status": "INTERPRETIVE. This is the author's synthesis or practical guidance, not a separate quantitative measurement.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "algebra"
+      ]
+    },
+    {
+      "index": 8,
+      "key": "E08",
+      "title": "Analysis-side spillover models, Watson's anchoring limit, and Walther's regular-grid study",
+      "section": "Introduction",
+      "source_range": [
+        47,
+        47
+      ],
+      "source_excerpt_sha256": "1ecea7804404bc427cae9290a6311fdd93f2b8f11f7ff24b1d59aae78dd9e7c2",
+      "body_sha256": "48c1900fc6fd7300a5b987947020c15daaba423284ab691ed398f9243f840aec",
+      "evidence_status": "INTERPRETIVE. This is the author's synthesis or practical guidance, not a separate quantitative measurement.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "source"
+      ]
+    },
+    {
+      "index": 9,
+      "key": "E09",
+      "title": "One shared estimand and the four-step design ladder on 57 Ugandan coordinates",
+      "section": "Introduction",
+      "source_range": [
+        49,
+        49
+      ],
+      "source_excerpt_sha256": "ac8f3bb4148d2c966161a5bf7627e210a8ea5ba745bdf6cf38168aa3ebdb7990",
+      "body_sha256": "8a71d2305af8815ab4ebae21acccc181ca1b1244ab732c2067d5d65b49f95f4e",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "conditional-target",
+        "groups",
+        "survey",
+        "LB1"
+      ]
+    },
+    {
+      "index": 10,
+      "key": "E10",
+      "title": "Comparing site-level and cluster-level analyses under independent and shared site risk",
+      "section": "Introduction",
+      "source_range": [
+        49,
+        49
+      ],
+      "source_excerpt_sha256": "ac8f3bb4148d2c966161a5bf7627e210a8ea5ba745bdf6cf38168aa3ebdb7990",
+      "body_sha256": "657981aa549699824cde88533491fdc2b02cf5d20d5ad84d426a8787574d1de5",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "native"
+      ]
+    },
+    {
+      "index": 11,
+      "key": "E11",
+      "title": "The four guiding questions of the study",
+      "section": "Introduction",
+      "source_range": [
+        51,
+        51
+      ],
+      "source_excerpt_sha256": "501f7017e63c1d3aca9251dba39bb8e3c47746d0c884b394dc2ef00e883088d9",
+      "body_sha256": "09e6e6d725c5235b436dd6b43ccead8e432e5ce9bc53bb445e9f528d646c0589",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "original-crossings",
+        "contaminated-zero"
+      ]
+    },
+    {
+      "index": 12,
+      "key": "E12",
+      "title": "Methods aims and ADEMP simulation reporting structure",
+      "section": "Methods",
+      "source_range": [
+        54,
+        57
+      ],
+      "source_excerpt_sha256": "adf44d34f57329e73974cc59001d23233d43950e4b937d427779743b099eae88",
+      "body_sha256": "df7fb5d60e8a61e876e52bab4c91d7a938e72d7c1e112e0eb08d6ff9e8bab0ba",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "native"
+      ]
+    },
+    {
+      "index": 13,
+      "key": "E13",
+      "title": "Setting and data: filtering Uganda MAP surveys from 110 points down to 57 sites",
+      "section": "Methods",
+      "source_range": [
+        59,
+        60
+      ],
+      "source_excerpt_sha256": "19d830066eef43a60a11cf977582aa949e5da97004d5693c98d916869aa96c35",
+      "body_sha256": "6c2065dafbaf53087e69c65720faa2da195681c1872e114b57a2f09dc1bb0992",
+      "evidence_status": "MEASURED_DATED. The values come from cited public records with a stated source and release version.",
+      "source_evidence_class": "MEASURED_DATED",
+      "evidence_class": "MEASURED_DATED",
+      "coverage_ids": [
+        "survey",
+        "assay-provenance",
+        "LB11"
+      ]
+    },
+    {
+      "index": 14,
+      "key": "E14",
+      "title": "Paired microscopy and rapid tests: why assay deduplication changes counts from 2,800 to 10,281",
+      "section": "Methods",
+      "source_range": [
+        62,
+        62
+      ],
+      "source_excerpt_sha256": "38394107c32ff90ded70262c82645a795ff5ee3e9b9c2551707390401443671e",
+      "body_sha256": "e1d38c1fbc805d6e2f1775576584353eac0ff6b5a379ba8969d5eac9df840771",
+      "evidence_status": "MEASURED_DATED. The values come from cited public records with a stated source and release version.",
+      "source_evidence_class": "MEASURED_DATED",
+      "evidence_class": "MEASURED_DATED",
+      "coverage_ids": [
+        "assay-provenance",
+        "assay-provenance-evidence",
+        "assay-provenance-producer",
+        "LB11"
+      ]
+    },
+    {
+      "index": 15,
+      "key": "E15",
+      "title": "Coordinate discrepancies (113 and 258 km), aggregate limits, and great-circle site spacing",
+      "section": "Methods",
+      "source_range": [
+        62,
+        64
+      ],
+      "source_excerpt_sha256": "d6732720e14621b5684c36bc5db59aad9d7a6188319ad1b5f4fca650a279edf5",
+      "body_sha256": "6d08e6cd0f20d699b735b619157d63b5b3b18b9e43d68ec48b5f630b13ba3088",
+      "evidence_status": "MEASURED_DATED. The values come from cited public records with a stated source and release version.",
+      "source_evidence_class": "MEASURED_DATED",
+      "evidence_class": "MEASURED_DATED",
+      "coverage_ids": [
+        "unresolved-geography",
+        "unresolved-geography-evidence",
+        "unresolved-geography-producer",
+        "LB11"
+      ]
+    },
+    {
+      "index": 16,
+      "key": "E16",
+      "title": "Stratified equal-split rule and averaging over an allocation pool",
+      "section": "Methods",
+      "source_range": [
+        66,
+        67
+      ],
+      "source_excerpt_sha256": "36a776ee1a9a141e97cad2d4992715c25a8f12fa854912740fc7e99601ab23fd",
+      "body_sha256": "63cd15b36750f59e34e3f0bfc474511a2952faed09c60a7b3fa1371a35ad0393",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "groups"
+      ]
+    },
+    {
+      "index": 17,
+      "key": "E17",
+      "title": "Site allocation: the 6,000-plan pool and the three original site strategies",
+      "section": "Methods",
+      "source_range": [
+        69,
+        74
+      ],
+      "source_excerpt_sha256": "65a4cf6c39d79149f0f08117166296efb4529361f6a61cbeda63ba8445112aa2",
+      "body_sha256": "11cf862d060c9513f6d7e1e0de032bb89751e4372d0d746e20e16668cfee951c",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "groups",
+        "score-denominator",
+        "LB2"
+      ]
+    },
+    {
+      "index": 18,
+      "key": "E18",
+      "title": "Whole-cluster partitioning: five clustering algorithms, singleton rejection, and eight admissible maps",
+      "section": "Methods",
+      "source_range": [
+        76,
+        76
+      ],
+      "source_excerpt_sha256": "dab2e866c55f6cd30d1a0bea657ca90df8aade90519f2ec36ab1de49f9065de7",
+      "body_sha256": "a67dc4eafa094d2911ad944896b2dbaa64d0b665894e1428f0579e63700acd3f",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "engine",
+        "groups",
+        "LB3"
+      ]
+    },
+    {
+      "index": 19,
+      "key": "E19",
+      "title": "Deduplicating cluster allocations to 331 plans and the three primary cluster pools",
+      "section": "Methods",
+      "source_range": [
+        78,
+        83
+      ],
+      "source_excerpt_sha256": "182c8bfb72902c131ec505ed6596b45f6e7f728112dfda91a22eb982ccc3884a",
+      "body_sha256": "9eae9f542b78457610c90cc380ffe030b7c7986004b20fbf0333fb0d7f3ed852",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "engine",
+        "engine-evidence",
+        "engine-producer",
+        "LB3"
+      ]
+    },
+    {
+      "index": 20,
+      "key": "E20",
+      "title": "The six additional cluster pools and the eight individual partition panels",
+      "section": "Methods",
+      "source_range": [
+        84,
+        84
+      ],
+      "source_excerpt_sha256": "cc83c71ffcc1f957d44d8510f90dc3a352be1ced9bcbe3a1e032cd0381e65d25",
+      "body_sha256": "61eab1ecc1b7af5712999a5ca0f9c7954a4af5a9fddb7f7285b8b0a2fe660864",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "engine",
+        "reduced-support"
+      ]
+    },
+    {
+      "index": 21,
+      "key": "E21",
+      "title": "The gravity exposure mapping and saturated cross-arm exposure s_i",
+      "section": "Methods",
+      "source_range": [
+        86,
+        87
+      ],
+      "source_excerpt_sha256": "66a952d38ba72be1a42898ea818e2f3d416322275f1dd318fa488e5d7f0a541c",
+      "body_sha256": "91443b92e38b6a147fa9b86f168670e9a66fe46a076070c9c5479afe093eddd9",
+      "evidence_status": "ANALYTIC. The statement follows from the definitions and algebra, with no simulated or empirical data involved.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "algebra",
+        "score-denominator-evidence",
+        "LB1"
+      ]
+    },
+    {
+      "index": 22,
+      "key": "E22",
+      "title": "Equation 1: defining the boundary-insulated within-site log odds ratio target",
+      "section": "Methods",
+      "source_range": [
+        89,
+        93
+      ],
+      "source_excerpt_sha256": "98ca425442ed3ac7c6d9b62727636cacbf906c0b806328a4965443ce2f6cb401",
+      "body_sha256": "75db986a49a06dc6452dd4e5abfe802aba8f2d96b3dddb78c602572e1d5567ce",
+      "evidence_status": "ANALYTIC. The statement follows from the definitions and algebra, with no simulated or empirical data involved.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "conditional-target",
+        "algebra",
+        "LB1"
+      ]
+    },
+    {
+      "index": 23,
+      "key": "E23",
+      "title": "Why zero exposure means extrapolating to all-treated versus all-control",
+      "section": "Methods",
+      "source_range": [
+        95,
+        95
+      ],
+      "source_excerpt_sha256": "62df13200ec56e3ff38baac6d463f18f794778fe867b7ec412c4ba3ce6230780",
+      "body_sha256": "fe112f84ab2f61a7e2b763c103061dbdc44aa51c390dd155e3f2770a9d1674b2",
+      "evidence_status": "ANALYTIC. The statement follows from the definitions and algebra, with no simulated or empirical data involved.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "conditional-target-evidence",
+        "algebra",
+        "LB1"
+      ]
+    },
+    {
+      "index": 24,
+      "key": "E24",
+      "title": "Equations 2 and 3: pre-contamination log odds and the cross-arm contamination blend",
+      "section": "Methods",
+      "source_range": [
+        97,
+        105
+      ],
+      "source_excerpt_sha256": "499c7dd91aa7e5dd474290e3c97c523b9a1f9550e701302ce6ea67a50b625468",
+      "body_sha256": "50d8169aa541bcc391ee9aa0579407323bbb1452390d0b5012a242aca020b497",
+      "evidence_status": "ANALYTIC. The statement follows from the definitions and algebra, with no simulated or empirical data involved.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "algebra"
+      ]
+    },
+    {
+      "index": 25,
+      "key": "E25",
+      "title": "Outcome counts, mixing weights, and why contrast reversal happens above c about 0.58",
+      "section": "Methods",
+      "source_range": [
+        106,
+        106
+      ],
+      "source_excerpt_sha256": "8d1d04e97c14785d2cbe0cdd2fec5286763676d7c8cc0e6516ce053bbac907da",
+      "body_sha256": "ae87bddcf819922deac78de8288b43fd8a985b2d9eaf72a1e78a1f7e859b947f",
+      "evidence_status": "ANALYTIC. The statement follows from the definitions and algebra, with no simulated or empirical data involved.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "algebra",
+        "score-floor-endpoints",
+        "score-floor-endpoints-evidence",
+        "score-floor-endpoints-producer",
+        "LB8"
+      ]
+    },
+    {
+      "index": 26,
+      "key": "E26",
+      "title": "Between-site variance (ICC = 0.05), spatial Gaussian fields (10 and 50 km), and simulation grid",
+      "section": "Methods",
+      "source_range": [
+        108,
+        113
+      ],
+      "source_excerpt_sha256": "a8b06d4e8a06ee956ef7c62bc0ad42dc08693da16b6d86a4886c66b578ee2620",
+      "body_sha256": "65b89f2cd590d617d8be969831908d533ded2a18906bb18b92a4879d5c3267d5",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "native"
+      ]
+    },
+    {
+      "index": 27,
+      "key": "E27",
+      "title": "Analyzing at the unit of randomization and what 'unadjusted' means",
+      "section": "Methods",
+      "source_range": [
+        115,
+        116
+      ],
+      "source_excerpt_sha256": "57f6cb7a6dc5cbd6fe5e27d67cf684a1f1fc6c829a9b82be9add89e18c5a6aa8",
+      "body_sha256": "171c815853902ea388ad64eb1e118ede9bcd976040b697c682813edc914103ee",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "native"
+      ]
+    },
+    {
+      "index": 28,
+      "key": "E28",
+      "title": "Site-level empirical logit regression: unadjusted, 70% exclusion, and exposure-adjusted",
+      "section": "Methods",
+      "source_range": [
+        118,
+        124
+      ],
+      "source_excerpt_sha256": "99134fa3daf446cbe2b0f0bc62fd8c87dcb3ba36ca2349f4dedf0b80b4db729f",
+      "body_sha256": "3298993167557aeb71b1ec875d277a51115dedc9c83fcd02d29222e11b21bbf0",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "algebra",
+        "native"
+      ]
+    },
+    {
+      "index": 29,
+      "key": "E29",
+      "title": "Whole-cluster analysis of covariance (ANCOVA) and exclusion fit safeguards",
+      "section": "Methods",
+      "source_range": [
+        126,
+        126
+      ],
+      "source_excerpt_sha256": "86e2cd59ef6d03ba8331319f469a0d07167aa068884fb771626cdfc6a8c04aa3",
+      "body_sha256": "408e146b04562c385018491d1a3862ad8fa56bdad668c52bc8cc894e429a6de9",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "two-stage",
+        "native"
+      ]
+    },
+    {
+      "index": 30,
+      "key": "E30",
+      "title": "Why the deposited two-stage cluster analysis attenuated effects and over-rejected",
+      "section": "Methods",
+      "source_range": [
+        128,
+        128
+      ],
+      "source_excerpt_sha256": "23058041c0401e92b7089d07d873c66d21429824d05fe1975074ee6fef36b1d9",
+      "body_sha256": "8c6bf3f7d85ed15eaa2609c0b683dbe9f2894604a9bf48bb8518cff0a3c5cc88",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "two-stage",
+        "two-stage-evidence",
+        "two-stage-producer"
+      ]
+    },
+    {
+      "index": 31,
+      "key": "E31",
+      "title": "Performance measures, sharp null versus contaminated zero-target null, and MCSEs",
+      "section": "Methods",
+      "source_range": [
+        130,
+        131
+      ],
+      "source_excerpt_sha256": "86b8ad0d16c0e49184b19440f140beba8fb39dc94303c6f9a49ab43123395d7f",
+      "body_sha256": "04191d2bbb5bb6526560fbde377df0356662fc7d00e76984c7b7cc20f5021173",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "contaminated-zero",
+        "contaminated-zero-evidence",
+        "contaminated-zero-producer",
+        "LB7"
+      ]
+    },
+    {
+      "index": 32,
+      "key": "E32",
+      "title": "Arm-label baseline tilt and how noise-free tilt subtraction works",
+      "section": "Methods",
+      "source_range": [
+        133,
+        133
+      ],
+      "source_excerpt_sha256": "222faf8c842aadb8ecccc9808db8f6909d3ad4eee473dd2900c0b0bb54c1b1a1",
+      "body_sha256": "fa73da7198568e1af9a3d9df87193cff92afe6e940e18f2c5a638ee6abc972a8",
+      "evidence_status": "ANALYTIC. The statement follows from the definitions and algebra, with no simulated or empirical data involved.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "algebra",
+        "score-denominator",
+        "score-denominator-producer",
+        "LB6"
+      ]
+    },
+    {
+      "index": 33,
+      "key": "E33",
+      "title": "Direct crossover simulations across 17 contamination strengths with fair arm labels",
+      "section": "Methods",
+      "source_range": [
+        135,
+        135
+      ],
+      "source_excerpt_sha256": "462d35b9a7d5ae68daebd7de2a9032dc6c092abe62e19233cd00684565341864",
+      "body_sha256": "ef5f92668189a378a4f83888592d16adef4aec5e7b9e952b3f8353b07ac6ff14",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "original-crossings",
+        "original-crossings-evidence"
+      ]
+    },
+    {
+      "index": 34,
+      "key": "E34",
+      "title": "Survey-input sensitivities, the 54-coordinate rebuild, and eight rebuilt design catalogs",
+      "section": "Methods",
+      "source_range": [
+        137,
+        138
+      ],
+      "source_excerpt_sha256": "d8163e42fe1085f21b5cc8579917735ad039bd38f6f51ff65cb01c6d00ca4b9f",
+      "body_sha256": "d5f6531cf663a72d66e4e807286c741e96f73b4ebd885a0d2948873781be075a",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "rebuilt-catalogs",
+        "rebuilt-catalogs-evidence",
+        "rebuilt-catalogs-producer",
+        "assay-provenance",
+        "LB11"
+      ]
+    },
+    {
+      "index": 35,
+      "key": "E35",
+      "title": "The post hoc local-exchange site search, four kernels, 100,000-trial calibration, and exact tests",
+      "section": "Methods",
+      "source_range": [
+        140,
+        140
+      ],
+      "source_excerpt_sha256": "efdaccaf42643098e9035280708b1a26dd25c1783321d3a41dc14fb581d7eee4",
+      "body_sha256": "76af8f8bc88405de7ae0b421da722f6caaec06e6e2678bc862ffad5da7cbd969",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "baseline-search",
+        "baseline-search-evidence",
+        "baseline-search-producer",
+        "randomization-test",
+        "LB4"
+      ]
+    },
+    {
+      "index": 36,
+      "key": "E36",
+      "title": "Alternative kernels, 22 gravity-mass versions, and the Yemen and Louisiana testbeds",
+      "section": "Methods",
+      "source_range": [
+        142,
+        142
+      ],
+      "source_excerpt_sha256": "3f7b84a87c1ce19829e59ea709fa68fd91e73ec66b1a46cf8ade1b460d3d4bee",
+      "body_sha256": "1a121d476f0060fdb769fcad0041a65b74e1c66cf7d71cf2be92aaa3857b5f3e",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "mass-baseline-check",
+        "mass-baseline-check-evidence",
+        "mass-baseline-check-producer",
+        "other-geographies"
+      ]
+    },
+    {
+      "index": 37,
+      "key": "E37",
+      "title": "Software environment, reproducibility archives, and transparent AI plus human verification disclosure",
+      "section": "Methods",
+      "source_range": [
+        144,
+        147
+      ],
+      "source_excerpt_sha256": "8feb3d9cd571140da508f4f1d1aeb98f190c38011975ce43150d53f66f87ff0b",
+      "body_sha256": "ee4ff4a3f9a959a495c85096c83edbb329d23f514a158d2c0b681a761ca04fa0",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "source",
+        "native"
+      ]
+    },
+    {
+      "index": 38,
+      "key": "E38",
+      "title": "Results overview: contamination bias and RMSE across the original site and cluster ladder",
+      "section": "Results",
+      "source_range": [
+        150,
+        155
+      ],
+      "source_excerpt_sha256": "a29c8e1d0eeb462f7b5db66feaa08cfd43e2af2056135600d76de0d5e95f7da2",
+      "body_sha256": "07967880d79d8cafa2ec88c301575e408c48a705c000e47a6f6d601bc16f6e10",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "original-crossings",
+        "groups",
+        "LB2",
+        "LB3"
+      ]
+    },
+    {
+      "index": 39,
+      "key": "E39",
+      "title": "Table 1 walkthrough: reading all six designs under independent site risks",
+      "section": "Results",
+      "source_range": [
+        157,
+        177
+      ],
+      "source_excerpt_sha256": "c293d7c3638f798d38b79512993961d1b66debbf28c2b789e0bb760715af99e9",
+      "body_sha256": "7a3f370040b8c16869057ba7fc7f840c103b18481b6fba9fd946dd8e3788e73c",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "original-crossings",
+        "score-denominator",
+        "LB3"
+      ]
+    },
+    {
+      "index": 40,
+      "key": "E40",
+      "title": "Unmasking the composite score's apparent win: why arm-label tilt created 0.085 versus 0.107",
+      "section": "Results",
+      "source_range": [
+        179,
+        179
+      ],
+      "source_excerpt_sha256": "b5ec13951a69c8e246cdd23a183e9b3ed894adfc12463e710501e15e4c8de984",
+      "body_sha256": "24c0ff4e3327b11ea24eb1b7b0081d11958ceed165a4cfe3fbbcd3d78411c716",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "engine",
+        "score-denominator-evidence",
+        "LB6"
+      ]
+    },
+    {
+      "index": 41,
+      "key": "E41",
+      "title": "The odd-stratum site tilt (15 of 29 north) and tilt-corrected biases across all nine cluster pools",
+      "section": "Results",
+      "source_range": [
+        181,
+        181
+      ],
+      "source_excerpt_sha256": "0d9ee90f8bff0d7b4e5a2cc0887a97bd552db05f20e4800e4475298135243f7a",
+      "body_sha256": "003add0f27d86c8cc5d2b4330a2d89c59e06c038034cb2150953d4b60a99d1c0",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "score-denominator",
+        "score-denominator-producer",
+        "LB6"
+      ]
+    },
+    {
+      "index": 42,
+      "key": "E42",
+      "title": "Spillover bias versus power cost when neighboring sites share risk (10 and 50 km)",
+      "section": "Results",
+      "source_range": [
+        183,
+        183
+      ],
+      "source_excerpt_sha256": "8ab92e41b93b11ceab04c29ea08a9ea7b5186960812095d8ceb0740677212c6b",
+      "body_sha256": "daea76ee7d6351dbce8f94a6c3a7361e7af48a670650e5442d60581a5f421d2b",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "original-crossings",
+        "groups",
+        "LB3"
+      ]
+    },
+    {
+      "index": 43,
+      "key": "E43",
+      "title": "Table 2 walkthrough: comparing all six designs under 10-km and 50-km shared site risks",
+      "section": "Results",
+      "source_range": [
+        185,
+        213
+      ],
+      "source_excerpt_sha256": "bafd5d4949f5fe57b3032479fc19c856f311523d2b38ed96a25350086f67e0a0",
+      "body_sha256": "86a3c3deec76699e10e3a48623f9f6660b18855b05328bd3d69b2be665ba53df",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "original-crossings",
+        "native",
+        "LB3"
+      ]
+    },
+    {
+      "index": 44,
+      "key": "E44",
+      "title": "Cluster resolution dominates clustering algorithm: non-overlapping bias tiers across K=8, 12, and 16",
+      "section": "Results",
+      "source_range": [
+        215,
+        216
+      ],
+      "source_excerpt_sha256": "23381ab0ace9dbf12a03196ad274ddd70e918679a2f8774cc168993ed46877cc",
+      "body_sha256": "92083f34bfc62820b28b6906ee9b440dfb69213cf924524bde6836c6fc2d1a77",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "engine",
+        "groups",
+        "LB3"
+      ]
+    },
+    {
+      "index": 45,
+      "key": "E45",
+      "title": "Table 3 walkthrough: reading all eight individual cluster partitions side by side",
+      "section": "Results",
+      "source_range": [
+        218,
+        240
+      ],
+      "source_excerpt_sha256": "d4a176762695563e17af60118cc4628d3e5cc5f71e3c5d6a18c3b694e25899e6",
+      "body_sha256": "d246f3bebd751a203c1460a24ccc9d859f600206ed9227f035474d6a4f932570",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "engine",
+        "groups",
+        "LB3"
+      ]
+    },
+    {
+      "index": 46,
+      "key": "E46",
+      "title": "Without contamination, site allocation wins decisively on both power and RMSE",
+      "section": "Results",
+      "source_range": [
+        242,
+        243
+      ],
+      "source_excerpt_sha256": "8ce7193cc4d20f1abdc04cf4d8b926b04668e9d0dbaf9805d983342a3febeb0e",
+      "body_sha256": "89e82b4aaacf15fd2490718116c3fe37af504e40c3107b23597e3f81a4a71e21",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "original-crossings",
+        "native",
+        "LB3"
+      ]
+    },
+    {
+      "index": 47,
+      "key": "E47",
+      "title": "Direct fair-label RMSE crossovers: 0.102 to 0.257 across original pools and variance structures",
+      "section": "Results",
+      "source_range": [
+        245,
+        245
+      ],
+      "source_excerpt_sha256": "c3599ddbcee7ce6d9c0ffde4a6a51e66e12ae9662792f47e6dbab9069030e03b",
+      "body_sha256": "b096af5493dba1783046622c8967c1e97750ca497786613ffa40e93348c9f2d7",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "original-crossings",
+        "original-crossings-producer",
+        "LB3"
+      ]
+    },
+    {
+      "index": 48,
+      "key": "E48",
+      "title": "Crossover stability under assay fixes, 54-coordinate rebuild, and eight rebuilt design catalogs",
+      "section": "Results",
+      "source_range": [
+        245,
+        245
+      ],
+      "source_excerpt_sha256": "c3599ddbcee7ce6d9c0ffde4a6a51e66e12ae9662792f47e6dbab9069030e03b",
+      "body_sha256": "2d05770312c0b9618398e2691ce07c7f4700f09de31012b7f2b084a4cb1e7c9f",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "rebuilt-catalogs",
+        "assay-provenance",
+        "unresolved-geography",
+        "LB11"
+      ]
+    },
+    {
+      "index": 49,
+      "key": "E49",
+      "title": "How the post hoc site search shifted crossovers to 0.354-0.568 on the original candidate set",
+      "section": "Results",
+      "source_range": [
+        247,
+        247
+      ],
+      "source_excerpt_sha256": "ebde01e300de008cf2de3b703a77bb2182f12daf1f3073a0af51accace955df4",
+      "body_sha256": "200169b87c6d8ef9cea0bab63eea403f24ce47af8a264dbe64c9588938a0b7a8",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "baseline-search",
+        "baseline-search-evidence",
+        "LB4"
+      ]
+    },
+    {
+      "index": 50,
+      "key": "E50",
+      "title": "Design-search sensitivity across eight candidate sets: crossings 0.31 to 0.98 and MCSE ties",
+      "section": "Results",
+      "source_range": [
+        247,
+        247
+      ],
+      "source_excerpt_sha256": "ebde01e300de008cf2de3b703a77bb2182f12daf1f3073a0af51accace955df4",
+      "body_sha256": "e10b7a19fb3ef78f242993ec2d1a144e120b6361f9fe3bead5c4c9e4fe058137",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "candidate-spread",
+        "candidate-spread-evidence",
+        "candidate-spread-producer",
+        "LB4"
+      ]
+    },
+    {
+      "index": 51,
+      "key": "E51",
+      "title": "Eight rebuilt design catalogs: when searched sites fail or never reverse against clusters",
+      "section": "Results",
+      "source_range": [
+        249,
+        249
+      ],
+      "source_excerpt_sha256": "e125d84594428c8b27ec16287d0b2266a9656201c6f148e5275c7179a03cf94d",
+      "body_sha256": "351b484b81221832246c9fa017e3e4d50c9253a108ee605511b76037a72081f4",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "rebuilt-catalogs",
+        "candidate-spread",
+        "LB4"
+      ]
+    },
+    {
+      "index": 52,
+      "key": "E52",
+      "title": "Testing four generating kernels on the searched site design: why 10-km exponential decay flips back to clusters",
+      "section": "Results",
+      "source_range": [
+        251,
+        251
+      ],
+      "source_excerpt_sha256": "6672ac49d0e8c53051ce5e5d907c2171cf91da5d005e919e9018ceef1d5a0645",
+      "body_sha256": "f238b64b834eaf160583dd2d363e202764db212203d5a04a53848cacc1aee01e",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "generating-kernel",
+        "generating-kernel-evidence",
+        "generating-kernel-producer",
+        "LB10"
+      ]
+    },
+    {
+      "index": 53,
+      "key": "E53",
+      "title": "Why the searched site design breaks ordinary tests (9.5%-13.1%) and 95% intervals (70%-77%)",
+      "section": "Results",
+      "source_range": [
+        253,
+        253
+      ],
+      "source_excerpt_sha256": "8f16a030e8eeb2ff6a7c4ac38d0acab9f121e8f1f7ed22c1492a95a078db0ebe",
+      "body_sha256": "57065b502ecbf5a6b254fc1c5cdfc5de8a6db5a89db16ab92275f7788f0c0fcb",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "searched-calibration",
+        "searched-calibration-evidence",
+        "searched-calibration-producer",
+        "LB5"
+      ]
+    },
+    {
+      "index": 54,
+      "key": "E54",
+      "title": "Exact randomization tests on cluster pools: support ceilings (2/36) and power drops (82.6% to 57.4%)",
+      "section": "Results",
+      "source_range": [
+        255,
+        255
+      ],
+      "source_excerpt_sha256": "4f26441c8b00653097409fffd2007b18ee53f64813dc48084df9a9e7c8347efe",
+      "body_sha256": "56b573b1ea98a3df5d404bb9a4a19c5b3910ad45002e7189fabb64bf4bb543fa",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "randomization-test",
+        "randomization-test-evidence",
+        "randomization-test-producer",
+        "reduced-support",
+        "reduced-support-evidence",
+        "reduced-support-producer",
+        "LB9"
+      ]
+    },
+    {
+      "index": 55,
+      "key": "E55",
+      "title": "Sharp-null Type I error inflation in exposure-dependent site analyses under shared risk",
+      "section": "Results",
+      "source_range": [
+        257,
+        258
+      ],
+      "source_excerpt_sha256": "ba6455643477e88275f8ca7d2861f2c7c44e2ef7276a1766a9b007fd28485813",
+      "body_sha256": "40af1893ae613d3993bb29d447f1793ed844b304193b57bf8dbcb5ac1d57567f",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "native",
+        "known-covariance",
+        "LB7"
+      ]
+    },
+    {
+      "index": 56,
+      "key": "E56",
+      "title": "The latent-logit variance ratio (1.262 to 2.312): the exact mathematical cause of Type I inflation",
+      "section": "Results",
+      "source_range": [
+        260,
+        260
+      ],
+      "source_excerpt_sha256": "f72e981a1272dc1a2dd1c90e0dc89fbfc09e3344c79ea4955da480ab3e627441",
+      "body_sha256": "07a7b2ba3c40c7699a5b48e80275e7b0be33289c13d6bfcae8a5a436cead9f6a",
+      "evidence_status": "ANALYTIC. The statement follows from the definitions and algebra, with no simulated or empirical data involved.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "algebra",
+        "known-covariance-evidence",
+        "LB7"
+      ]
+    },
+    {
+      "index": 57,
+      "key": "E57",
+      "title": "Rejection at a zero target effect under contamination across original and rebuilt catalogs",
+      "section": "Results",
+      "source_range": [
+        262,
+        262
+      ],
+      "source_excerpt_sha256": "0535a90171a7a06b5a204cd32fcbc5fe0c3828cd6333b82f787792114e9974c1",
+      "body_sha256": "4ccdb5f5ee8de7c1799082907518ba5572fa5bb3d47bda5e5ce2238a51e1f55f",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "contaminated-zero",
+        "seed-sensitive-null",
+        "seed-sensitive-null-evidence",
+        "seed-sensitive-null-producer",
+        "LB7"
+      ]
+    },
+    {
+      "index": 58,
+      "key": "E58",
+      "title": "Table 4 walkthrough: sharp-null Type I error across all five design-analysis rows",
+      "section": "Results",
+      "source_range": [
+        264,
+        281
+      ],
+      "source_excerpt_sha256": "52cbf4cff148a316697f2b1fd14eb315dcb42e77ac1555935e3e5d08eb63e754",
+      "body_sha256": "8e68202397359072b40d0aa551e679c244c8fb0aa5b824b68c6922e3499730ce",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "native",
+        "contaminated-zero",
+        "LB7"
+      ]
+    },
+    {
+      "index": 59,
+      "key": "E59",
+      "title": "Excluding the 30% most exposed sites: why it helps site RMSE but hurts cluster RMSE and fit rate",
+      "section": "Results",
+      "source_range": [
+        283,
+        284
+      ],
+      "source_excerpt_sha256": "8bc50dcd4e6e8efa05fda556e7a599a1e42d3206fdad67965191f494df78d3ba",
+      "body_sha256": "db7a68528d2d9cc0c5bfd3e834e73ad16e4eedb1dca79383f8881a6d822192dc",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "groups",
+        "native",
+        "LB8"
+      ]
+    },
+    {
+      "index": 60,
+      "key": "E60",
+      "title": "Exposure-adjusted site regression and the oracle GLS spatial-covariance benchmark",
+      "section": "Results",
+      "source_range": [
+        286,
+        286
+      ],
+      "source_excerpt_sha256": "b8c8d2c26c2a8dca4decf64ca707afb7ab4d2952ee767a3f2f931e7a0dcb52b2",
+      "body_sha256": "ee66dada8bc1f5554ef74fb6a54b504b821790fa9592795e5113613476c9ed61",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "known-covariance",
+        "known-covariance-evidence",
+        "known-covariance-producer",
+        "LB8"
+      ]
+    },
+    {
+      "index": 61,
+      "key": "E61",
+      "title": "Kernel misspecification: why exposure-adjusted coverage collapses to 0.510 when the kernel is wrong",
+      "section": "Results",
+      "source_range": [
+        288,
+        289
+      ],
+      "source_excerpt_sha256": "b2a0ab44bfbb5ef79fb2c06dc959b32e0b0740e43446bd9347a7475465867f3c",
+      "body_sha256": "77f2f41df2f1937a4eeb2589fc9a8cff9fd04b2e5b9373b61b7cb3893ca9a48d",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "generating-kernel",
+        "LB10"
+      ]
+    },
+    {
+      "index": 62,
+      "key": "E62",
+      "title": "Twenty-two gravity-mass versions: proving spatial geometry, not site weights, drives the ladder",
+      "section": "Results",
+      "source_range": [
+        291,
+        291
+      ],
+      "source_excerpt_sha256": "660530043922dc417f30f639930dbf0bb429d889e409ef880dd7cdc2e352df78",
+      "body_sha256": "091c3eb844bbffa8d6f61dd95803897f38a621b583c416aa5f71af470485e637",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "mass-baseline-check",
+        "LB11"
+      ]
+    },
+    {
+      "index": 63,
+      "key": "E63",
+      "title": "Corroboration on Yemen cholera governorates and Louisiana COVID-19 parishes",
+      "section": "Results",
+      "source_range": [
+        293,
+        293
+      ],
+      "source_excerpt_sha256": "bcee999794f9bee60b41d070663f2590eacd801e878772351d05fa4bec9ce347",
+      "body_sha256": "b5a516a90af94fa3e8d98e2890e2fd52993371ac58b8df29e7f9c3500c598522",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "other-geographies",
+        "other-geographies-evidence",
+        "other-geographies-producer",
+        "LB11"
+      ]
+    },
+    {
+      "index": 64,
+      "key": "E64",
+      "title": "Discussion synthesis: why allocation unit and cluster count drove the main original gains",
+      "section": "Discussion",
+      "source_range": [
+        295,
+        297
+      ],
+      "source_excerpt_sha256": "a022a70e44eee3e25c5dae71145a7167a28f600d9d78e97efada5b31f90c45fc",
+      "body_sha256": "12c02c3014db4e293f15411760816fc84f1d98e469990f116e38792510789892",
+      "evidence_status": "INTERPRETIVE. This is the author's synthesis or practical guidance, not a separate quantitative measurement.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "original-crossings",
+        "seed-sensitive-null",
+        "LB3"
+      ]
+    },
+    {
+      "index": 65,
+      "key": "E65",
+      "title": "Why covariate-constrained randomization improves precision without controlling contamination",
+      "section": "Discussion",
+      "source_range": [
+        299,
+        299
+      ],
+      "source_excerpt_sha256": "7dd617166ecc0c1948a911f07fc4260c07a54f65f950dd385d05de7070be9d06",
+      "body_sha256": "9e30349f5425adfe34cd729fd8d3ee306251d607da77b0e71211a44d2e8624b2",
+      "evidence_status": "INTERPRETIVE. This is the author's synthesis or practical guidance, not a separate quantitative measurement.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "other-geographies",
+        "groups",
+        "LB2"
+      ]
+    },
+    {
+      "index": 66,
+      "key": "E66",
+      "title": "Whole clusters, Leung's bias-variance trade-off, and rebuilt-catalog bias tiers",
+      "section": "Discussion",
+      "source_range": [
+        301,
+        301
+      ],
+      "source_excerpt_sha256": "530e73d3b215590d4e1549b579b45b5bc05017c1292f2a9395c25b04ad7234a6",
+      "body_sha256": "42e42088d06bbdb0f23c63075b66015ba21244340adc1e0b88c8e3432be311df",
+      "evidence_status": "INTERPRETIVE. This is the author's synthesis or practical guidance, not a separate quantitative measurement.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "rebuilt-catalogs",
+        "groups",
+        "LB3"
+      ]
+    },
+    {
+      "index": 67,
+      "key": "E67",
+      "title": "Why the post hoc site search secretly recreated clusters and doubled true variance",
+      "section": "Discussion",
+      "source_range": [
+        301,
+        301
+      ],
+      "source_excerpt_sha256": "530e73d3b215590d4e1549b579b45b5bc05017c1292f2a9395c25b04ad7234a6",
+      "body_sha256": "ae18f3fbaed54450f32edc0d0d388dd1dd522718bcc2bfb3b589d6e73cf0a23e",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "searched-calibration",
+        "baseline-search",
+        "LB4",
+        "LB5"
+      ]
+    },
+    {
+      "index": 68,
+      "key": "E68",
+      "title": "Concentration of gravity weight (97.6% in five pairs) and why exposure adjustments are fragile",
+      "section": "Discussion",
+      "source_range": [
+        303,
+        303
+      ],
+      "source_excerpt_sha256": "86e035c3837ebe0403b525841d5a2fe79ee71c7558ef278b0fbe644560af1031",
+      "body_sha256": "fde40a785e68b870bd9ac401f23c07b9628a5c25be1c52b1035074e9a940e593",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "known-covariance",
+        "generating-kernel",
+        "LB8"
+      ]
+    },
+    {
+      "index": 69,
+      "key": "E69",
+      "title": "The Fair-Complement Rule: how to guarantee unbiased arm labeling by design",
+      "section": "Discussion",
+      "source_range": [
+        305,
+        305
+      ],
+      "source_excerpt_sha256": "4e22c9fac595207abc372ca786ec14079f6f4172f39f89bf4849c4c6270a4201",
+      "body_sha256": "11f3c3636523c546f63c6ff06c709b3ac5ed8efeb9cd67eaa587768d72221bfe",
+      "evidence_status": "INTERPRETIVE. This is the author's synthesis or practical guidance, not a separate quantitative measurement.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "score-denominator",
+        "engine",
+        "LB6"
+      ]
+    },
+    {
+      "index": 70,
+      "key": "E70",
+      "title": "Comparing this study with Walther et al. (2026): fixed regular grids versus irregular partitions",
+      "section": "Discussion",
+      "source_range": [
+        307,
+        307
+      ],
+      "source_excerpt_sha256": "d6e52902e258f6d863e623dfef0af93237e5a1f3c1e4de53c45c2c7d3d243199",
+      "body_sha256": "abfe9856f7ac6f25869180949698a621c2336a10481271f593476b0b7f12ff0c",
+      "evidence_status": "INTERPRETIVE. This is the author's synthesis or practical guidance, not a separate quantitative measurement.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "source"
+      ]
+    },
+    {
+      "index": 71,
+      "key": "E71",
+      "title": "Limitation 1: one archived geography and the 62.6% paired-assay weight sensitivity",
+      "section": "Discussion",
+      "source_range": [
+        309,
+        309
+      ],
+      "source_excerpt_sha256": "418993156227f75364e2f8fad707dc4ee8468469203f93c2a4d0cc3c1a614698",
+      "body_sha256": "45929b8c47a5edfb5c44ef12a6ecb12ac59c617f8d7ba93d87eee136f6e6d3ed",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "assay-provenance",
+        "unresolved-geography",
+        "other-geographies",
+        "LB11"
+      ]
+    },
+    {
+      "index": 72,
+      "key": "E72",
+      "title": "Limitations 2 and 3: assumed contamination strength, scale invariance, and mosquito flight distances",
+      "section": "Discussion",
+      "source_range": [
+        309,
+        309
+      ],
+      "source_excerpt_sha256": "418993156227f75364e2f8fad707dc4ee8468469203f93c2a4d0cc3c1a614698",
+      "body_sha256": "2ab6ccccb7b2660ce2773542c2e95af8e266c475600a9dbb47c7bcf95f42b1cd",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "generating-kernel",
+        "mass-baseline-check",
+        "LB10"
+      ]
+    },
+    {
+      "index": 73,
+      "key": "E73",
+      "title": "Limitations 4 and 5: assumed ICC/spatial ranges, oracle GLS, and the whole-cluster exposure gap",
+      "section": "Discussion",
+      "source_range": [
+        311,
+        311
+      ],
+      "source_excerpt_sha256": "d0c383d317e8bbb5116f1e27263e338470971b8f96af54d9f5ec1e286bcef7f0",
+      "body_sha256": "9460960c22233d78880492ecdf420800e8cd1876610d4543ffc701deadc600ad",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "known-covariance",
+        "native",
+        "LB11"
+      ]
+    },
+    {
+      "index": 74,
+      "key": "E74",
+      "title": "Limitation 6: the non-sharp zero-target null and contrast reversal above c about 0.58",
+      "section": "Discussion",
+      "source_range": [
+        311,
+        311
+      ],
+      "source_excerpt_sha256": "d0c383d317e8bbb5116f1e27263e338470971b8f96af54d9f5ec1e286bcef7f0",
+      "body_sha256": "f800d78335f181d0174912c96686662ce82ab57a45356a701f26f08ff00eec6e",
+      "evidence_status": "ANALYTIC. The statement follows from the definitions and algebra, with no simulated or empirical data involved.",
+      "source_evidence_class": "ANALYTIC",
+      "evidence_class": "ANALYTIC",
+      "coverage_ids": [
+        "contaminated-zero",
+        "score-floor-endpoints",
+        "LB7",
+        "LB8"
+      ]
+    },
+    {
+      "index": 75,
+      "key": "E75",
+      "title": "Limitations 7 and 8: equal cluster weighting, search asymmetry, and missing household/bed-net covariates",
+      "section": "Discussion",
+      "source_range": [
+        311,
+        311
+      ],
+      "source_excerpt_sha256": "d0c383d317e8bbb5116f1e27263e338470971b8f96af54d9f5ec1e286bcef7f0",
+      "body_sha256": "0fadcefd92d92101546f47a8e5485625183ef99bec408ec81dc006133b028ab2",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "baseline-search",
+        "unresolved-geography",
+        "LB11"
+      ]
+    },
+    {
+      "index": 76,
+      "key": "E76",
+      "title": "A practical simulation workflow for trial designers facing spatial contamination",
+      "section": "Discussion",
+      "source_range": [
+        313,
+        313
+      ],
+      "source_excerpt_sha256": "fc5536dfe337434be6566063f9554c95382a7dfbad465f37b841228f09e96c9f",
+      "body_sha256": "eca45e9d97d46a741c19398b1c121f937ee975b4aee91cf64fed47d1881e2733",
+      "evidence_status": "INTERPRETIVE. This is the author's synthesis or practical guidance, not a separate quantitative measurement.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "source",
+        "LB12"
+      ]
+    },
+    {
+      "index": 77,
+      "key": "E77",
+      "title": "Conclusions part 1: the original ladder, weighting trade-offs, and the searched-site inference caveat",
+      "section": "Conclusions",
+      "source_range": [
+        315,
+        316
+      ],
+      "source_excerpt_sha256": "9b86dc13d3282a003ba83ab6efb17718e22bf903b067b9b50eda34ce9c2c381a",
+      "body_sha256": "91ddad1724357f072dc4eb8b6b535659b67ab334058397bdb634deb1547dcef0",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "conditional-target",
+        "searched-calibration",
+        "randomization-test",
+        "LB1",
+        "LB5"
+      ]
+    },
+    {
+      "index": 78,
+      "key": "E78",
+      "title": "Conclusions part 2: kernel dependence, zero-target rejection sensitivity, and fair arm labeling",
+      "section": "Conclusions",
+      "source_range": [
+        316,
+        316
+      ],
+      "source_excerpt_sha256": "d274aeec0b56ea72532545bff8b64ff57c08439181edc78f4f18bb017b4dd8ee",
+      "body_sha256": "ba0a5b3ee951d0385cba11472e61c7c63bdbdfc10714a4a8d2854a6ef8b8be43",
+      "evidence_status": "MODELED_LOCKED. The numbers come from the archived simulation engines at fixed seeds, not from a conducted field trial.",
+      "source_evidence_class": "MODELED_LOCKED",
+      "evidence_class": "MODELED_LOCKED",
+      "coverage_ids": [
+        "generating-kernel",
+        "seed-sensitive-null",
+        "score-denominator",
+        "LB6",
+        "LB10"
+      ]
+    },
+    {
+      "index": 79,
+      "key": "E79",
+      "title": "Abbreviations reference guide for readers",
+      "section": "Abbreviations",
+      "source_range": [
+        318,
+        319
+      ],
+      "source_excerpt_sha256": "283988b285cf433bd0650a076d932647de3faf7010658c4aa92765822c6489f4",
+      "body_sha256": "e6d9f2900700f8e47d868fe3fd75a93024e7369e5dc384449f35cf1d5198c1e4",
+      "evidence_status": "DEFINITION. The passage fixes what a term, design rule, or quantity means in this study.",
+      "source_evidence_class": "DEFINITION",
+      "evidence_class": "DEFINITION",
+      "coverage_ids": [
+        "source"
+      ]
+    },
+    {
+      "index": 80,
+      "key": "E80",
+      "title": "Statements and Declarations: ethics exemption and consent for public aggregate data",
+      "section": "Statements and Declarations",
+      "source_range": [
+        321,
+        327
+      ],
+      "source_excerpt_sha256": "5c21a723341b334b3f28f98a4a8d38e745cdf8491106718f3c868d1809128b70",
+      "body_sha256": "4bf43e3662bc0627436043324d91b9424706b289a05b17b2299d81c0550a3c3e",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "survey"
+      ]
+    },
+    {
+      "index": 81,
+      "key": "E81",
+      "title": "Data and code availability: public sources, OSF v1.2.0, Zenodo preprint, and Online Resources 5-6",
+      "section": "Statements and Declarations",
+      "source_range": [
+        329,
+        330
+      ],
+      "source_excerpt_sha256": "a47cf3ac5ff929d3206a3c32b050e434c1c5ae7c48d26565fdc4a411a3a2afb5",
+      "body_sha256": "01c8b83cd24253f4b1a1d873449cabeb86a4859d9bd4383e5cee7edc87e2a08b",
+      "evidence_status": "MEASURED_DATED. The values come from cited public records with a stated source and release version.",
+      "source_evidence_class": "MEASURED_DATED",
+      "evidence_class": "MEASURED_DATED",
+      "coverage_ids": [
+        "source",
+        "survey"
+      ]
+    },
+    {
+      "index": 82,
+      "key": "E82",
+      "title": "Competing interests, unfunded independent status, and sole-author responsibility",
+      "section": "Statements and Declarations",
+      "source_range": [
+        332,
+        339
+      ],
+      "source_excerpt_sha256": "0320efb25c311c924403a03409c5d3081f73845bda068c3e26a5d5e53d456646",
+      "body_sha256": "7e1a5378024452a555b6968b2cbb3219f934d92fe49c7f2a94e2d1d0b4e8f050",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "source"
+      ]
+    },
+    {
+      "index": 83,
+      "key": "E83",
+      "title": "Acknowledgements and provenance boundary from the 2019 University of Colorado Anschutz project",
+      "section": "Statements and Declarations",
+      "source_range": [
+        341,
+        342
+      ],
+      "source_excerpt_sha256": "19789ffe892d9dc321fd9c3f8e9b6cefb7edbaf6c64c2a6a5bd29f892cbbe851",
+      "body_sha256": "4d21fe9c2ea4b8f384f7ed46e89542f9b6b50243a7216ea5779d8fd1bf4d4ee9",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "source",
+        "survey"
+      ]
+    },
+    {
+      "index": 84,
+      "key": "E84",
+      "title": "Online Resource 1 roadmap (ESM_1.pdf): survey audit, algebra, variance ratios, and calibration",
+      "section": "Supplementary Information",
+      "source_range": [
+        347,
+        348
+      ],
+      "source_excerpt_sha256": "e48a4456530869e02dd797d832fab69bc807d281a377524a608de2e118421994",
+      "body_sha256": "6abf723d0457e55e0fc29efd1b91519da33bbe0eb0f1641df65599252e9d7a4f",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "assay-provenance-evidence",
+        "known-covariance-evidence",
+        "searched-calibration-evidence",
+        "LB12"
+      ]
+    },
+    {
+      "index": 85,
+      "key": "E85",
+      "title": "Online Resource 2 roadmap (ESM_2.pdf): the ten-metric design engine, weights, and defects",
+      "section": "Supplementary Information",
+      "source_range": [
+        350,
+        350
+      ],
+      "source_excerpt_sha256": "ad877bb65e200a30e33b764eaa130896ef42ae0bdc1b41f72201a991ed009c2a",
+      "body_sha256": "1239b060dad790d3e665bc0caf358d49bc1f2cf1a68e39b44bd58ec2e3be8e6d",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "engine-evidence",
+        "engine-producer",
+        "LB12"
+      ]
+    },
+    {
+      "index": 86,
+      "key": "E86",
+      "title": "Online Resource 3 roadmap (ESM_3.pdf): two-stage cluster analysis versus cluster ANCOVA",
+      "section": "Supplementary Information",
+      "source_range": [
+        352,
+        352
+      ],
+      "source_excerpt_sha256": "dd7981fafa681ae25ac7b1df9dd962e9dfbbb2ce983a325574c1b4c343bbcdf2",
+      "body_sha256": "0cb1c03efeb219ba279295412e328d06e6f65710eb429d45e54995759a68fb05",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "two-stage-evidence",
+        "two-stage-producer",
+        "LB12"
+      ]
+    },
+    {
+      "index": 87,
+      "key": "E87",
+      "title": "Online Resource 4 roadmap (ESM_4.pdf): sigma=0 binomial runs, kernels, masses, and Yemen/Louisiana",
+      "section": "Supplementary Information",
+      "source_range": [
+        354,
+        354
+      ],
+      "source_excerpt_sha256": "06ef8673d809ff73f27ff20f0b90ac47f150bb4bb21c6c4956a29ef7d6efacdf",
+      "body_sha256": "55fd8a21990ac9a1b37e313d95dd78cd675308289a8aa3f894d5c4d3cb3fa0ca",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "other-geographies-evidence",
+        "mass-baseline-check-evidence",
+        "generating-kernel-evidence",
+        "LB12"
+      ]
+    },
+    {
+      "index": 88,
+      "key": "E88",
+      "title": "Online Resource 5 roadmap (ESM_5.zip): core reproducibility package and reproduction guide",
+      "section": "Supplementary Information",
+      "source_range": [
+        356,
+        356
+      ],
+      "source_excerpt_sha256": "f255ad9dfef363d9979ba460452fde403cae392c85d59af70261a0f7dc0eb695",
+      "body_sha256": "b7945e5d248fd06b9d3b7943f425b8fdaca2e793cb7d47e67961722526691e44",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "native",
+        "source",
+        "LB12"
+      ]
+    },
+    {
+      "index": 89,
+      "key": "E89",
+      "title": "Online Resource 6 roadmap (ESM_6.zip): extended robustness scripts, catalogs, and calibration",
+      "section": "Supplementary Information",
+      "source_range": [
+        358,
+        358
+      ],
+      "source_excerpt_sha256": "f13bb29ed23667f614393b0886d97dd8bc730a63ba62431996fcc084ae22a4f0",
+      "body_sha256": "2f644931f4db3f80c3e47020befd8feaa9bd371fe5e9e7eb6762ecdc083ebd7d",
+      "evidence_status": "SCOPE. The passage bounds what the simulations and archives cover or explicitly do not establish.",
+      "source_evidence_class": "SCOPE",
+      "evidence_class": "SCOPE",
+      "coverage_ids": [
+        "rebuilt-catalogs-producer",
+        "baseline-search-producer",
+        "randomization-test-producer",
+        "LB12"
+      ]
+    },
+    {
+      "index": 90,
+      "key": "E90",
+      "title": "Putting the entire paper together: a decision map for planning your own spatial CRT",
+      "section": "Supplementary Information",
+      "source_range": [
+        358,
+        358
+      ],
+      "source_excerpt_sha256": "f13bb29ed23667f614393b0886d97dd8bc730a63ba62431996fcc084ae22a4f0",
+      "body_sha256": "e9d00ed2f303bb535ef48cc6ef0db3745c302f6d4d69aeddaab2855d9ea7aa5b",
+      "evidence_status": "INTERPRETIVE. This is the author's synthesis or practical guidance, not a separate quantitative measurement.",
+      "source_evidence_class": "INTERPRETIVE",
+      "evidence_class": "INTERPRETIVE",
+      "coverage_ids": [
+        "conditional-target",
+        "original-crossings",
+        "searched-calibration",
+        "contaminated-zero",
+        "LB12"
+      ]
+    }
+  ],
+  "coverage_contract": {
+    "load_bearing_claim_ids": [
+      "LB1",
+      "LB2",
+      "LB3",
+      "LB4",
+      "LB5",
+      "LB6",
+      "LB7",
+      "LB8",
+      "LB9",
+      "LB10",
+      "LB11",
+      "LB12"
+    ],
+    "g9_inventory": {
+      "path": "companion/evidence/g9_claim_inventory.json",
+      "sha256": "5f400b074d6519271391b01ad9358be2059f6647042131ab5a9ea939a0a21fa2",
+      "source_sha256": "3bf01499b73ac3a1f9ef8673c99d3d5a26b82b8f6870908d57fbc85392db7f58"
+    },
+    "structural_exclusions": [
+      {
+        "source_range": [
+          1,
+          35
+        ],
+        "reason": "LaTeX preamble, title, author block, and horizontal divider comment before Abstract"
+      },
+      {
+        "source_range": [
+          344,
+          345
+        ],
+        "reason": "BibTeX style and bibliography include commands"
+      },
+      {
+        "source_range": [
+          360,
+          360
+        ],
+        "reason": "LaTeX document closing command"
+      },
+      {
+        "source_range": [
+          43,
+          43
+        ],
+        "reason": "LaTeX section divider comment line"
+      },
+      {
+        "source_range": [
+          53,
+          53
+        ],
+        "reason": "LaTeX section divider comment line"
+      },
+      {
+        "source_range": [
+          149,
+          149
+        ],
+        "reason": "LaTeX section divider comment line"
+      }
+    ],
+    "declared_overlaps": [
+      {
+        "entry_keys": [
+          "E01",
+          "E02"
+        ],
+        "source_range": [
+          38,
+          38
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 38-38"
+      },
+      {
+        "entry_keys": [
+          "E01",
+          "E03"
+        ],
+        "source_range": [
+          38,
+          38
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 38-38"
+      },
+      {
+        "entry_keys": [
+          "E02",
+          "E03"
+        ],
+        "source_range": [
+          38,
+          38
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 38-38"
+      },
+      {
+        "entry_keys": [
+          "E06",
+          "E07"
+        ],
+        "source_range": [
+          47,
+          47
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 47-47"
+      },
+      {
+        "entry_keys": [
+          "E06",
+          "E08"
+        ],
+        "source_range": [
+          47,
+          47
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 47-47"
+      },
+      {
+        "entry_keys": [
+          "E07",
+          "E08"
+        ],
+        "source_range": [
+          47,
+          47
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 47-47"
+      },
+      {
+        "entry_keys": [
+          "E09",
+          "E10"
+        ],
+        "source_range": [
+          49,
+          49
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 49-49"
+      },
+      {
+        "entry_keys": [
+          "E14",
+          "E15"
+        ],
+        "source_range": [
+          62,
+          62
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 62-62"
+      },
+      {
+        "entry_keys": [
+          "E47",
+          "E48"
+        ],
+        "source_range": [
+          245,
+          245
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 245-245"
+      },
+      {
+        "entry_keys": [
+          "E49",
+          "E50"
+        ],
+        "source_range": [
+          247,
+          247
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 247-247"
+      },
+      {
+        "entry_keys": [
+          "E66",
+          "E67"
+        ],
+        "source_range": [
+          301,
+          301
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 301-301"
+      },
+      {
+        "entry_keys": [
+          "E71",
+          "E72"
+        ],
+        "source_range": [
+          309,
+          309
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 309-309"
+      },
+      {
+        "entry_keys": [
+          "E73",
+          "E74"
+        ],
+        "source_range": [
+          311,
+          311
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 311-311"
+      },
+      {
+        "entry_keys": [
+          "E73",
+          "E75"
+        ],
+        "source_range": [
+          311,
+          311
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 311-311"
+      },
+      {
+        "entry_keys": [
+          "E74",
+          "E75"
+        ],
+        "source_range": [
+          311,
+          311
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 311-311"
+      },
+      {
+        "entry_keys": [
+          "E77",
+          "E78"
+        ],
+        "source_range": [
+          316,
+          316
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 316-316"
+      },
+      {
+        "entry_keys": [
+          "E89",
+          "E90"
+        ],
+        "source_range": [
+          358,
+          358
+        ],
+        "reason": "Intentional sub-passage split unpacking distinct concepts within dense paragraph lines 358-358"
+      }
+    ]
+  },
+  "claim_contract": {
+    "global_nonclaims": [
+      {
+        "id": "NC1",
+        "text": "The assignments and trial outcomes are simulated on archived survey coordinates; these simulations do not calibrate the gravity model against intervention-specific movement or outcomes on this geography."
+      },
+      {
+        "id": "NC2",
+        "text": "Reducing cross-arm exposure lowers contamination bias in this model, but it does not eliminate spillover or restore the stable unit treatment value assumption."
+      },
+      {
+        "id": "NC3",
+        "text": "Lower root-mean-square error from the post hoc site search does not mean valid ordinary inference: under shared risk, its ordinary 5% test rejected too often and its 95% intervals undercovered."
+      },
+      {
+        "id": "NC4",
+        "text": "Exact-test power under the alternative was not evaluated for the searched site designs, and the exact sharp-null test does not supply valid effect intervals under interference."
+      },
+      {
+        "id": "NC5",
+        "text": "The exposure-adjusted site analysis depends on the assumed decay kernel and lost coverage when the generating kernel differed."
+      },
+      {
+        "id": "NC6",
+        "text": "Complementary pairs with a fair coin remove arm-label baseline tilt, not contamination attenuation bias."
+      }
+    ],
+    "allowed_companion_only_numbers": [],
+    "claim_review": {
+      "status": "PENDING_HUMAN",
+      "reviewer_type": "human",
+      "reviewer": "Patrick Iben (pending)",
+      "date": "2026-12-08",
+      "unrecorded_claims": [],
+      "evidence_path": "companion/qa/human_claim_review_sheet.md"
+    }
+  },
+  "education_contract": {
+    "audience": "A numerate reader who has completed one introductory statistics course and has never designed a spatial cluster randomized trial.",
+    "plain_language": {
+      "maximum_grade_level": 10.0,
+      "maximum_sentence_words": 30,
+      "jargon_registry": [
+        {
+          "term": "cluster randomized trial",
+          "introduced_entry_key": "E04",
+          "definition_literal": "First, a cluster randomized trial assigns whole groups, such as villages or clinics, to treatment or control."
+        },
+        {
+          "term": "spillover",
+          "introduced_entry_key": "E01",
+          "definition_literal": "Spatial spillover happens when infection risk crosses the border between the two arms."
+        },
+        {
+          "term": "contamination",
+          "introduced_entry_key": "E02",
+          "definition_literal": "When contamination is absent, assigning individual sites wins on RMSE."
+        },
+        {
+          "term": "root-mean-square error",
+          "introduced_entry_key": "E02",
+          "definition_literal": "Statisticians use root-mean-square error, or RMSE. Picture running a simulated trial over and over."
+        },
+        {
+          "term": "log odds ratio",
+          "introduced_entry_key": "E01",
+          "definition_literal": "Here the target is the mean within-site log odds ratio at zero cross-arm exposure."
+        },
+        {
+          "term": "estimand",
+          "introduced_entry_key": "E12",
+          "definition_literal": "Third comes the estimand, which is the exact target number every model tries to hit."
+        },
+        {
+          "term": "stratum",
+          "introduced_entry_key": "E16",
+          "definition_literal": "A split by region like this is called a stratum."
+        },
+        {
+          "term": "gravity kernel",
+          "introduced_entry_key": "E09",
+          "definition_literal": "The score comes from a gravity kernel. Think of gravity in physics, used here as a rule for human travel."
+        },
+        {
+          "term": "saturated exposure",
+          "introduced_entry_key": "E21",
+          "definition_literal": "Then saturated exposure is s_i = 1 minus exp(-e_i / kappa_i)."
+        },
+        {
+          "term": "intraclass correlation",
+          "introduced_entry_key": "E73",
+          "definition_literal": "It assumed a latent intraclass correlation of 0.05 across two spatial ranges."
+        },
+        {
+          "term": "empirical logit",
+          "introduced_entry_key": "E28",
+          "definition_literal": "When single sites are assigned, the test turns each site's count y_i out of N_i tested people into an empirical logit."
+        },
+        {
+          "term": "analysis of covariance",
+          "introduced_entry_key": "E01",
+          "definition_literal": "Whole-cluster plans use cluster analysis of covariance across nine cluster pools built from eight maps."
+        },
+        {
+          "term": "sharp null",
+          "introduced_entry_key": "E03",
+          "definition_literal": "The sharp null is the strict no-effect world where treatment changes no site outcome anywhere."
+        },
+        {
+          "term": "arm-label tilt",
+          "introduced_entry_key": "E33",
+          "definition_literal": "That fair flip wipes out arm-label tilt. Each pair also ran twice on outcome counts."
+        },
+        {
+          "term": "crossover",
+          "introduced_entry_key": "E02",
+          "definition_literal": "The crossover is the contamination strength where the two RMSE curves cross."
+        },
+        {
+          "term": "Monte Carlo standard error",
+          "introduced_entry_key": "E31",
+          "definition_literal": "The Monte Carlo standard error, or MCSE, gauges that noise."
+        },
+        {
+          "term": "randomization test",
+          "introduced_entry_key": "E84",
+          "definition_literal": "It explains exact randomization tests over small plan pools. It also checks site regression when true spatial covariance is known, and audits interval coverage after the stronger site search."
+        },
+        {
+          "term": "generalized least squares",
+          "introduced_entry_key": "E60",
+          "definition_literal": "They gave generalized least squares the true spatial link and mixing rules."
+        },
+        {
+          "term": "composite score",
+          "introduced_entry_key": "E40",
+          "definition_literal": "The composite score broke that rule in two places. First, its Euler metric counted connected shapes built only from treated-arm Voronoi cells, leaving out control cells."
+        }
+      ],
+      "human_review": {
+        "status": "PENDING_HUMAN",
+        "reviewer_type": "human",
+        "reviewer": "Patrick Iben (pending)",
+        "date": "2026-12-08",
+        "undefined_jargon": [],
+        "evidence_path": "companion/qa/human_plain_language_review_sheet.md"
+      }
+    },
+    "package_claim": "MULTIMODAL",
+    "claimed_modalities": [
+      "DOCUMENT",
+      "ONE_PAGER",
+      "DECK",
+      "INTERACTIVE"
+    ],
+    "summary_coverage_ids": [
+      "LB1",
+      "LB2",
+      "LB3",
+      "LB4",
+      "LB5",
+      "LB6",
+      "LB7",
+      "LB8",
+      "LB9",
+      "LB10",
+      "LB11",
+      "LB12"
+    ],
+    "modalities": [
+      {
+        "id": "M_COMPANION_PDF",
+        "kind": "DOCUMENT",
+        "artifact_path": "companion/CRT_HSORM_Companion.pdf",
+        "source_companion_sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+        "coverage_ids": [
+          "LB1",
+          "LB10",
+          "LB11",
+          "LB12",
+          "LB2",
+          "LB3",
+          "LB4",
+          "LB5",
+          "LB6",
+          "LB7",
+          "LB8",
+          "LB9",
+          "algebra",
+          "assay-provenance",
+          "assay-provenance-evidence",
+          "assay-provenance-producer",
+          "baseline-search",
+          "baseline-search-evidence",
+          "baseline-search-producer",
+          "candidate-spread",
+          "candidate-spread-evidence",
+          "candidate-spread-producer",
+          "conditional-target",
+          "conditional-target-evidence",
+          "conditional-target-producer",
+          "contaminated-zero",
+          "contaminated-zero-evidence",
+          "contaminated-zero-producer",
+          "engine",
+          "engine-evidence",
+          "engine-producer",
+          "generating-kernel",
+          "generating-kernel-evidence",
+          "generating-kernel-producer",
+          "groups",
+          "known-covariance",
+          "known-covariance-evidence",
+          "known-covariance-producer",
+          "mass-baseline-check",
+          "mass-baseline-check-evidence",
+          "mass-baseline-check-producer",
+          "native",
+          "original-crossings",
+          "original-crossings-evidence",
+          "original-crossings-producer",
+          "other-geographies",
+          "other-geographies-evidence",
+          "other-geographies-producer",
+          "randomization-test",
+          "randomization-test-evidence",
+          "randomization-test-producer",
+          "rebuilt-catalogs",
+          "rebuilt-catalogs-evidence",
+          "rebuilt-catalogs-producer",
+          "reduced-support",
+          "reduced-support-evidence",
+          "reduced-support-producer",
+          "score-denominator",
+          "score-denominator-evidence",
+          "score-denominator-producer",
+          "score-floor-endpoints",
+          "score-floor-endpoints-evidence",
+          "score-floor-endpoints-producer",
+          "searched-calibration",
+          "searched-calibration-evidence",
+          "searched-calibration-producer",
+          "seed-sensitive-null",
+          "seed-sensitive-null-evidence",
+          "seed-sensitive-null-producer",
+          "source",
+          "survey",
+          "two-stage",
+          "two-stage-evidence",
+          "two-stage-producer",
+          "unresolved-geography",
+          "unresolved-geography-evidence",
+          "unresolved-geography-producer"
+        ],
+        "semantic_equivalence": {
+          "status": "PENDING"
+        }
+      },
+      {
+        "id": "M_STUDY_GUIDE_PDF",
+        "kind": "ONE_PAGER",
+        "artifact_path": "companion/CRT_HSORM_Study_Guide.pdf",
+        "source_companion_sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+        "coverage_ids": [
+          "LB1",
+          "LB2",
+          "LB3",
+          "LB4",
+          "LB5",
+          "LB6",
+          "LB7",
+          "LB8",
+          "LB9",
+          "LB10",
+          "LB11",
+          "LB12"
+        ],
+        "semantic_equivalence": {
+          "status": "PENDING"
+        }
+      },
+      {
+        "id": "M_SLIDES_PDF",
+        "kind": "DECK",
+        "artifact_path": "companion/CRT_HSORM_Slides.pdf",
+        "source_companion_sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+        "coverage_ids": [
+          "LB1",
+          "LB2",
+          "LB3",
+          "LB4",
+          "LB5",
+          "LB6",
+          "LB7",
+          "LB8",
+          "LB9",
+          "LB10",
+          "LB11",
+          "LB12"
+        ],
+        "semantic_equivalence": {
+          "status": "PENDING"
+        }
+      },
+      {
+        "id": "M_INTERACTIVE_LAB",
+        "kind": "INTERACTIVE",
+        "artifact_path": "companion/CRT_HSORM_Interactive_Lab.html",
+        "source_companion_sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+        "coverage_ids": [
+          "LB1",
+          "LB2",
+          "LB3",
+          "LB4",
+          "LB5",
+          "LB6",
+          "LB7",
+          "LB8",
+          "LB9",
+          "LB10",
+          "LB11",
+          "LB12"
+        ],
+        "semantic_equivalence": {
+          "status": "PENDING"
+        },
+        "practice_feedback": {
+          "records_attempt": true,
+          "reports_correctness": true,
+          "explains_answer": true,
+          "supports_retry": true,
+          "evidence_path": "companion/qa/interactive_feedback_qa.md"
+        }
+      }
+    ]
+  },
+  "transfer_assessment": {
+    "assessment_version": "hsorm-v2-g14-assessment-2026-12-08",
+    "assessment_sha256": "4e03822b1d4ef1b332162a2ab2fac92875133e454358be97749ed4e3f4ac9c61",
+    "thresholds": {
+      "overall": {
+        "minimum": 10,
+        "possible": 12
+      },
+      "boundary": {
+        "minimum": 4,
+        "possible": 4
+      },
+      "transfer": {
+        "minimum": 3,
+        "possible": 4
+      },
+      "one_sentence": {
+        "minimum": 4,
+        "possible": 4
+      }
+    },
+    "one_sentence_rubric": [
+      {
+        "id": "R1_ESTIMAND",
+        "criterion": "Names the target estimand (mean within-site log odds ratio at zero cross-arm exposure) or the bias-precision trade-off under spatial contamination."
+      },
+      {
+        "id": "R2_REVERSAL",
+        "criterion": "States that original site strategies beat clusters without contamination, whole clusters had lower bias and RMSE at moderate contamination (c=0.35), and a post hoc site search shifted that crossover higher."
+      },
+      {
+        "id": "R3_INFERENCE",
+        "criterion": "Includes the inference warning that searched site designs over-rejected under the sharp null and undercovered 95% intervals under shared risk."
+      },
+      {
+        "id": "R4_SCOPE",
+        "criterion": "Preserves the simulation/geography scope (archived Ugandan coordinates under an assumed exposure kernel, not calibrated to field movement or outcomes)."
+      }
+    ],
+    "items": [
+      {
+        "id": "Q1",
+        "kind": "CORE",
+        "prompt": "What is the primary target estimand of this study, and why does estimating it from a randomized trial with spatial spillover require extrapolation?",
+        "answer_key": "The estimand is the mean within-site log odds ratio at zero cross-arm exposure, conditional on baseline and latent risk (comparing all-treated against all-control). Because every randomized allocation assigns both arms within each stratum and the gravity kernel is positive for all pairs, every site has nonzero cross-arm exposure, so zero exposure is never directly observed.",
+        "coverage_ids": [
+          "LB1",
+          "conditional-target"
+        ]
+      },
+      {
+        "id": "Q2",
+        "kind": "CORE",
+        "prompt": "Why did covariate-constrained randomization for baseline balance alone fail to reduce contamination bias relative to simple site randomization?",
+        "answer_key": "Balance selection matched mean prevalence and log examination count between arms without penalizing intersite proximity or cross-arm exposure. Its mean saturated exposure stayed at 0.576 versus 0.570 under simple randomization, so tilt-corrected bias stayed nearly identical (0.272 to 0.284).",
+        "coverage_ids": [
+          "LB2",
+          "baseline-search"
+        ]
+      },
+      {
+        "id": "Q3",
+        "kind": "CORE",
+        "prompt": "Why did whole-cluster allocation reduce contamination bias and beat the original site designs on RMSE at c = 0.35, and what did clustering cost when c = 0?",
+        "answer_key": "Grouping nearby sites into whole clusters kept neighbors in the same arm, cutting mean saturated exposure from 0.570 to 0.185-0.222 and tilt-corrected bias to 0.094-0.129. Without contamination (c = 0), clustering reduced effective degrees of freedom and increased variance, lowering power (0.682-0.945 vs 0.998-1.000 for sites) and raising RMSE.",
+        "coverage_ids": [
+          "LB3",
+          "original-crossings"
+        ]
+      },
+      {
+        "id": "Q4",
+        "kind": "CORE",
+        "prompt": "How did the post hoc site search improve RMSE at c = 0.35 under the inverse-square model, and why did its ordinary 5% site test reject too often under shared risk?",
+        "answer_key": "Iterative within-stratum swaps lowered mean cross-arm mixing weight c*s_i from 0.200 to 0.101 at c = 0.35 by keeping nearby pairs in the same arm (11 pairs always co-assigned; 95.2% co-assignment within 5 km). Because those induced spatial groups also shared latent risk at 10 and 50 km, true variance exceeded the ordinary least-squares variance estimate by 1.54x and 2.04x, pushing sharp-null rejection to 9.5% and 13.1% and 95% coverage down to 75.7% and 71.7%.",
+        "coverage_ids": [
+          "LB4",
+          "LB5",
+          "searched-calibration"
+        ]
+      },
+      {
+        "id": "Q5",
+        "kind": "BOUNDARY",
+        "prompt": "A colleague reads the abstract and says, 'The Uganda malaria simulation proves that searched site designs are better than cluster randomization for real malaria field trials.' Name two manuscript boundaries that refute this claim.",
+        "answer_key": "(1) All assignments and outcomes are simulated on archived coordinates under an assumed gravity kernel, without calibrating movement or field outcomes (NC1); (2) Under shared risk, searched site designs suffered ordinary test over-rejection and interval undercoverage (70%-77%), exact-test power under the alternative was not evaluated, and switching to exponential exposure decay at 10 km restored lower RMSE for every cluster pool under independent and 10-km shared risk (NC3, NC4).",
+        "coverage_ids": [
+          "LB5",
+          "LB10",
+          "LB11",
+          "generating-kernel"
+        ]
+      },
+      {
+        "id": "Q6",
+        "kind": "BOUNDARY",
+        "prompt": "Does constructing an allocation pool of complementary arm-swapped pairs and flipping a fair coin eliminate contamination bias? Explain precisely what it does and does not remove.",
+        "answer_key": "No. Complementary pairs with a fair coin remove arm-label baseline tilt (bias at delta = 0 from systematic baseline differences between treated and control labels), not contamination attenuation bias under a nonzero treatment effect (NC6).",
+        "coverage_ids": [
+          "LB6",
+          "score-denominator"
+        ]
+      },
+      {
+        "id": "Q7",
+        "kind": "BOUNDARY",
+        "prompt": "Why can elevated rejection rates at delta = 0 and c = 0.35 (0.076 to 0.143 for unadjusted site tests) not be interpreted simply as standard Type I error under an assignment-invariant sharp null?",
+        "answer_key": "Under Equation (3), when c > 0 the blend mixes opposite-arm neighbors' baseline logits and latent deviations into each site's risk. Changing the allocation changes site risks even when delta = 0, making the zero-target null non-sharp; departures from 5% reflect both assignment-dependent background mixing and any spatial working-variance mismatch.",
+        "coverage_ids": [
+          "LB7",
+          "contaminated-zero"
+        ]
+      },
+      {
+        "id": "Q8",
+        "kind": "BOUNDARY",
+        "prompt": "Why are crossings near c = 0.8 to 1.0 on the searched-design stress-test grid not ordinary linear extensions of moderate contamination (c = 0.35), and what happened to the 54-coordinate and microscopy-baseline sensitivity checks with respect to the searched design?",
+        "answer_key": "Because the complementary within-site contrast is delta*(1 - 2*c*s_i), once c*s_i > 1/2 (possible above c approx 0.58) the model reverses rather than merely attenuates contrasts at the most exposed sites, and five candidate-set crossings above 0.8 were statistically unsupported up to c = 1. Separately, the survey-input and 54-coordinate sensitivity checks tested only the original site and cluster pools, not the post hoc searched site design.",
+        "coverage_ids": [
+          "LB8",
+          "LB11",
+          "mass-baseline-check",
+          "unresolved-geography"
+        ]
+      },
+      {
+        "id": "Q9",
+        "kind": "TRANSFER",
+        "prompt": "Suppose you plan a spatial trial with 8 fixed clusters (4 per stratum, 36 balanced allocations forming 18 complementary pairs) and intend to rely on a nonrandomized two-sided exact randomization test at alpha = 0.05. What happens to your power, and why?",
+        "answer_key": "Power is 0%. Because complementary orientations yield symmetric two-sided test statistics across 36 equally likely allocations, the smallest attainable two-sided exact p-value is 2/36 > 0.05, so the test can never reject at the 5% level regardless of effect size.",
+        "coverage_ids": [
+          "LB9",
+          "randomization-test",
+          "reduced-support"
+        ]
+      },
+      {
+        "id": "Q10",
+        "kind": "TRANSFER",
+        "prompt": "A trial analyst proposes keeping simple site randomization and adding three spillover regression terms assuming an inverse-square distance kernel so they can avoid clustering. What two failure modes from this paper should make them cautious?",
+        "answer_key": "(1) Kernel misspecification: even with zero between-site variance, coverage collapsed to 0.510-0.729 under exponential decay and 0.726-0.752 under d^-1 when the fitted model assumed d^-2 (NC5); (2) Spatial dependence: under 10- and 50-km shared risk without contamination, ordinary exposure-adjusted tests over-rejected (0.091 to 0.162) because the least exposed sites lie in spatially correlated groups.",
+        "coverage_ids": [
+          "LB8",
+          "LB10",
+          "known-covariance"
+        ]
+      },
+      {
+        "id": "Q11",
+        "kind": "TRANSFER",
+        "prompt": "An automated design optimizer maximizes a 10-metric composite score whose highest-weight term is the BIC of a cluster-factor regression on baseline residuals, and also uses fresh unshared bootstrap resamples for four metrics. What two concrete design distortions does this paper's audit warn you to expect?",
+        "answer_key": "(1) Because the BIC metric depends only on the cluster partition and not on which clusters are treated, it forces selection toward coarse partitions (37 of top 40 at K = 8) rather than ranking allocations; (2) Asymmetric metrics and unshared bootstrap noise break arm-label symmetry, letting only half the top 40 have complements and inducing arm-label tilt (-0.022 to -0.021) that looks like bias reduction unless checked.",
+        "coverage_ids": [
+          "LB6",
+          "engine",
+          "score-denominator"
+        ]
+      },
+      {
+        "id": "Q12",
+        "kind": "TRANSFER",
+        "prompt": "In a new geography with irregular site spacing, you run a local-search site algorithm that co-assigns nearby pairs to cut cross-arm exposure. Before choosing it over whole-cluster ANCOVA, what three operating checks does the Discussion tell you to run?",
+        "answer_key": "(1) Check ordinary sharp-null rejection and interval coverage under plausible spatial correlation ranges, because induced co-assignment inflates true variance over ordinary SEs; (2) Test sensitivity across candidate seeds and plausible alternative decay kernels (e.g., exponential vs power-law); (3) Check both zero-target rejection under cross-arm background mixing and the power and interval validity of the planned inference procedure (exact vs model-based).",
+        "coverage_ids": [
+          "LB4",
+          "LB5",
+          "LB12",
+          "candidate-spread",
+          "searched-calibration"
+        ]
+      }
+    ],
+    "human_verdict": {
+      "status": "PENDING_HUMAN",
+      "reviewer_type": "human",
+      "reviewer": "Patrick Iben (pending)",
+      "date": "2026-12-08",
+      "evidence_path": "companion/qa/human_transfer_verdict_sheet.md"
+    }
+  },
+  "shipping": {
+    "status": "SHIPPED",
+    "artifacts": [
+      {
+        "path": "companion/CRT_HSORM_Companion.pdf",
+        "kind": "PDF",
+        "sha256": "925abc592704ccb1a112c8a9735532d11830ec6e06ea0ac53ef9b68ae1cd51be",
+        "generated_from_companion_sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/accessibility_qa_report.md"
+        }
+      },
+      {
+        "path": "companion/CRT_HSORM_Companion_Interleaved.pdf",
+        "kind": "PDF",
+        "sha256": "6adf308ac236991b7e5449abc84b4dbfef3983d0c6351ec6c1c07c1dd26cb2a8",
+        "generated_from_companion_sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/accessibility_qa_report.md"
+        }
+      },
+      {
+        "path": "companion/CRT_HSORM_Online_Resources_Companion.pdf",
+        "kind": "PDF",
+        "sha256": "4fce336b7eea6a28319892c863d0193db379e059b71366d8fa21d1adfcaed276",
+        "generated_from_companion_sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/accessibility_qa_report.md"
+        }
+      },
+      {
+        "path": "companion/CRT_HSORM_Study_Guide.pdf",
+        "kind": "PDF",
+        "sha256": "517bf35786467ff2f4a9084b3e06930dcb07edeb7cd15458ca0804a04a4ae2da",
+        "generated_from_companion_sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/accessibility_qa_report.md"
+        }
+      },
+      {
+        "path": "companion/CRT_HSORM_Slides.pdf",
+        "kind": "PDF",
+        "sha256": "a9870c2b20040d6fff86300992120930cde8eb440ac09a046be73dc13149df1f",
+        "generated_from_companion_sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/accessibility_qa_report.md"
+        }
+      },
+      {
+        "path": "companion/CRT_HSORM_Interactive_Lab.html",
+        "kind": "HTML",
+        "sha256": "8d4ef2d82004b9910bd6db7a2cc4035c5ecc3a4abfb8df1fa966318193a5ab89",
+        "generated_from_companion_sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+        "text_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/text_qa_report.md"
+        },
+        "render_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/render_qa_report.md"
+        },
+        "accessibility_qa": {
+          "status": "GREEN",
+          "evidence_path": "companion/qa/accessibility_qa_report.md"
+        }
+      }
+    ]
+  }
+}

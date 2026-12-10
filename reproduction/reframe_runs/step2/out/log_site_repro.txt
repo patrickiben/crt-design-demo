@@ -1,0 +1,16 @@
+Warning message:
+NAs introduced by coercion 
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+4 cells x 1000 replicates on 4 cores
+cell 4 of 4 done (CRR corezone delta=-0.693 c=0.35) at 24 s
+cell 3 of 4 done (SR corezone delta=-0.693 c=0.35) at 24 s
+cell 2 of 4 done (CRR naive delta=-0.693 c=0.35) at 25 s
+cell 1 of 4 done (SR naive delta=-0.693 c=0.35) at 25 s
+ [1] design             estimator          c                  icc               
+ [5] bias               rmse               bias_glmm          rmse_glmm         
+ [9] bias_lm            rmse_lm            cover_binom        cover_quasi       
+[13] cover_glmm         cover_lm           reject_binom_power reject_quasi_power
+[17] reject_glmm_power  reject_lm_power    reject_binom_size  reject_quasi_size 
+[21] reject_glmm_size   reject_lm_size    
+<0 rows> (or 0-length row.names)
+wrote step2_site_iid_repro_rangenone_nrep1000.csv after 25 s

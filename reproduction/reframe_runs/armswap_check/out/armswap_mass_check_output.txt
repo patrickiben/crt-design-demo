@@ -1,0 +1,89 @@
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+  examined_counts done (1 s)
+  equal_masses done (1 s)
+  shuffle_1 done (2 s)
+  shuffle_2 done (3 s)
+  shuffle_3 done (3 s)
+  shuffle_4 done (4 s)
+  shuffle_5 done (5 s)
+  shuffle_6 done (5 s)
+  shuffle_7 done (6 s)
+  shuffle_8 done (7 s)
+  shuffle_9 done (7 s)
+  shuffle_10 done (8 s)
+  shuffle_11 done (9 s)
+  shuffle_12 done (9 s)
+  shuffle_13 done (10 s)
+  shuffle_14 done (11 s)
+  shuffle_15 done (11 s)
+  shuffle_16 done (12 s)
+  shuffle_17 done (13 s)
+  shuffle_18 done (13 s)
+  shuffle_19 done (14 s)
+  shuffle_20 done (15 s)
+
+== 1. Drawn cluster ANCOVA rows against mass_check_ancova/out/part2_mass_versions.csv: largest difference 5.13e-16
+
+== 2. Noise-free cluster ANCOVA bias at c = 0.35, as drawn and with a fair arm-label coin, by mass version
+         version all_drawn all_fair K8_drawn K8_fair FULL_drawn FULL_fair CRR_rechosen
+ examined_counts    0.1244   0.1244   0.1046  0.1046     0.0895    0.1105       0.2354
+    equal_masses    0.1030   0.1033   0.0798  0.0797     0.0730    0.0849       0.2408
+       shuffle_1    0.1160   0.1161   0.0938  0.0938     0.0868    0.0996       0.2448
+       shuffle_2    0.1217   0.1223   0.0995  0.0994     0.0940    0.1060       0.2418
+       shuffle_3    0.1118   0.1123   0.0896  0.0895     0.0950    0.0930       0.2485
+       shuffle_4    0.1159   0.1166   0.0874  0.0873     0.0859    0.0957       0.2210
+       shuffle_5    0.1238   0.1204   0.0962  0.0960     0.0884    0.1006       0.2630
+       shuffle_6    0.1206   0.1201   0.0923  0.0922     0.0902    0.0973       0.2266
+       shuffle_7    0.1263   0.1261   0.1025  0.1024     0.1003    0.1059       0.2307
+       shuffle_8    0.1246   0.1244   0.0979  0.0978     0.0856    0.1053       0.2531
+       shuffle_9    0.1350   0.1323   0.1107  0.1105     0.0991    0.1142       0.2273
+      shuffle_10    0.1328   0.1285   0.1009  0.1008     0.1000    0.1072       0.2469
+      shuffle_11    0.1249   0.1259   0.1039  0.1038     0.0836    0.1095       0.2301
+      shuffle_12    0.1203   0.1195   0.0925  0.0924     0.0917    0.0995       0.2446
+      shuffle_13    0.1190   0.1202   0.0912  0.0911     0.0851    0.0974       0.2373
+      shuffle_14    0.1257   0.1254   0.0993  0.0991     0.0878    0.1055       0.2504
+      shuffle_15    0.1320   0.1338   0.1128  0.1127     0.0974    0.1203       0.2527
+      shuffle_16    0.1321   0.1328   0.1099  0.1098     0.1094    0.1154       0.2300
+      shuffle_17    0.1171   0.1196   0.0930  0.0929     0.0704    0.0985       0.2426
+      shuffle_18    0.1216   0.1210   0.0980  0.0980     0.0940    0.1011       0.2333
+      shuffle_19    0.1160   0.1166   0.0916  0.0914     0.0927    0.0991       0.2358
+      shuffle_20    0.1208   0.1194   0.0949  0.0948     0.0862    0.0984       0.2387
+
+fair minus drawn: all -0.0043 to 0.0024; K8 -0.0003 to -0.0000; FULL -0.0019 to 0.0281
+cluster rows across the 22 mass versions: as drawn 0.070 to 0.135; fair coin 0.080 to 0.134
+versions (of 22) in which every cluster row stays below the re-chosen two-criterion site row: as drawn 22 (smallest gap 0.092, in shuffle_9); fair coin 22 (smallest gap 0.095, in shuffle_9)
+the same over the 20 shuffles only (as the mass check printed it): as drawn smallest gap 0.092; fair coin 0.095
+versions in which the fair-coin FULL row exceeds the fair-coin uniform-over-331 row: 0 of 22
+
+== 3. Unadjusted cluster RMSE across the nine pools and three variance structures, as simulated and corrected
+ structure       pool   rmse rmse_corrected
+      none SR-cluster 0.2006         0.2006
+      none CR-cluster 0.1970         0.1972
+      none CC-cluster 0.1893         0.1869
+      none       TRIM 0.1920         0.1941
+      none       CORE 0.1822         0.1902
+      none       FULL 0.1716         0.1830
+      none      SR-K8 0.1912         0.1912
+      none SR-FULLmix 0.1886         0.1884
+      none   SR-Spec8 0.1950         0.1950
+       k10 SR-cluster 0.2146         0.2146
+       k10 CR-cluster 0.2150         0.2152
+       k10 CC-cluster 0.2090         0.2066
+       k10       TRIM 0.2124         0.2143
+       k10       CORE 0.1937         0.2011
+       k10       FULL 0.1971         0.2079
+       k10      SR-K8 0.2149         0.2149
+       k10 SR-FULLmix 0.2101         0.2099
+       k10   SR-Spec8 0.2142         0.2142
+       k50 SR-cluster 0.2263         0.2263
+       k50 CR-cluster 0.2349         0.2351
+       k50 CC-cluster 0.2271         0.2251
+       k50       TRIM 0.2277         0.2295
+       k50       CORE 0.1997         0.2067
+       k50       FULL 0.2227         0.2316
+       k50      SR-K8 0.2273         0.2273
+       k50 SR-FULLmix 0.2279         0.2278
+       k50   SR-Spec8 0.2318         0.2318
+unadjusted cluster RMSE: simulated 0.1716 to 0.2349 (lowest FULL, none); corrected 0.1830 to 0.2351 (lowest FULL, none)

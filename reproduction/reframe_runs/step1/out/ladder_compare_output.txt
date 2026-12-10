@@ -1,0 +1,65 @@
+new file: out/step1_icc_objectives_site_ladder_nrep1500.csv | cells: 72 | replicates: 1500 | variance structure: site 
+replicates kept by the cluster-level analysis (n_cl), range: 1002 1500 
+
+================ c = 0.35, ICC 0.05, treatment effect log 0.5 ================
+SITE ALLOCATION (deposited; site-level analysis)
+  SR   naive     bias 0.278  rmse 0.315  coverage 0.414  power 0.864
+  CR   naive     bias 0.274  rmse 0.307  coverage 0.417  power 0.893
+  CRR  naive     bias 0.239  rmse 0.274  coverage 0.514  power 0.940
+  SR   corezone  bias 0.237  rmse 0.289  coverage 0.658  power 0.815
+  CR   corezone  bias 0.232  rmse 0.281  coverage 0.650  power 0.856
+  CRR  corezone  bias 0.174  rmse 0.235  coverage 0.778  power 0.918
+WHOLE-CLUSTER ALLOCATION (two-stage cluster-level analysis): deposited split  ->  all variance at the site
+  naive     uniform, all three resolutions     bias 0.147 -> 0.151 | rmse 0.242 -> 0.208 | coverage 0.885 -> 0.840 | power 0.711 -> 0.917
+  naive     uniform at K = 8                   bias 0.132 -> 0.128 | rmse 0.249 -> 0.192 | coverage 0.917 -> 0.913 | power 0.559 -> 0.869
+  naive     uniform, composite's own mix       bias 0.132 -> 0.131 | rmse 0.245 -> 0.197 | coverage 0.913 -> 0.893 | power 0.605 -> 0.871
+  naive     uniform, Spectral K = 8 partition  bias 0.128 -> 0.139 | rmse 0.251 -> 0.203 | coverage 0.915 -> 0.885 | power 0.597 -> 0.859
+  naive     balance only                       bias 0.135 -> 0.141 | rmse 0.238 -> 0.201 | coverage 0.909 -> 0.838 | power 0.682 -> 0.897
+  naive     leakage only                       bias 0.138 -> 0.128 | rmse 0.252 -> 0.192 | coverage 0.911 -> 0.890 | power 0.609 -> 0.889
+  naive     balance + leakage                  bias 0.140 -> 0.138 | rmse 0.243 -> 0.196 | coverage 0.899 -> 0.839 | power 0.681 -> 0.922
+  naive     composite, no topology             bias 0.128 -> 0.138 | rmse 0.225 -> 0.191 | coverage 0.900 -> 0.865 | power 0.733 -> 0.929
+  naive     full ten-metric composite          bias 0.117 -> 0.110 | rmse 0.240 -> 0.176 | coverage 0.917 -> 0.912 | power 0.630 -> 0.919
+  corezone  uniform, all three resolutions     bias 0.084 -> 0.096 | rmse 0.238 -> 0.210 | coverage 0.937 -> 0.917 | power 0.646 -> 0.823
+  corezone  uniform at K = 8                   bias 0.080 -> 0.073 | rmse 0.274 -> 0.201 | coverage 0.928 -> 0.944 | power 0.492 -> 0.747
+  corezone  uniform, composite's own mix       bias 0.087 -> 0.084 | rmse 0.274 -> 0.213 | coverage 0.937 -> 0.932 | power 0.503 -> 0.742
+  corezone  uniform, Spectral K = 8 partition  bias 0.099 -> 0.078 | rmse 0.282 -> 0.208 | coverage 0.926 -> 0.934 | power 0.455 -> 0.725
+  corezone  balance only                       bias 0.104 -> 0.100 | rmse 0.259 -> 0.212 | coverage 0.930 -> 0.912 | power 0.554 -> 0.771
+  corezone  leakage only                       bias 0.070 -> 0.075 | rmse 0.261 -> 0.199 | coverage 0.938 -> 0.933 | power 0.599 -> 0.806
+  corezone  balance + leakage                  bias 0.101 -> 0.089 | rmse 0.265 -> 0.212 | coverage 0.927 -> 0.903 | power 0.574 -> 0.805
+  corezone  composite, no topology             bias 0.098 -> 0.088 | rmse 0.252 -> 0.205 | coverage 0.927 -> 0.911 | power 0.603 -> 0.829
+  corezone  full ten-metric composite          bias 0.068 -> 0.067 | rmse 0.271 -> 0.204 | coverage 0.935 -> 0.935 | power 0.530 -> 0.773
+TYPE I ERROR of the cluster-level analysis with contamination on and no treatment effect: deposited split -> all at the site
+  naive     range over the nine pools: 0.036 to 0.063 -> 0.047 to 0.067
+  corezone  range over the nine pools: 0.048 to 0.070 -> 0.055 to 0.080
+
+================ c = 0.50, ICC 0.05, treatment effect log 0.5 ================
+SITE ALLOCATION: no deposited cells at this contamination strength and ICC
+WHOLE-CLUSTER ALLOCATION (two-stage cluster-level analysis): deposited split  ->  all variance at the site
+  naive     uniform, all three resolutions     bias 0.199 -> 0.204 | rmse 0.276 -> 0.257 | coverage 0.825 -> 0.725 | power 0.636 -> 0.827
+  naive     uniform at K = 8                   bias 0.182 -> 0.171 | rmse 0.277 -> 0.228 | coverage 0.880 -> 0.833 | power 0.510 -> 0.837
+  naive     uniform, composite's own mix       bias 0.171 -> 0.172 | rmse 0.268 -> 0.233 | coverage 0.889 -> 0.835 | power 0.563 -> 0.807
+  naive     uniform, Spectral K = 8 partition  bias 0.179 -> 0.190 | rmse 0.276 -> 0.248 | coverage 0.895 -> 0.839 | power 0.523 -> 0.743
+  naive     balance only                       bias 0.195 -> 0.199 | rmse 0.267 -> 0.244 | coverage 0.854 -> 0.763 | power 0.609 -> 0.839
+  naive     leakage only                       bias 0.176 -> 0.181 | rmse 0.267 -> 0.236 | coverage 0.897 -> 0.841 | power 0.544 -> 0.805
+  naive     balance + leakage                  bias 0.188 -> 0.190 | rmse 0.270 -> 0.241 | coverage 0.849 -> 0.759 | power 0.607 -> 0.855
+  naive     composite, no topology             bias 0.193 -> 0.185 | rmse 0.262 -> 0.227 | coverage 0.861 -> 0.795 | power 0.646 -> 0.875
+  naive     full ten-metric composite          bias 0.150 -> 0.148 | rmse 0.244 -> 0.209 | coverage 0.908 -> 0.871 | power 0.592 -> 0.852
+  corezone  uniform, all three resolutions     bias 0.120 -> 0.121 | rmse 0.258 -> 0.214 | coverage 0.912 -> 0.898 | power 0.590 -> 0.797
+  corezone  uniform at K = 8                   bias 0.101 -> 0.099 | rmse 0.277 -> 0.213 | coverage 0.922 -> 0.923 | power 0.479 -> 0.710
+  corezone  uniform, composite's own mix       bias 0.107 -> 0.107 | rmse 0.268 -> 0.210 | coverage 0.928 -> 0.932 | power 0.501 -> 0.723
+  corezone  uniform, Spectral K = 8 partition  bias 0.102 -> 0.106 | rmse 0.273 -> 0.224 | coverage 0.920 -> 0.918 | power 0.469 -> 0.698
+  corezone  balance only                       bias 0.135 -> 0.122 | rmse 0.277 -> 0.217 | coverage 0.903 -> 0.899 | power 0.540 -> 0.762
+  corezone  leakage only                       bias 0.102 -> 0.102 | rmse 0.270 -> 0.206 | coverage 0.920 -> 0.917 | power 0.558 -> 0.775
+  corezone  balance + leakage                  bias 0.110 -> 0.104 | rmse 0.256 -> 0.213 | coverage 0.919 -> 0.910 | power 0.605 -> 0.789
+  corezone  composite, no topology             bias 0.116 -> 0.115 | rmse 0.254 -> 0.222 | coverage 0.917 -> 0.895 | power 0.623 -> 0.782
+  corezone  full ten-metric composite          bias 0.096 -> 0.098 | rmse 0.276 -> 0.214 | coverage 0.922 -> 0.912 | power 0.522 -> 0.766
+TYPE I ERROR of the cluster-level analysis with contamination on and no treatment effect: deposited split -> all at the site
+  naive     range over the nine pools: 0.040 to 0.055 -> 0.055 to 0.079
+  corezone  range over the nine pools: 0.053 to 0.069 -> 0.054 to 0.069
+
+================ THE RULE (c = 0.35) ================
+site rows: naive bias SR 0.278, two-criterion 0.239; naive coverage 0.414, 0.514; boundary-censored coverage 0.658, 0.778
+whole-cluster rows, all variance at the site: naive bias 0.110 to 0.151; naive coverage 0.838 to 0.913; boundary-censored coverage 0.903 to 0.944
+bias at least a third below the two-criterion site row (at most 0.160) for every pool: TRUE; below the simple-randomization site row (at most 0.185): TRUE
+smallest coverage gap over the two-criterion site row: naive 0.324, boundary-censored 0.125 (rethink if below 0.10)
+order reversed anywhere (a whole-cluster row with higher naive bias or lower coverage than the two-criterion site row): FALSE

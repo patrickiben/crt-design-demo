@@ -1,0 +1,38 @@
+Claims to test for Additional file 4 (robustness), written 2026-12-02 18:50 EST, before af4_numbers.R ran.
+Purpose: the deposited runs with no between-site variance (sigma = 0) report bias as simulated. The main text and Additional
+file 1 remove each pool's arm-label tilt for the step 1 to 4 runs; these claims test whether the deposited sigma = 0 design
+comparisons hold once the same tilt is removed. No simulation: each deposited pool is regenerated from its own seed with
+the deposited setup lines, and the deposited binomial analysis is fitted to noise-free expected proportions
+(quasi-binomial fit, weights N), with no between-site variance and no binomial sampling.
+
+A. Reproduction of the pools (the regenerated pools are the deposited ones)
+A1. Malaria, main pool (seed 20260610): mean cross-arm leakage SR 3.894e6, balance 4.104e6, balance and low exposure 5.323e5;
+    imbalance 0.422, 0.159, 0.090; leakage only (CC) 3.673e4 and 0.496.
+A2. Sensitivity pool (seed 20260906): top 10, 20, 40, 80 by combined rank have leakage (x 10^3) 222, 470, 565, 666 and imbalance
+    0.049, 0.064, 0.086, 0.107.
+A3. Seed stability: for each of the eight seeds, the SR and CRR mean leakage and imbalance equal the deposited CSV.
+A4. Yemen (seed 20260614): leakage 1.727e11, 1.789e11, 2.515e10; imbalance 0.745, 0.291, 0.173.
+A5. Louisiana (seed 20260614): net-flux imbalance 1.04e6, 9.08e5, 7.00e5, CRR_dir 3.9e4; total flux 6.33e6, 6.76e6, 4.08e6, about 7.0e6.
+A6. Cluster pools of the deposited sigma = 0 comparison of objectives: sizes, leakage, imbalance, and K mix equal
+    PROPOSED_objectives_pools_MAP.csv.
+
+B. The noise-free stand-in
+B1. Noise-free bias at delta = log 0.5 lies within 0.02 of the deposited simulated bias in every unadjusted and core-zone row on
+    the malaria geography (site and cluster pools) and in Yemen. In Louisiana, where events are rare at N = 800, I expect within
+    0.03 but am less sure. If a geography fails this, its tilt is reported as not established there.
+B2. The analysis adjusted for exposure returns delta exactly (|bias| < 1e-6) on the noise-free logits whenever the generating
+    kernel is the assumed one, in every pool; so its rows need no tilt removal (as for least squares in Additional file 1).
+
+C. The tilt (noise-free bias with no effect, c = 0.35, unadjusted analysis)
+C1. Malaria site pools: within 0.005 of zero for simple randomization and for selection for balance; negative for selection for
+    balance and low exposure, between -0.030 and -0.005 (least squares gave -0.0127 in Additional file 1); CC of the same sign.
+C2. Under each of the four generating kernels, selection for balance and low exposure stays below simple randomization, and simple
+    randomization below selection for balance, on unadjusted bias after the tilt is removed.
+C3. Across the eight seeds, the spread of the CRR unadjusted bias (0.167 to 0.221 as simulated) narrows after removal.
+C4. Yemen: selection for balance and low exposure stays below simple randomization (0.256 against 0.301 as simulated) after removal.
+C5. Louisiana: no prediction of sign. The simulated gap, 0.272 against 0.296, is small enough that the tilt could close it.
+C6. Cluster pools (deposited sigma = 0 comparison of objectives): the composite pool has the most negative tilt of the six, near
+    -0.02 at c = 0.35, as under cluster ANCOVA; its unadjusted-bias lead over uniform randomization (0.089 against 0.107 as
+    simulated) closes to within 0.01 or reverses after removal.
+C7. Removal by subtraction equals the fair-coin bias (mean over a and 1 - a) to within 0.002 in every row (exact for least squares;
+    the binomial fit is not linear, so not exact here).

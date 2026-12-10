@@ -1,0 +1,99 @@
+========== NO SHARED VARIANCE (step 1 reference: deposited site rows, step 1 cluster rows) ==========
+ c = 0.35, treatment effect log 0.5, naive analysis at the unit randomized
+  sites, simple randomization                bias 0.278  rmse 0.315  coverage 0.414  power 0.864
+  sites, balance only                        bias 0.274  rmse 0.307  coverage 0.417  power 0.893
+  sites, two-criterion                       bias 0.239  rmse 0.274  coverage 0.514  power 0.940
+  clusters, uniform, all three resolutions   bias 0.151  rmse 0.208  coverage 0.840  power 0.917
+  clusters, uniform at K = 8                 bias 0.128  rmse 0.192  coverage 0.913  power 0.869
+  clusters, uniform, composite's own mix     bias 0.131  rmse 0.197  coverage 0.893  power 0.871
+  clusters, uniform, Spectral K = 8          bias 0.139  rmse 0.203  coverage 0.885  power 0.859
+  clusters, balance only                     bias 0.141  rmse 0.201  coverage 0.838  power 0.897
+  clusters, leakage only                     bias 0.128  rmse 0.192  coverage 0.890  power 0.889
+  clusters, balance + leakage                bias 0.138  rmse 0.196  coverage 0.839  power 0.922
+  clusters, composite, no topology           bias 0.138  rmse 0.191  coverage 0.865  power 0.929
+  clusters, full ten-metric composite        bias 0.110  rmse 0.176  coverage 0.912  power 0.919
+ c = 0.35, treatment effect log 0.5, corezone analysis at the unit randomized
+  sites, simple randomization                bias 0.237  rmse 0.289  coverage 0.658  power 0.815
+  sites, balance only                        bias 0.232  rmse 0.281  coverage 0.650  power 0.856
+  sites, two-criterion                       bias 0.174  rmse 0.235  coverage 0.778  power 0.918
+  clusters, uniform, all three resolutions   bias 0.096  rmse 0.210  coverage 0.917  power 0.823
+  clusters, uniform at K = 8                 bias 0.073  rmse 0.201  coverage 0.944  power 0.747
+  clusters, uniform, composite's own mix     bias 0.084  rmse 0.213  coverage 0.932  power 0.742
+  clusters, uniform, Spectral K = 8          bias 0.078  rmse 0.208  coverage 0.934  power 0.725
+  clusters, balance only                     bias 0.100  rmse 0.212  coverage 0.912  power 0.771
+  clusters, leakage only                     bias 0.075  rmse 0.199  coverage 0.933  power 0.806
+  clusters, balance + leakage                bias 0.089  rmse 0.212  coverage 0.903  power 0.805
+  clusters, composite, no topology           bias 0.088  rmse 0.205  coverage 0.911  power 0.829
+  clusters, full ten-metric composite        bias 0.067  rmse 0.204  coverage 0.935  power 0.773
+ spillover-adjusted, sites: coverage 0.944, 0.945, 0.932; rmse 0.340, 0.338, 0.279 (SR, CR, CRR)
+
+========== HALF THE VARIANCE SHARED, RANGE 10 KM (site cells 36, cluster cells 72) ==========
+ c = 0.35, treatment effect log 0.5, naive analysis at the unit randomized
+  sites, simple randomization                bias 0.280  rmse 0.319  coverage 0.429  power 0.845
+  sites, balance only                        bias 0.278  rmse 0.313  coverage 0.407  power 0.871
+  sites, two-criterion                       bias 0.236  rmse 0.273  coverage 0.533  power 0.930
+  clusters, uniform, all three resolutions   bias 0.141  rmse 0.217  coverage 0.857  power 0.866
+  clusters, uniform at K = 8                 bias 0.139  rmse 0.214  coverage 0.891  power 0.791
+  clusters, uniform, composite's own mix     bias 0.138  rmse 0.213  coverage 0.882  power 0.818
+  clusters, uniform, Spectral K = 8          bias 0.136  rmse 0.213  coverage 0.901  power 0.789
+  clusters, balance only                     bias 0.148  rmse 0.215  coverage 0.855  power 0.846
+  clusters, leakage only                     bias 0.129  rmse 0.208  coverage 0.879  power 0.847
+  clusters, balance + leakage                bias 0.139  rmse 0.211  coverage 0.856  power 0.861
+  clusters, composite, no topology           bias 0.139  rmse 0.201  coverage 0.886  power 0.878
+  clusters, full ten-metric composite        bias 0.115  rmse 0.194  coverage 0.912  power 0.863
+ c = 0.35, treatment effect log 0.5, corezone analysis at the unit randomized
+  sites, simple randomization                bias 0.232  rmse 0.292  coverage 0.651  power 0.808
+  sites, balance only                        bias 0.230  rmse 0.286  coverage 0.636  power 0.834
+  sites, two-criterion                       bias 0.185  rmse 0.256  coverage 0.711  power 0.881
+  clusters, uniform, all three resolutions   bias 0.093  rmse 0.226  coverage 0.917  power 0.717
+  clusters, uniform at K = 8                 bias 0.077  rmse 0.235  coverage 0.926  power 0.642
+  clusters, uniform, composite's own mix     bias 0.075  rmse 0.229  coverage 0.938  power 0.663
+  clusters, uniform, Spectral K = 8          bias 0.086  rmse 0.237  coverage 0.923  power 0.625
+  clusters, balance only                     bias 0.102  rmse 0.238  coverage 0.908  power 0.671
+  clusters, leakage only                     bias 0.084  rmse 0.220  coverage 0.934  power 0.707
+  clusters, balance + leakage                bias 0.081  rmse 0.232  coverage 0.922  power 0.725
+  clusters, composite, no topology           bias 0.086  rmse 0.226  coverage 0.915  power 0.743
+  clusters, full ten-metric composite        bias 0.067  rmse 0.225  coverage 0.933  power 0.685
+ spillover-adjusted, sites: coverage 0.883, 0.891, 0.872; rmse 0.403, 0.395, 0.324 (SR, CR, CRR)
+ CALIBRATION, no contamination, no effect: sites Type I 0.043 to 0.086, coverage 0.914 to 0.957 (adjusted: Type I 0.091 to 0.100) | clusters Type I 0.053 to 0.074, coverage 0.926 to 0.947
+ Type I with contamination on, no effect: sites 0.083 to 0.113 | clusters 0.051 to 0.074
+ RULE: bias limit 0.158 (two-criterion site bias 0.236); cluster naive bias 0.115 to 0.148; ladder holds: TRUE; order reversed: FALSE; calibration lost at c = 0: FALSE
+ POWER: two-criterion site row 0.930; cluster rows 0.789 to 0.878; gap 0.052 to 0.141
+
+========== HALF THE VARIANCE SHARED, RANGE 50 KM (site cells 36, cluster cells 72) ==========
+ c = 0.35, treatment effect log 0.5, naive analysis at the unit randomized
+  sites, simple randomization                bias 0.288  rmse 0.325  coverage 0.378  power 0.867
+  sites, balance only                        bias 0.273  rmse 0.308  coverage 0.427  power 0.892
+  sites, two-criterion                       bias 0.229  rmse 0.265  coverage 0.518  power 0.944
+  clusters, uniform, all three resolutions   bias 0.151  rmse 0.230  coverage 0.849  power 0.807
+  clusters, uniform at K = 8                 bias 0.134  rmse 0.223  coverage 0.904  power 0.731
+  clusters, uniform, composite's own mix     bias 0.127  rmse 0.218  coverage 0.904  power 0.757
+  clusters, uniform, Spectral K = 8          bias 0.133  rmse 0.230  coverage 0.895  power 0.723
+  clusters, balance only                     bias 0.142  rmse 0.223  coverage 0.879  power 0.782
+  clusters, leakage only                     bias 0.124  rmse 0.221  coverage 0.899  power 0.753
+  clusters, balance + leakage                bias 0.137  rmse 0.218  coverage 0.875  power 0.801
+  clusters, composite, no topology           bias 0.131  rmse 0.199  coverage 0.907  power 0.841
+  clusters, full ten-metric composite        bias 0.112  rmse 0.214  coverage 0.909  power 0.776
+ c = 0.35, treatment effect log 0.5, corezone analysis at the unit randomized
+  sites, simple randomization                bias 0.237  rmse 0.296  coverage 0.594  power 0.808
+  sites, balance only                        bias 0.227  rmse 0.288  coverage 0.621  power 0.841
+  sites, two-criterion                       bias 0.177  rmse 0.255  coverage 0.711  power 0.890
+  clusters, uniform, all three resolutions   bias 0.105  rmse 0.241  coverage 0.913  power 0.665
+  clusters, uniform at K = 8                 bias 0.079  rmse 0.245  coverage 0.931  power 0.562
+  clusters, uniform, composite's own mix     bias 0.087  rmse 0.245  coverage 0.934  power 0.582
+  clusters, uniform, Spectral K = 8          bias 0.083  rmse 0.251  coverage 0.934  power 0.539
+  clusters, balance only                     bias 0.096  rmse 0.242  coverage 0.926  power 0.643
+  clusters, leakage only                     bias 0.064  rmse 0.239  coverage 0.926  power 0.668
+  clusters, balance + leakage                bias 0.084  rmse 0.236  coverage 0.933  power 0.664
+  clusters, composite, no topology           bias 0.092  rmse 0.230  coverage 0.929  power 0.687
+  clusters, full ten-metric composite        bias 0.074  rmse 0.247  coverage 0.939  power 0.594
+ spillover-adjusted, sites: coverage 0.854, 0.850, 0.813; rmse 0.438, 0.431, 0.386 (SR, CR, CRR)
+ CALIBRATION, no contamination, no effect: sites Type I 0.047 to 0.118, coverage 0.882 to 0.953 (adjusted: Type I 0.107 to 0.162) | clusters Type I 0.054 to 0.077, coverage 0.923 to 0.946
+ Type I with contamination on, no effect: sites 0.091 to 0.143 | clusters 0.043 to 0.073
+ RULE: bias limit 0.152 (two-criterion site bias 0.229); cluster naive bias 0.112 to 0.151; ladder holds: TRUE; order reversed: FALSE; calibration lost at c = 0: TRUE
+ POWER: two-criterion site row 0.944; cluster rows 0.723 to 0.841; gap 0.103 to 0.221
+
+========== VERDICT ==========
+ range 10 km: ladder holds TRUE | reversed FALSE | calibration lost FALSE | largest power gap 0.141
+ range 50 km: ladder holds TRUE | reversed FALSE | calibration lost TRUE | largest power gap 0.221
+ power clause: clustering costs power when variance is shared at the cluster scale (a gap above 0.10)

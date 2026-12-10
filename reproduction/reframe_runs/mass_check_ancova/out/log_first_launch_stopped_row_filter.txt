@@ -1,0 +1,12 @@
+start 15:46:08 EST
+Warning message:
+In eval(parse(text = readLines(file)[lines]), e) :
+  NAs introduced by coercion
+Warning message:
+In eval(parse(text = readLines(file)[lines]), e) :
+  NAs introduced by coercion
+Error in pick(sim_l, pn) : nrow(r) == 1 is not TRUE
+Calls: do.call -> lapply -> FUN -> pick -> stopifnot
+Execution halted
+exit 1
+end 15:46:09 EST

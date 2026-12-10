@@ -1,0 +1,26 @@
+rows: 344 in all; 144 at K = 8 in 4 partitions (36, 36, 36, 36)
+K = 8 allocations with their complement scored in the same partition: 144 of 144
+
+By metric: allocations whose value differs from their complement's (relative tolerance 1e-9), the largest differences,
+and the allocations where the metric is zero for both the allocation and its complement
+                metric bootstrap allocations_differing  of largest_raw_difference largest_standardized_difference zero_in_both
+               balance     FALSE                     0 144              0.000e+00                          0.0000            0
+                wasser     FALSE                     0 144              0.000e+00                          0.0000            0
+                 euler     FALSE                   124 144              2.000e+00                          2.3782            0
+       persistence_gap     FALSE                     0 144              2.842e-14                          0.0000            0
+                   vfe     FALSE                     0 144              0.000e+00                          0.0000            0
+      density_symmetry     FALSE                     0 144              0.000e+00                          0.0000            0
+            contam_auc      TRUE                   144 144              1.894e+02                          3.6015            0
+        spatial_mixing      TRUE                   144 144              1.058e+07                          3.6516            0
+ frontier_auc_exposure      TRUE                     0 144              0.000e+00                          0.0000          144
+  mobility_auc_leakage      TRUE                   144 144              4.245e-02                          2.7634            0
+       composite_score     FALSE                   144 144              4.556e-01                          0.4556            0
+
+frontier_auc_exposure: zero in 297 of the 331 deduplicated candidates
+metrics that differ in at least one pair: euler, contam_auc, spatial_mixing, mobility_auc_leakage 
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+
+== 2. Site designs. Strata sizes 28 and 29; treated per stratum in every allocation: 14 and 15
+SR  6000 allocations: mean tilt 0.0031; noise-free bias with no effect, c = 0.35: 0.0037
+CR  1500 allocations: mean tilt 0.0012; noise-free bias with no effect, c = 0.35: 0.0012
+CRR   40 allocations: mean tilt -0.0162; noise-free bias with no effect, c = 0.35: -0.0127

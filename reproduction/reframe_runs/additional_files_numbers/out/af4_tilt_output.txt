@@ -1,0 +1,287 @@
+== 1. Malaria geography, the main site pool (seed 20260610)
+PUBLIC MAP geography: 57 sites (examined>=30, prev in (0,1))
+  leakage, imbalance: SR                                     regenerated 3.89365e+06, 0.421905              deposited 3.89365e+06, 0.421905
+  leakage, imbalance: CR                                     regenerated 4.10365e+06, 0.159448              deposited 4.10365e+06, 0.159448
+  leakage, imbalance: CRR                                    regenerated 532314, 0.090278                   deposited 532314, 0.090278
+  leakage, imbalance: CC                                     regenerated 36729.1, 0.496313                  deposited 36729.1, 0.496313
+  done at 6 s 
+== 2. Malaria geography, the sensitivity pool (seed 20260906): kernels, censoring, pool size
+PUBLIC MAP geography: 57 sites
+  top 10: leakage (x 10^3), imbalance                        regenerated 221.980, 0.049                     deposited 221.980, 0.049
+  top 20: leakage (x 10^3), imbalance                        regenerated 470.203, 0.064                     deposited 470.203, 0.064
+  top 40: leakage (x 10^3), imbalance                        regenerated 564.924, 0.086                     deposited 564.924, 0.086
+  top 80: leakage (x 10^3), imbalance                        regenerated 666.293, 0.107                     deposited 666.293, 0.107
+  kernel gravity d^-2 (as designed) done at 9 s 
+  kernel gravity d^-1 done at 12 s 
+  kernel gravity d^-3 done at 15 s 
+  kernel exponential exp(-d/10 km) done at 18 s 
+  censoring and pool size done at 21 s 
+== 3. Malaria geography, eight candidate spaces
+  seed 20260610 SR: leakage, imbalance                       regenerated 3.89365e+06, 0.422                 deposited 3.89365e+06, 0.422
+  seed 20260610 CRR: leakage, imbalance                      regenerated 532314, 0.090                      deposited 532314, 0.090
+  seed 20260610 done at 24 s 
+  seed 101 SR: leakage, imbalance                            regenerated 3.88983e+06, 0.415                 deposited 3.88983e+06, 0.415
+  seed 101 CRR: leakage, imbalance                           regenerated 534359, 0.090                      deposited 534359, 0.090
+  seed 101 done at 26 s 
+  seed 202 SR: leakage, imbalance                            regenerated 3.83755e+06, 0.420                 deposited 3.83755e+06, 0.420
+  seed 202 CRR: leakage, imbalance                           regenerated 330574, 0.105                      deposited 330574, 0.105
+  seed 202 done at 29 s 
+  seed 303 SR: leakage, imbalance                            regenerated 3.88165e+06, 0.423                 deposited 3.88165e+06, 0.423
+  seed 303 CRR: leakage, imbalance                           regenerated 626146, 0.090                      deposited 626146, 0.090
+  seed 303 done at 31 s 
+  seed 404 SR: leakage, imbalance                            regenerated 3.90701e+06, 0.414                 deposited 3.90701e+06, 0.414
+  seed 404 CRR: leakage, imbalance                           regenerated 632854, 0.097                      deposited 632854, 0.097
+  seed 404 done at 34 s 
+  seed 505 SR: leakage, imbalance                            regenerated 3.87854e+06, 0.418                 deposited 3.87854e+06, 0.418
+  seed 505 CRR: leakage, imbalance                           regenerated 399126, 0.093                      deposited 399126, 0.093
+  seed 505 done at 37 s 
+  seed 606 SR: leakage, imbalance                            regenerated 3.86652e+06, 0.417                 deposited 3.86652e+06, 0.417
+  seed 606 CRR: leakage, imbalance                           regenerated 686867, 0.090                      deposited 686867, 0.090
+  seed 606 done at 39 s 
+  seed 707 SR: leakage, imbalance                            regenerated 3.84852e+06, 0.422                 deposited 3.84852e+06, 0.422
+  seed 707 CRR: leakage, imbalance                           regenerated 558058, 0.099                      deposited 558058, 0.099
+  seed 707 done at 42 s 
+== 4. Yemen governorates (seed 20260614)
+REAL Yemen cholera testbed: 20 governorates | baseline attack-proportion 0.0023-0.0896 | end 2018-02-18
+  leakage, imbalance: SR                                     regenerated 1.72712e+11, 0.744773              deposited 1.72712e+11, 0.744773
+  leakage, imbalance: CR                                     regenerated 1.78871e+11, 0.290958              deposited 1.78871e+11, 0.290958
+  leakage, imbalance: CRR                                    regenerated 2.51502e+10, 0.172841              deposited 2.51502e+10, 0.172841
+  leakage, imbalance: CC                                     regenerated 1.64668e+10, 1.573171              deposited 1.64668e+10, 1.573171
+  done at 45 s 
+== 5. Louisiana parishes (seed 20260614)
+REAL COVID testbed: 64 Louisiana parishes | attack p0 0.00015-0.01479 | hub: Orleans
+  net imbalance, total flux, imbalance: SR                   regenerated 1.039e+06, 6.334e+06, 0.3681       deposited 1.039e+06, 6.334e+06, 0.3681
+  net imbalance, total flux, imbalance: CR                   regenerated 9.081e+05, 6.755e+06, 0.1467       deposited 9.081e+05, 6.755e+06, 0.1467
+  net imbalance, total flux, imbalance: CRR_sym              regenerated 7.001e+05, 4.077e+06, 0.0854       deposited 7.001e+05, 4.077e+06, 0.0854
+  net imbalance, total flux, imbalance: CRR_dir              regenerated 3.946e+04, 6.986e+06, 0.0580       deposited 3.946e+04, 6.986e+06, 0.0580
+  net imbalance, total flux, imbalance: CC                   regenerated 6.045e+05, 2.946e+06, 0.7034       deposited --, 2.946e+06, 0.7034
+  done at 49 s 
+== 6. Cluster pools of the deposited comparison of selection objectives (binomial analysis, no between-site variance)
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+  size, leakage, imbalance, K mix: SR-cluster                regenerated 331, 6154.7, 0.632, 132/99/100     deposited 331, 6154.7, 0.632, 132/99/100
+  size, leakage, imbalance, K mix: CR-cluster                regenerated 40, 5388.62, 0.521, 26/8/6         deposited 40, 5388.62, 0.521, 26/8/6
+  size, leakage, imbalance, K mix: CC-cluster                regenerated 40, 3610.75, 0.669, 32/6/2         deposited 40, 3610.75, 0.669, 32/6/2
+  size, leakage, imbalance, K mix: TRIM                      regenerated 40, 5168.62, 0.511, 24/11/5        deposited 40, 5168.62, 0.511, 24/11/5
+  size, leakage, imbalance, K mix: CORE                      regenerated 40, 5893.92, 0.547, 16/20/4        deposited 40, 5893.92, 0.547, 16/20/4
+  size, leakage, imbalance, K mix: FULL                      regenerated 40, 5180.21, 0.660, 37/3/0         deposited 40, 5180.21, 0.660, 37/3/0
+  done at 52 s 
+
+== 7. By pool and analysis (bias on the log-odds scale; c = 0.35 unless shown)
+                 run                     kernel     design analysis    c keep allocations    tilt  nf_eff nf_null nf_fair sim_bias sim_corrected diff_stand_in sub_minus_fair
+        malaria main               gravity d^-2         SR    naive 0.35  0.7        6000  0.0031  0.2806  0.0031  0.2767   0.2890        0.2859       -0.0084         0.0007
+        malaria main               gravity d^-2         SR corezone 0.35  0.7        6000  0.0031  0.2097 -0.0009  0.2099   0.2080        0.2089        0.0017         0.0007
+        malaria main               gravity d^-2         SR adjusted 0.35  0.7        6000  0.0031 -0.0000  0.0000 -0.0000   0.0050        0.0050       -0.0050         0.0000
+        malaria main               gravity d^-2         CR    naive 0.35  0.7        1500  0.0012  0.2826  0.0015  0.2804   0.2740        0.2725        0.0086         0.0007
+        malaria main               gravity d^-2         CR corezone 0.35  0.7        1500  0.0012  0.2125 -0.0021  0.2141   0.2100        0.2121        0.0025         0.0005
+        malaria main               gravity d^-2         CR adjusted 0.35  0.7        1500  0.0012 -0.0000  0.0000 -0.0000  -0.0010       -0.0010        0.0010         0.0000
+        malaria main               gravity d^-2        CRR    naive 0.35  0.7          40 -0.0162  0.1674 -0.0220  0.1900   0.1640        0.1860        0.0034        -0.0007
+        malaria main               gravity d^-2        CRR corezone 0.35  0.7          40 -0.0162  0.1133 -0.0216  0.1325   0.1130        0.1346        0.0003         0.0024
+        malaria main               gravity d^-2        CRR adjusted 0.35  0.7          40 -0.0162 -0.0000  0.0000 -0.0000   0.0030        0.0030       -0.0030        -0.0000
+        malaria main               gravity d^-2         CC    naive 0.35  0.7          40 -0.0393  0.1922  0.0233  0.1684   0.1980        0.1747       -0.0058         0.0005
+        malaria main               gravity d^-2         CC corezone 0.35  0.7          40 -0.0393  0.1149  0.0021  0.1118   0.1080        0.1059        0.0069         0.0010
+        malaria main               gravity d^-2         CC adjusted 0.35  0.7          40 -0.0393 -0.0000 -0.0000 -0.0000   0.0000        0.0000       -0.0000         0.0000
+        malaria main               gravity d^-2         SR    naive 0.20  0.7        6000  0.0031  0.1588  0.0019  0.1565   0.1540        0.1521        0.0048         0.0004
+        malaria main               gravity d^-2        CRR    naive 0.20  0.7          40 -0.0162  0.0939 -0.0121  0.1066   0.0960        0.1081       -0.0021        -0.0006
+        malaria main               gravity d^-2         SR    naive 0.50  0.7        6000  0.0031  0.4027  0.0043  0.3975   0.4090        0.4047       -0.0063         0.0009
+        malaria main               gravity d^-2        CRR    naive 0.50  0.7          40 -0.0162  0.2428 -0.0323  0.2756   0.2460        0.2783       -0.0032        -0.0004
+        malaria main               gravity d^-2         SR    naive 0.70  0.7        6000  0.0031  0.5631  0.0055  0.5567   0.5430        0.5375        0.0201         0.0010
+        malaria main               gravity d^-2        CRR    naive 0.70  0.7          40 -0.0162  0.3453 -0.0468  0.3915   0.3380        0.3848        0.0073         0.0005
+ malaria sensitivity gravity d^-2 (as designed)         SR    naive 0.35  0.7        6000  0.0108  0.2791  0.0012  0.2771   0.2800        0.2788       -0.0009         0.0008
+ malaria sensitivity gravity d^-2 (as designed)         SR corezone 0.35  0.7        6000  0.0108  0.2079 -0.0030  0.2103   0.2060        0.2090        0.0019         0.0006
+ malaria sensitivity gravity d^-2 (as designed)         SR adjusted 0.35  0.7        6000  0.0108 -0.0000 -0.0000 -0.0000   0.0090        0.0090       -0.0090         0.0000
+ malaria sensitivity gravity d^-2 (as designed)         CR    naive 0.35  0.7        1500 -0.0013  0.2956  0.0141  0.2811   0.3110        0.2969       -0.0154         0.0004
+ malaria sensitivity gravity d^-2 (as designed)         CR corezone 0.35  0.7        1500 -0.0013  0.2191  0.0042  0.2149   0.2080        0.2038        0.0111        -0.0000
+ malaria sensitivity gravity d^-2 (as designed)         CR adjusted 0.35  0.7        1500 -0.0013 -0.0000 -0.0000 -0.0000  -0.0050       -0.0050        0.0050         0.0000
+ malaria sensitivity gravity d^-2 (as designed)        CRR    naive 0.35  0.7          40 -0.0153  0.1931 -0.0090  0.2043   0.1950        0.2040       -0.0019        -0.0022
+ malaria sensitivity gravity d^-2 (as designed)        CRR corezone 0.35  0.7          40 -0.0153  0.1462  0.0006  0.1465   0.1500        0.1494       -0.0038        -0.0009
+ malaria sensitivity gravity d^-2 (as designed)        CRR adjusted 0.35  0.7          40 -0.0153  0.0000 -0.0000 -0.0000  -0.0050       -0.0050        0.0050         0.0000
+ malaria sensitivity               gravity d^-1         SR    naive 0.35  0.7        6000  0.0108  0.2977  0.0004  0.2965   0.2840        0.2836        0.0137         0.0009
+ malaria sensitivity               gravity d^-1         SR corezone 0.35  0.7        6000  0.0108  0.2545 -0.0020  0.2559   0.2580        0.2600       -0.0035         0.0006
+ malaria sensitivity               gravity d^-1         SR adjusted 0.35  0.7        6000  0.0108  0.1434 -0.0005  0.1433   0.1450        0.1455       -0.0016         0.0006
+ malaria sensitivity               gravity d^-1         CR    naive 0.35  0.7        1500 -0.0013  0.3108  0.0107  0.2995   0.3150        0.3043       -0.0042         0.0006
+ malaria sensitivity               gravity d^-1         CR corezone 0.35  0.7        1500 -0.0013  0.2613  0.0036  0.2576   0.2610        0.2574        0.0003         0.0001
+ malaria sensitivity               gravity d^-1         CR adjusted 0.35  0.7        1500 -0.0013  0.1363 -0.0015  0.1370   0.1390        0.1405       -0.0027         0.0008
+ malaria sensitivity               gravity d^-1        CRR    naive 0.35  0.7          40 -0.0153  0.2258 -0.0202  0.2467   0.2230        0.2432        0.0028        -0.0007
+ malaria sensitivity               gravity d^-1        CRR corezone 0.35  0.7          40 -0.0153  0.1993 -0.0139  0.2135   0.1960        0.2099        0.0033        -0.0003
+ malaria sensitivity               gravity d^-1        CRR adjusted 0.35  0.7          40 -0.0153  0.1157 -0.0141  0.1294   0.1070        0.1211        0.0087         0.0004
+ malaria sensitivity               gravity d^-3         SR    naive 0.35  0.7        6000  0.0108  0.2652  0.0005  0.2638   0.2500        0.2495        0.0152         0.0008
+ malaria sensitivity               gravity d^-3         SR corezone 0.35  0.7        6000  0.0108  0.1778 -0.0048  0.1819   0.1750        0.1798        0.0028         0.0006
+ malaria sensitivity               gravity d^-3         SR adjusted 0.35  0.7        6000  0.0108 -0.0718 -0.0008 -0.0707  -0.0740       -0.0732        0.0022        -0.0004
+ malaria sensitivity               gravity d^-3         CR    naive 0.35  0.7        1500 -0.0013  0.2838  0.0151  0.2686   0.2810        0.2659        0.0028         0.0002
+ malaria sensitivity               gravity d^-3         CR corezone 0.35  0.7        1500 -0.0013  0.1925  0.0035  0.1890   0.1910        0.1875        0.0015        -0.0000
+ malaria sensitivity               gravity d^-3         CR adjusted 0.35  0.7        1500 -0.0013 -0.0667 -0.0014 -0.0648  -0.0670       -0.0656        0.0003        -0.0004
+ malaria sensitivity               gravity d^-3        CRR    naive 0.35  0.7          40 -0.0153  0.1721 -0.0104  0.1848   0.1700        0.1804        0.0021        -0.0024
+ malaria sensitivity               gravity d^-3        CRR corezone 0.35  0.7          40 -0.0153  0.1126 -0.0012  0.1141   0.1110        0.1122        0.0016        -0.0004
+ malaria sensitivity               gravity d^-3        CRR adjusted 0.35  0.7          40 -0.0153 -0.0491 -0.0027 -0.0468  -0.0500       -0.0473        0.0009         0.0005
+ malaria sensitivity  exponential exp(-d/10 km)         SR    naive 0.35  0.7        6000  0.0108  0.2755 -0.0042  0.2786   0.2810        0.2852       -0.0055         0.0011
+ malaria sensitivity  exponential exp(-d/10 km)         SR corezone 0.35  0.7        6000  0.0108  0.2037 -0.0102  0.2129   0.2070        0.2172       -0.0033         0.0010
+ malaria sensitivity  exponential exp(-d/10 km)         SR adjusted 0.35  0.7        6000  0.0108  0.0341 -0.0132  0.0467   0.0420        0.0552       -0.0079         0.0006
+ malaria sensitivity  exponential exp(-d/10 km)         CR    naive 0.35  0.7        1500 -0.0013  0.2940  0.0106  0.2833   0.2970        0.2864       -0.0030         0.0001
+ malaria sensitivity  exponential exp(-d/10 km)         CR corezone 0.35  0.7        1500 -0.0013  0.2191 -0.0001  0.2195   0.2190        0.2191        0.0001        -0.0003
+ malaria sensitivity  exponential exp(-d/10 km)         CR adjusted 0.35  0.7        1500 -0.0013  0.0367 -0.0175  0.0538   0.0370        0.0545       -0.0003         0.0004
+ malaria sensitivity  exponential exp(-d/10 km)        CRR    naive 0.35  0.7          40 -0.0153  0.1917 -0.0469  0.2389   0.1920        0.2389       -0.0003        -0.0002
+ malaria sensitivity  exponential exp(-d/10 km)        CRR corezone 0.35  0.7          40 -0.0153  0.1366 -0.0525  0.1863   0.1310        0.1835        0.0056         0.0028
+ malaria sensitivity  exponential exp(-d/10 km)        CRR adjusted 0.35  0.7          40 -0.0153  0.0076 -0.0940  0.0938   0.0050        0.0990        0.0026         0.0078
+ malaria sensitivity gravity d^-2 (as designed)         SR corezone 0.35  0.8        6000  0.0108  0.2247 -0.0022  0.2263   0.2240        0.2262        0.0007         0.0006
+ malaria sensitivity gravity d^-2 (as designed)         CR corezone 0.35  0.8        1500 -0.0013  0.2378  0.0064  0.2314   0.2440        0.2376       -0.0062        -0.0000
+ malaria sensitivity gravity d^-2 (as designed)        CRR corezone 0.35  0.8          40 -0.0153  0.1594 -0.0042  0.1654   0.1570        0.1612        0.0024        -0.0018
+ malaria sensitivity gravity d^-2 (as designed)         SR corezone 0.35  0.7        6000  0.0108  0.2079 -0.0030  0.2103   0.2040        0.2070        0.0039         0.0006
+ malaria sensitivity gravity d^-2 (as designed)         CR corezone 0.35  0.7        1500 -0.0013  0.2191  0.0042  0.2149   0.2190        0.2148        0.0001        -0.0000
+ malaria sensitivity gravity d^-2 (as designed)        CRR corezone 0.35  0.7          40 -0.0153  0.1462  0.0006  0.1465   0.1440        0.1434        0.0022        -0.0009
+ malaria sensitivity gravity d^-2 (as designed)         SR corezone 0.35  0.6        6000  0.0108  0.1869 -0.0031  0.1895   0.1910        0.1941       -0.0041         0.0004
+ malaria sensitivity gravity d^-2 (as designed)         CR corezone 0.35  0.6        1500 -0.0013  0.1946  0.0018  0.1930   0.1870        0.1852        0.0076        -0.0002
+ malaria sensitivity gravity d^-2 (as designed)        CRR corezone 0.35  0.6          40 -0.0153  0.1281  0.0027  0.1259   0.1310        0.1283       -0.0029        -0.0005
+ malaria sensitivity gravity d^-2 (as designed) CRR top 10    naive 0.35  0.7          10 -0.0320  0.1541 -0.0346  0.1934   0.1540        0.1886        0.0001        -0.0047
+ malaria sensitivity gravity d^-2 (as designed) CRR top 10 corezone 0.35  0.7          10 -0.0320  0.1265 -0.0061  0.1361   0.1220        0.1281        0.0045        -0.0035
+ malaria sensitivity gravity d^-2 (as designed) CRR top 10 adjusted 0.35  0.7          10 -0.0320  0.0000 -0.0000  0.0000  -0.0050       -0.0050        0.0050         0.0000
+ malaria sensitivity gravity d^-2 (as designed) CRR top 20    naive 0.35  0.7          20 -0.0215  0.1582 -0.0377  0.1997   0.1610        0.1987       -0.0028        -0.0037
+ malaria sensitivity gravity d^-2 (as designed) CRR top 20 corezone 0.35  0.7          20 -0.0215  0.1386  0.0017  0.1393   0.1400        0.1383       -0.0014        -0.0025
+ malaria sensitivity gravity d^-2 (as designed) CRR top 20 adjusted 0.35  0.7          20 -0.0215  0.0000 -0.0000  0.0000  -0.0010       -0.0010        0.0010         0.0000
+ malaria sensitivity gravity d^-2 (as designed) CRR top 40    naive 0.35  0.7          40 -0.0153  0.1931 -0.0090  0.2043   0.1950        0.2040       -0.0019        -0.0022
+ malaria sensitivity gravity d^-2 (as designed) CRR top 40 corezone 0.35  0.7          40 -0.0153  0.1462  0.0006  0.1465   0.1490        0.1484       -0.0028        -0.0009
+ malaria sensitivity gravity d^-2 (as designed) CRR top 40 adjusted 0.35  0.7          40 -0.0153  0.0000 -0.0000 -0.0000  -0.0030       -0.0030        0.0030         0.0000
+ malaria sensitivity gravity d^-2 (as designed) CRR top 80    naive 0.35  0.7          80 -0.0003  0.2131 -0.0011  0.2141   0.2200        0.2211       -0.0069         0.0001
+ malaria sensitivity gravity d^-2 (as designed) CRR top 80 corezone 0.35  0.7          80 -0.0003  0.1566  0.0032  0.1534   0.1600        0.1568       -0.0034        -0.0000
+ malaria sensitivity gravity d^-2 (as designed) CRR top 80 adjusted 0.35  0.7          80 -0.0003 -0.0000 -0.0000 -0.0000   0.0010        0.0010       -0.0010         0.0000
+       malaria seeds                   20260610         SR    naive 0.35  0.7        6000  0.0031  0.2806  0.0031  0.2767   0.2840        0.2809       -0.0034         0.0007
+       malaria seeds                   20260610         SR corezone 0.35  0.7        6000  0.0031  0.2097 -0.0009  0.2099   0.2180        0.2189       -0.0083         0.0007
+       malaria seeds                   20260610         SR adjusted 0.35  0.7        6000  0.0031 -0.0000  0.0000 -0.0000  -0.0010       -0.0010        0.0010         0.0000
+       malaria seeds                   20260610        CRR    naive 0.35  0.7          40 -0.0162  0.1674 -0.0220  0.1900   0.1670        0.1890        0.0004        -0.0007
+       malaria seeds                   20260610        CRR corezone 0.35  0.7          40 -0.0162  0.1133 -0.0216  0.1325   0.1130        0.1346        0.0003         0.0024
+       malaria seeds                   20260610        CRR adjusted 0.35  0.7          40 -0.0162 -0.0000  0.0000 -0.0000  -0.0020       -0.0020        0.0020        -0.0000
+       malaria seeds                        101         SR    naive 0.35  0.7        6000  0.0045  0.2823  0.0045  0.2772   0.2830        0.2785       -0.0007         0.0006
+       malaria seeds                        101         SR corezone 0.35  0.7        6000  0.0045  0.2093 -0.0012  0.2099   0.2090        0.2102        0.0003         0.0005
+       malaria seeds                        101         SR adjusted 0.35  0.7        6000  0.0045  0.0000 -0.0000 -0.0000  -0.0070       -0.0070        0.0070         0.0000
+       malaria seeds                        101        CRR    naive 0.35  0.7          40  0.0029  0.1974 -0.0068  0.2019   0.1910        0.1978        0.0064         0.0023
+       malaria seeds                        101        CRR corezone 0.35  0.7          40  0.0029  0.1463  0.0032  0.1414   0.1470        0.1438       -0.0007         0.0017
+       malaria seeds                        101        CRR adjusted 0.35  0.7          40  0.0029 -0.0000  0.0000 -0.0000  -0.0020       -0.0020        0.0020        -0.0000
+       malaria seeds                        202         SR    naive 0.35  0.7        6000  0.0084  0.2783  0.0009  0.2766   0.2730        0.2721        0.0053         0.0009
+       malaria seeds                        202         SR corezone 0.35  0.7        6000  0.0084  0.2076 -0.0026  0.2095   0.2080        0.2106       -0.0004         0.0007
+       malaria seeds                        202         SR adjusted 0.35  0.7        6000  0.0084 -0.0000 -0.0000 -0.0000  -0.0030       -0.0030        0.0030         0.0000
+       malaria seeds                        202        CRR    naive 0.35  0.7          40  0.0077  0.2172  0.0299  0.1883   0.2090        0.1791        0.0082        -0.0010
+       malaria seeds                        202        CRR corezone 0.35  0.7          40  0.0077  0.1434  0.0059  0.1365   0.1430        0.1371        0.0004         0.0010
+       malaria seeds                        202        CRR adjusted 0.35  0.7          40  0.0077  0.0000 -0.0000  0.0000   0.0020        0.0020       -0.0020         0.0000
+       malaria seeds                        303         SR    naive 0.35  0.7        6000  0.0087  0.2752 -0.0030  0.2772   0.2820        0.2850       -0.0068         0.0010
+       malaria seeds                        303         SR corezone 0.35  0.7        6000  0.0087  0.2088 -0.0021  0.2102   0.2110        0.2131       -0.0022         0.0007
+       malaria seeds                        303         SR adjusted 0.35  0.7        6000  0.0087 -0.0000 -0.0000 -0.0000   0.0030        0.0030       -0.0030         0.0000
+       malaria seeds                        303        CRR    naive 0.35  0.7          40 -0.0051  0.1814 -0.0213  0.2038   0.1790        0.2003        0.0024        -0.0011
+       malaria seeds                        303        CRR corezone 0.35  0.7          40 -0.0051  0.1337 -0.0051  0.1400   0.1330        0.1381        0.0007        -0.0012
+       malaria seeds                        303        CRR adjusted 0.35  0.7          40 -0.0051 -0.0000  0.0000 -0.0000  -0.0030       -0.0030        0.0030        -0.0000
+       malaria seeds                        404         SR    naive 0.35  0.7        6000  0.0122  0.2817  0.0034  0.2777   0.2810        0.2776        0.0007         0.0006
+       malaria seeds                        404         SR corezone 0.35  0.7        6000  0.0122  0.2095 -0.0017  0.2109   0.2050        0.2067        0.0045         0.0004
+       malaria seeds                        404         SR adjusted 0.35  0.7        6000  0.0122  0.0000  0.0000 -0.0000   0.0010        0.0010       -0.0010         0.0000
+       malaria seeds                        404        CRR    naive 0.35  0.7          40 -0.0007  0.2204  0.0128  0.2077   0.2210        0.2082       -0.0006        -0.0001
+       malaria seeds                        404        CRR corezone 0.35  0.7          40 -0.0007  0.1490  0.0029  0.1472   0.1470        0.1441        0.0020        -0.0010
+       malaria seeds                        404        CRR adjusted 0.35  0.7          40 -0.0007 -0.0000 -0.0000 -0.0000   0.0030        0.0030       -0.0030         0.0000
+       malaria seeds                        505         SR    naive 0.35  0.7        6000  0.0065  0.2757 -0.0020  0.2770   0.2680        0.2700        0.0077         0.0007
+       malaria seeds                        505         SR corezone 0.35  0.7        6000  0.0065  0.2058 -0.0049  0.2100   0.2120        0.2169       -0.0062         0.0008
+       malaria seeds                        505         SR adjusted 0.35  0.7        6000  0.0065 -0.0000  0.0000 -0.0000   0.0050        0.0050       -0.0050        -0.0000
+       malaria seeds                        505        CRR    naive 0.35  0.7          40  0.0143  0.1757 -0.0206  0.1949   0.1730        0.1936        0.0027         0.0014
+       malaria seeds                        505        CRR corezone 0.35  0.7          40  0.0143  0.1372 -0.0056  0.1401   0.1370        0.1426        0.0002         0.0027
+       malaria seeds                        505        CRR adjusted 0.35  0.7          40  0.0143  0.0000  0.0000  0.0000   0.0020        0.0020       -0.0020        -0.0000
+       malaria seeds                        606         SR    naive 0.35  0.7        6000  0.0073  0.2790  0.0024  0.2758   0.2720        0.2696        0.0070         0.0008
+       malaria seeds                        606         SR corezone 0.35  0.7        6000  0.0073  0.2083 -0.0017  0.2092   0.2090        0.2107       -0.0007         0.0008
+       malaria seeds                        606         SR adjusted 0.35  0.7        6000  0.0073 -0.0000 -0.0000 -0.0000  -0.0050       -0.0050        0.0050         0.0000
+       malaria seeds                        606        CRR    naive 0.35  0.7          40 -0.0021  0.2032 -0.0020  0.2053   0.2000        0.2020        0.0032        -0.0001
+       malaria seeds                        606        CRR corezone 0.35  0.7          40 -0.0021  0.1505  0.0072  0.1458   0.1500        0.1428        0.0005        -0.0026
+       malaria seeds                        606        CRR adjusted 0.35  0.7          40 -0.0021  0.0000  0.0000  0.0000  -0.0050       -0.0050        0.0050        -0.0000
+       malaria seeds                        707         SR    naive 0.35  0.7        6000  0.0105  0.2810  0.0034  0.2768   0.2780        0.2746        0.0030         0.0007
+       malaria seeds                        707         SR corezone 0.35  0.7        6000  0.0105  0.2091 -0.0018  0.2104   0.2120        0.2138       -0.0029         0.0005
+       malaria seeds                        707         SR adjusted 0.35  0.7        6000  0.0105 -0.0000 -0.0000 -0.0000   0.0000        0.0000       -0.0000         0.0000
+       malaria seeds                        707        CRR    naive 0.35  0.7          40  0.0199  0.2247  0.0242  0.1997   0.2180        0.1938        0.0067         0.0008
+       malaria seeds                        707        CRR corezone 0.35  0.7          40  0.0199  0.1667  0.0232  0.1429   0.1690        0.1458       -0.0023         0.0006
+       malaria seeds                        707        CRR adjusted 0.35  0.7          40  0.0199 -0.0000  0.0000 -0.0000  -0.0030       -0.0030        0.0030        -0.0000
+               Yemen               gravity d^-2         SR    naive 0.35  0.7        6000  0.0042  0.3067  0.0035  0.3029   0.3010        0.2975        0.0057         0.0003
+               Yemen               gravity d^-2         SR corezone 0.35  0.7        6000  0.0042  0.2753 -0.0042  0.2792   0.2780        0.2822       -0.0027         0.0003
+               Yemen               gravity d^-2         SR adjusted 0.35  0.7        6000  0.0042 -0.0000  0.0000 -0.0000  -0.0140       -0.0140        0.0140        -0.0000
+               Yemen               gravity d^-2         CR    naive 0.35  0.7        1500  0.0119  0.3072  0.0022  0.3047   0.3160        0.3138       -0.0088         0.0003
+               Yemen               gravity d^-2         CR corezone 0.35  0.7        1500  0.0119  0.2743 -0.0053  0.2793   0.2750        0.2803       -0.0007         0.0003
+               Yemen               gravity d^-2         CR adjusted 0.35  0.7        1500  0.0119 -0.0000  0.0000 -0.0000   0.0070        0.0070       -0.0070        -0.0000
+               Yemen               gravity d^-2        CRR    naive 0.35  0.7          40 -0.0217  0.2557 -0.0010  0.2568   0.2560        0.2570       -0.0003        -0.0001
+               Yemen               gravity d^-2        CRR corezone 0.35  0.7          40 -0.0217  0.2180 -0.0046  0.2236   0.2160        0.2206        0.0020        -0.0011
+               Yemen               gravity d^-2        CRR adjusted 0.35  0.7          40 -0.0217 -0.0000  0.0000 -0.0000  -0.0180       -0.0180        0.0180        -0.0000
+               Yemen               gravity d^-2         CC    naive 0.35  0.7          40  0.3394  0.2662  0.0005  0.2651   0.2680        0.2675       -0.0018         0.0006
+               Yemen               gravity d^-2         CC corezone 0.35  0.7          40  0.3394  0.2401 -0.0280  0.2673   0.2360        0.2640        0.0041         0.0009
+               Yemen               gravity d^-2         CC adjusted 0.35  0.7          40  0.3394  0.0000  0.0000  0.0000  -0.0570       -0.0570        0.0570        -0.0000
+           Louisiana                   directed         SR    naive 0.35  0.7        6000  0.0020  0.2996 -0.0010  0.3005   0.2960        0.2970        0.0036        -0.0000
+           Louisiana                   directed         SR corezone 0.35  0.7        6000  0.0020  0.2738 -0.0005  0.2743   0.2680        0.2685        0.0058         0.0000
+           Louisiana                   directed         SR adjusted 0.35  0.7        6000  0.0020 -0.0000  0.0000 -0.0000  -0.0310       -0.0310        0.0310         0.0000
+           Louisiana                   directed         CR    naive 0.35  0.7        1500  0.0003  0.3035 -0.0017  0.3052   0.2980        0.2997        0.0055         0.0000
+           Louisiana                   directed         CR corezone 0.35  0.7        1500  0.0003  0.2744 -0.0010  0.2754   0.2720        0.2730        0.0024         0.0000
+           Louisiana                   directed         CR adjusted 0.35  0.7        1500  0.0003 -0.0000 -0.0000 -0.0000  -0.0590       -0.0590        0.0590         0.0000
+           Louisiana                   directed    CRR_sym    naive 0.35  0.7          40 -0.0263  0.2606 -0.0134  0.2738   0.2720        0.2854       -0.0114         0.0002
+           Louisiana                   directed    CRR_sym corezone 0.35  0.7          40 -0.0263  0.2404 -0.0113  0.2516   0.2320        0.2433        0.0084         0.0000
+           Louisiana                   directed    CRR_sym adjusted 0.35  0.7          40 -0.0263  0.0000  0.0000 -0.0000   0.0110        0.0110       -0.0110         0.0000
+           Louisiana                   directed    CRR_dir    naive 0.35  0.7          40 -0.0068  0.3005 -0.0099  0.3105   0.2930        0.3029        0.0075        -0.0001
+           Louisiana                   directed    CRR_dir corezone 0.35  0.7          40 -0.0068  0.2684 -0.0062  0.2746   0.2500        0.2562        0.0184        -0.0000
+           Louisiana                   directed    CRR_dir adjusted 0.35  0.7          40 -0.0068  0.0000 -0.0000  0.0000  -0.0590       -0.0590        0.0590         0.0000
+           Louisiana                   directed         CC    naive 0.35  0.7          40  0.0584  0.2493 -0.0146  0.2637   0.2460        0.2606        0.0033         0.0003
+           Louisiana                   directed         CC corezone 0.35  0.7          40  0.0584  0.2220 -0.0284  0.2503   0.2260        0.2544       -0.0040         0.0001
+           Louisiana                   directed         CC adjusted 0.35  0.7          40  0.0584 -0.0000  0.0000  0.0000  -0.0310       -0.0310        0.0310        -0.0000
+            clusters               gravity d^-2 SR-cluster    naive 0.20  0.7         331 -0.0134  0.0610  0.0019  0.0590   0.0620        0.0601       -0.0010         0.0000
+            clusters               gravity d^-2 SR-cluster corezone 0.20  0.7         325 -0.0136  0.0221  0.0013  0.0207   0.0220        0.0207        0.0001         0.0001
+            clusters               gravity d^-2 SR-cluster adjusted 0.20  0.7         331 -0.0134 -0.0000 -0.0000 -0.0000   0.0010        0.0010       -0.0010        -0.0000
+            clusters               gravity d^-2 SR-cluster    naive 0.35  0.7         331 -0.0134  0.1081  0.0034  0.1047   0.1070        0.1036        0.0011         0.0001
+            clusters               gravity d^-2 SR-cluster corezone 0.35  0.7         325 -0.0136  0.0390  0.0022  0.0366   0.0380        0.0358        0.0010         0.0002
+            clusters               gravity d^-2 SR-cluster adjusted 0.35  0.7         331 -0.0134  0.0000 -0.0000 -0.0000   0.0030        0.0030       -0.0030         0.0000
+            clusters               gravity d^-2 SR-cluster    naive 0.50  0.7         331 -0.0134  0.1563  0.0049  0.1514   0.1590        0.1541       -0.0027         0.0001
+            clusters               gravity d^-2 SR-cluster corezone 0.50  0.7         325 -0.0136  0.0563  0.0031  0.0529   0.0560        0.0529        0.0003         0.0003
+            clusters               gravity d^-2 SR-cluster adjusted 0.50  0.7         331 -0.0134 -0.0000  0.0000 -0.0000  -0.0010       -0.0010        0.0010         0.0000
+            clusters               gravity d^-2 CR-cluster    naive 0.20  0.7          40 -0.0222  0.0673 -0.0001  0.0675   0.0670        0.0671        0.0003        -0.0002
+            clusters               gravity d^-2 CR-cluster corezone 0.20  0.7          34 -0.0261  0.0255  0.0032  0.0228   0.0270        0.0238       -0.0015        -0.0004
+            clusters               gravity d^-2 CR-cluster adjusted 0.20  0.7          40 -0.0222  0.0000 -0.0000  0.0000  -0.0020       -0.0020        0.0020         0.0000
+            clusters               gravity d^-2 CR-cluster    naive 0.35  0.7          40 -0.0222  0.1192 -0.0001  0.1196   0.1160        0.1161        0.0032        -0.0003
+            clusters               gravity d^-2 CR-cluster corezone 0.35  0.7          34 -0.0261  0.0453  0.0058  0.0403   0.0470        0.0412       -0.0017        -0.0008
+            clusters               gravity d^-2 CR-cluster adjusted 0.35  0.7          40 -0.0222 -0.0000 -0.0000 -0.0000   0.0010        0.0010       -0.0010         0.0000
+            clusters               gravity d^-2 CR-cluster    naive 0.50  0.7          40 -0.0222  0.1723 -0.0001  0.1729   0.1750        0.1751       -0.0027        -0.0005
+            clusters               gravity d^-2 CR-cluster corezone 0.50  0.7          34 -0.0261  0.0655  0.0086  0.0581   0.0650        0.0564        0.0005        -0.0012
+            clusters               gravity d^-2 CR-cluster adjusted 0.50  0.7          40 -0.0222  0.0000 -0.0000  0.0000   0.0030        0.0030       -0.0030         0.0000
+            clusters               gravity d^-2 CC-cluster    naive 0.20  0.7          40 -0.0078  0.0554  0.0020  0.0529   0.0540        0.0520        0.0014         0.0004
+            clusters               gravity d^-2 CC-cluster corezone 0.20  0.7          36 -0.0086  0.0140  0.0013  0.0128   0.0160        0.0147       -0.0020        -0.0001
+            clusters               gravity d^-2 CC-cluster adjusted 0.20  0.7          40 -0.0078 -0.0000 -0.0000  0.0000   0.0000        0.0000       -0.0000        -0.0000
+            clusters               gravity d^-2 CC-cluster    naive 0.35  0.7          40 -0.0078  0.0982  0.0038  0.0937   0.0970        0.0932        0.0012         0.0007
+            clusters               gravity d^-2 CC-cluster corezone 0.35  0.7          36 -0.0086  0.0247  0.0024  0.0225   0.0240        0.0216        0.0007        -0.0002
+            clusters               gravity d^-2 CC-cluster adjusted 0.35  0.7          40 -0.0078 -0.0000 -0.0000 -0.0000  -0.0010       -0.0010        0.0010         0.0000
+            clusters               gravity d^-2 CC-cluster    naive 0.50  0.7          40 -0.0078  0.1418  0.0056  0.1353   0.1430        0.1374       -0.0012         0.0009
+            clusters               gravity d^-2 CC-cluster corezone 0.50  0.7          36 -0.0086  0.0355  0.0035  0.0324   0.0320        0.0285        0.0035        -0.0004
+            clusters               gravity d^-2 CC-cluster adjusted 0.50  0.7          40 -0.0078 -0.0000  0.0000 -0.0000   0.0000       -0.0000       -0.0000         0.0000
+            clusters               gravity d^-2       TRIM    naive 0.20  0.7          40 -0.0145  0.0683 -0.0001  0.0688   0.0690        0.0691       -0.0007        -0.0004
+            clusters               gravity d^-2       TRIM corezone 0.20  0.7          34 -0.0171  0.0246  0.0015  0.0235   0.0210        0.0195        0.0036        -0.0004
+            clusters               gravity d^-2       TRIM adjusted 0.20  0.7          40 -0.0145  0.0000  0.0000  0.0000   0.0020        0.0020       -0.0020        -0.0000
+            clusters               gravity d^-2       TRIM    naive 0.35  0.7          40 -0.0145  0.1209 -0.0003  0.1219   0.1200        0.1203        0.0009        -0.0007
+            clusters               gravity d^-2       TRIM corezone 0.35  0.7          34 -0.0171  0.0436  0.0029  0.0415   0.0430        0.0401        0.0006        -0.0007
+            clusters               gravity d^-2       TRIM adjusted 0.35  0.7          40 -0.0145  0.0000 -0.0000  0.0000   0.0000        0.0000        0.0000         0.0000
+            clusters               gravity d^-2       TRIM    naive 0.50  0.7          40 -0.0145  0.1746 -0.0004  0.1760   0.1720        0.1724        0.0026        -0.0010
+            clusters               gravity d^-2       TRIM corezone 0.50  0.7          34 -0.0171  0.0631  0.0044  0.0599   0.0620        0.0576        0.0011        -0.0012
+            clusters               gravity d^-2       TRIM adjusted 0.50  0.7          40 -0.0145  0.0000 -0.0000  0.0000   0.0040        0.0040       -0.0040         0.0000
+            clusters               gravity d^-2       CORE    naive 0.20  0.7          40  0.0411  0.0563 -0.0069  0.0641   0.0550        0.0619        0.0013        -0.0009
+            clusters               gravity d^-2       CORE corezone 0.20  0.7          40  0.0411  0.0209 -0.0001  0.0217   0.0190        0.0191        0.0019        -0.0007
+            clusters               gravity d^-2       CORE adjusted 0.20  0.7          40  0.0411 -0.0000  0.0000 -0.0000  -0.0020       -0.0020        0.0020        -0.0000
+            clusters               gravity d^-2       CORE    naive 0.35  0.7          40  0.0411  0.0999 -0.0123  0.1138   0.1020        0.1143       -0.0021        -0.0015
+            clusters               gravity d^-2       CORE corezone 0.35  0.7          40  0.0411  0.0373 -0.0000  0.0385   0.0380        0.0380       -0.0007        -0.0012
+            clusters               gravity d^-2       CORE adjusted 0.35  0.7          40  0.0411 -0.0000 -0.0000  0.0000   0.0000        0.0000       -0.0000        -0.0000
+            clusters               gravity d^-2       CORE    naive 0.50  0.7          40  0.0411  0.1446 -0.0179  0.1645   0.1420        0.1599        0.0026        -0.0021
+            clusters               gravity d^-2       CORE corezone 0.50  0.7          40  0.0411  0.0543  0.0003  0.0557   0.0560        0.0557       -0.0017        -0.0018
+            clusters               gravity d^-2       CORE adjusted 0.50  0.7          40  0.0411 -0.0000 -0.0000 -0.0000   0.0000        0.0000       -0.0000         0.0000
+            clusters               gravity d^-2       FULL    naive 0.20  0.7          40  0.1319  0.0519 -0.0055  0.0577   0.0520        0.0575       -0.0001        -0.0003
+            clusters               gravity d^-2       FULL corezone 0.20  0.7          40  0.1319  0.0151 -0.0021  0.0168   0.0160        0.0181       -0.0009         0.0004
+            clusters               gravity d^-2       FULL adjusted 0.20  0.7          40  0.1319 -0.0000  0.0000 -0.0000  -0.0020       -0.0020        0.0020        -0.0000
+            clusters               gravity d^-2       FULL    naive 0.35  0.7          40  0.1319  0.0919 -0.0098  0.1023   0.0890        0.0988        0.0029        -0.0006
+            clusters               gravity d^-2       FULL corezone 0.35  0.7          40  0.1319  0.0266 -0.0038  0.0298   0.0230        0.0268        0.0036         0.0007
+            clusters               gravity d^-2       FULL adjusted 0.35  0.7          40  0.1319 -0.0000 -0.0000  0.0000  -0.0010       -0.0010        0.0010        -0.0000
+            clusters               gravity d^-2       FULL    naive 0.50  0.7          40  0.1319  0.1327 -0.0143  0.1479   0.1320        0.1463        0.0007        -0.0009
+            clusters               gravity d^-2       FULL corezone 0.50  0.7          40  0.1319  0.0383 -0.0056  0.0430   0.0400        0.0456       -0.0017         0.0009
+            clusters               gravity d^-2       FULL adjusted 0.50  0.7          40  0.1319 -0.0000 -0.0000 -0.0000  -0.0020       -0.0020        0.0020         0.0000
+
+== 8. The claims
+B1 malaria main         largest |noise-free - simulated|, unadjusted and core-zone: 0.0201 (row: gravity d^-2 SR naive 0.7)
+B1 malaria sensitivity  largest |noise-free - simulated|, unadjusted and core-zone: 0.0154 (row: gravity d^-2 (as designed) CR naive 0.35)
+B1 malaria seeds        largest |noise-free - simulated|, unadjusted and core-zone: 0.0083 (row: 20260610 SR corezone 0.35)
+B1 Yemen                largest |noise-free - simulated|, unadjusted and core-zone: 0.0088 (row: gravity d^-2 CR naive 0.35)
+B1 Louisiana            largest |noise-free - simulated|, unadjusted and core-zone: 0.0184 (row: directed CRR_dir corezone 0.35)
+B1 clusters             largest |noise-free - simulated|, unadjusted and core-zone: 0.0036 (row: gravity d^-2 TRIM corezone 0.2)
+B2 adjusted, assumed kernel: largest |nf_eff| 8.66e-16, largest |nf_null| 4.61e-15 over 54 rows
+C7 largest |(nf_eff - nf_null) - nf_fair|: 0.0078
+
+finished at 52 s 

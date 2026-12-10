@@ -1,0 +1,8 @@
+saturated      RMSE 0.261805 to 0.263989   MCSE up to 0.000593
+exposure_only  RMSE 0.249234 to 0.257255   MCSE up to 0.000693
+local_search   RMSE 0.189331 to 0.209747   MCSE up to 0.000751
+CRR            RMSE 0.280905 to 0.282309   MCSE up to 0.000672
+raw            balance 0.090278 exposure 0.510621 nf-bias 0.248022
+saturated      balance 0.084271 exposure 0.476182 nf-bias 0.231261
+exposure_only  balance 0.410975 exposure 0.423749 nf-bias 0.206953
+local_search   balance 0.066374 exposure 0.288315 nf-bias 0.139883

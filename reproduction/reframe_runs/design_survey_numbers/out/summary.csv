@@ -1,0 +1,37 @@
+quantity,value,rule
+survey records,60,rows of eligible_survey.csv
+survey sources,9,distinct citation1 in eligible_survey.csv
+survey sites,57,distinct key in eligible_survey.csv
+microscopy records,52,method Microscopy
+rapid diagnostic test records,8,method RDT
+records with upper age 15 or less,47,upper_age <= 15
+"examinations, all records",13797,sum of examined
+"examinations, repeated assays counted once",10281,sum of site_denominators.csv examined
+examinations of the same samples under a second assay,3516,all records minus repeated assays counted once
+"examinations counted once, upper age 15 or less",9283,sum of site_denominators.csv examined_upper_age_15_or_less
+sites with a record of upper age 15 or less,44,"distinct key, counted-once records"
+paired-assay sites,3,distinct key of the records of the source with both assays (citation1 starting (2021))
+"examinations per site, median",86,median of site_denominators.csv examined
+"examinations per site, minimum",34,minimum of site_denominators.csv examined
+"examinations per site, maximum",1400,maximum of site_denominators.csv examined
+"nearest-neighbor distance, median km",5.891350985760514,median of nearest_neighbors.csv km
+sites whose nearest neighbor is within 1 km,7,nearest_neighbors.csv km < 1
+sites whose nearest neighbor is within 3 km,16,nearest_neighbors.csv km < 3
+"gravity weight of the five heaviest pairs, percent of all 1,596 pairs",97.61007233415737,"100 x sum of the five largest examined_i x examined_j / max(km, 0.05)^2 over the sum for all pairs"
+five heaviest pairs closer than 1.5 km,5,gravity_top_pairs.csv km < 1.5
+sites in the five heaviest pairs,7,distinct site_i and site_j in gravity_top_pairs.csv
+K8 complement pairs whose two allocations use different clusterings,5,"k8_complements.csv: rows with same_partition FALSE, halved (each pair appears twice)"
+CRR site allocations,40,"site_exposure_tilt.csv n, CRR"
+CR site allocations,1500,"site_exposure_tilt.csv n, CR"
+SR site allocations,6000,"site_exposure_tilt.csv n, SR"
+CRR null coefficient SD across allocations,0.0840332610046038,"site_exposure_tilt.csv sd_null, CRR"
+CRR null coefficient SD / sqrt(allocations),0.01328682519929786,"sd_null / sqrt(n), CRR"
+"K8 within-cluster pair distance, median km",28.0633598772914,"median of cluster_geometry.csv d_km, k = 8"
+"smallest cluster, sites",2,minimum of cluster_geometry.csv minimum_size
+"largest cluster, sites",15,maximum of cluster_geometry.csv maximum_size
+metrics with the largest composite weight,1,composite_weights.csv; the metric is d_vfe
+"unadjusted variance ratio, minimum",0.994333313072935,"variance_ratio.csv ratio, analysis naive"
+"unadjusted variance ratio, maximum",1.08823429397934,"variance_ratio.csv ratio, analysis naive"
+"core-zone or adjusted variance ratio, minimum",1.26194172215374,"variance_ratio.csv ratio, analysis not naive"
+"core-zone or adjusted variance ratio, maximum",2.31233619933955,"variance_ratio.csv ratio, analysis not naive"
+core-zone or adjusted cells with the sharp-null rate below the approximation,12,"sharp_null_vs_approximation.csv rate_minus_approximation < 0, of 12"

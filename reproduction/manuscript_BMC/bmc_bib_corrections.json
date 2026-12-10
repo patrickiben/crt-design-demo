@@ -1,0 +1,82 @@
+{
+  "yu2019cvcrand": {
+    "pages": [
+      "205--222",
+      "191--204"
+    ]
+  },
+  "hayes2017cluster": {
+    "pages": [
+      "398",
+      null
+    ]
+  },
+  "maechler2022cluster": {
+    "author": [
+      "Maechler, Martin and Rousseeuw, Peter and Struyf, Anja and others",
+      "Maechler, Martin and Rousseeuw, Peter and Struyf, Anja and Hubert, Mia and Hornik, Kurt"
+    ],
+    "year": [
+      "2022",
+      "2026"
+    ],
+    "note": [
+      "R package version 2.1.4",
+      "R package version 2.1.8.2"
+    ]
+  },
+  "hudgens2008": {
+    "doi": [
+      null,
+      "10.1198/016214508000000292"
+    ]
+  },
+  "aronow2017": {
+    "doi": [
+      null,
+      "10.1214/16-AOAS1005"
+    ]
+  },
+  "watson2026embracing": {
+    "doi": [
+      null,
+      "10.48550/arXiv.2607.06506"
+    ]
+  },
+  "wesolowski2012quantifying": {
+    "author": [
+      "Wesolowski, Amy and Eagle, Nathan and Tatem, Andrew J. and others",
+      "Wesolowski, Amy and Eagle, Nathan and Tatem, Andrew J. and Smith, David L. and Noor, Abdisalan M. and Snow, Robert W. and Buckee, Caroline O."
+    ]
+  },
+  "hdx_yemen_cholera": {
+    "author": [
+      "{United Nations Office for the Coordination of Humanitarian Affairs (OCHA)}",
+      "{World Health Organization}"
+    ],
+    "howpublished": [
+      "Dataset, Humanitarian Data Exchange (HDX). Original source: World Health Organization (WHO) Yemen. Resource used: \\emph{Yemen \\mbox{Governorate} Level Cholera Epidemiology \\mbox{Data.csv}}",
+      "Dataset distributed by the Humanitarian Data Exchange, United Nations Office for the Coordination of Humanitarian Affairs. Source: World Health Organization Yemen. Resource used: \\emph{Yemen \\mbox{Governorate} Level Cholera Epidemiology \\mbox{Data.csv}}"
+    ]
+  },
+  "von2007tutorial": {
+    "author": [
+      "Von Luxburg, Ulrike",
+      "von Luxburg, Ulrike"
+    ],
+    "doi": [
+      null,
+      "10.1007/s11222-007-9033-z"
+    ]
+  },
+  "iben2026crtdeposit": {
+    "title": [
+      "Contamination-resilient {CRT} design: reproducibility archive (public-data version), version 1.2.0",
+      "Contamination-Resilient Cluster Randomized Trial Design under Spatial Interference"
+    ],
+    "note": [
+      "Code, frozen public inputs and result files for this paper",
+      "Historical code and data release, version 1.2.0"
+    ]
+  }
+}

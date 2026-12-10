@@ -1,0 +1,33 @@
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+Reference qualification. Maximum eta error 8.88e-16. Maximum coefficient error 9.99e-16. Counts 13797 / 10281.
+production: 200 independent orientation pairs per batch; 100 batches per structure; 8 workers; 17 grid points; 11 designs; 3 structures.
+   user  system elapsed 
+100.890   0.809  13.039 
+R version: R version 4.6.0 (2026-04-24)  Rcpp: 1.1.1.1.1 
+       15.51 real       103.04 user         1.03 sys
+           386318336  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              296417  page reclaims
+                 432  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  20  signals received
+                 617  voluntary context switches
+               41818  involuntary context switches
+         21976316662  instructions retired
+          5723298073  cycles elapsed
+           311165912  peak memory footprint
+production_batches.csv: OK
+design_performance.csv: OK
+paired_comparisons.csv: OK
+crossing_brackets.csv: OK
+crossing_ranges.csv: OK
+denominator_sensitivity.csv: OK
+crossover_ranges_table.tex: OK

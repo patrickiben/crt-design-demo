@@ -1,0 +1,81 @@
+{
+  "gate": "G14",
+  "name": "Educational-companion fidelity and transfer gate",
+  "status": "PARTIAL",
+  "exit_code": 2,
+  "metrics": {
+    "entry_count": 90,
+    "schema_version": "g14-companion-manifest/v2",
+    "manuscript_sha256": "1e95d041df3ff1b54e5cceaff5e666128d63951e7f2211a6419c601251e784db",
+    "companion_sha256": "4b8160e989a28f9e511a95aa3d1c328c9299dd34049d6809d75325c06f6c1c71",
+    "g9_claims_ingested": 65,
+    "load_bearing_claims": 12,
+    "g9_claims": 65,
+    "unaccounted_nonblank_lines": 0,
+    "declared_overlaps": 17,
+    "evidence_classes_author_attested": 90,
+    "ordinary_language_words": 18345,
+    "ordinary_language_grade": 7.09,
+    "ordinary_language_max_sentence_words": 26,
+    "package_claim": "MULTIMODAL",
+    "validated_modalities": [
+      "DECK",
+      "DOCUMENT",
+      "INTERACTIVE",
+      "ONE_PAGER"
+    ],
+    "shipped_artifacts": 6
+  },
+  "findings": [
+    {
+      "code": "EVIDENCE_CLASS_ATTESTED",
+      "level": "INFO",
+      "message": "90 entries: source_evidence_class is author-attested, not derived from the manuscript. EVIDENCE_PROMOTION detects self-contradiction only; whether the SOURCE class is right is carried by the human claim review, not by this check."
+    },
+    {
+      "code": "CLAIM_REVIEW_PENDING",
+      "level": "PARTIAL",
+      "message": "A named human must sign a GREEN no-unrecorded-claims review"
+    },
+    {
+      "code": "PLAIN_LANGUAGE_REVIEW_PENDING",
+      "level": "PARTIAL",
+      "message": "A named human audience reader must sign the plain-language/jargon review"
+    },
+    {
+      "code": "ARTIFACT_QA_PENDING",
+      "level": "PARTIAL",
+      "message": "M_COMPANION_PDF semantic equivalence QA is pending"
+    },
+    {
+      "code": "ARTIFACT_QA_PENDING",
+      "level": "PARTIAL",
+      "message": "M_STUDY_GUIDE_PDF semantic equivalence QA is pending"
+    },
+    {
+      "code": "ARTIFACT_QA_PENDING",
+      "level": "PARTIAL",
+      "message": "M_SLIDES_PDF semantic equivalence QA is pending"
+    },
+    {
+      "code": "ARTIFACT_QA_PENDING",
+      "level": "PARTIAL",
+      "message": "M_INTERACTIVE_LAB semantic equivalence QA is pending"
+    },
+    {
+      "code": "ASSESSMENT_RESULTS_PENDING",
+      "level": "PARTIAL",
+      "message": "Transfer assessment has not been scored"
+    },
+    {
+      "code": "HUMAN_VERDICT_PENDING",
+      "level": "PARTIAL",
+      "message": "A named human must record a GREEN transfer verdict"
+    },
+    {
+      "code": "STRICT_V2_CHECKED",
+      "level": "INFO",
+      "message": "All schema-v2 G14 domains were evaluated"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+== 1. Noise-free two-stage and cluster ANCOVA with the effect log 0.5 and no contamination, by pool
+       pool identity_gap mean_D share_D_pos nf_bias_two sim_bias_two sim_minus_nf     z anc_nf_max_abs sim_bias_anc
+ SR-cluster      4.4e-16 0.0325       0.858      0.0225       0.0256       0.0031  0.83        8.9e-16       0.0047
+ CR-cluster      2.2e-16 0.0339       0.925      0.0235       0.0290       0.0055  1.46        8.9e-16       0.0079
+ CC-cluster      3.3e-16 0.0325       0.850      0.0225       0.0189      -0.0036 -0.95        7.8e-16      -0.0015
+       TRIM      3.3e-16 0.0301       0.900      0.0209       0.0156      -0.0053 -1.31        8.9e-16      -0.0012
+       CORE      2.2e-16 0.0297       0.950      0.0206       0.0232       0.0026  0.71        8.9e-16       0.0006
+       FULL      4.4e-16 0.0296       0.925      0.0205       0.0148      -0.0057 -1.42        6.7e-16      -0.0028
+      SR-K8      4.4e-16 0.0310       0.818      0.0215       0.0211      -0.0004 -0.09        7.8e-16      -0.0011
+ SR-FULLmix      4.4e-16 0.0319       0.824      0.0221       0.0194      -0.0027 -0.68        7.8e-16       0.0018
+   SR-Spec8      3.3e-16 0.0363       0.889      0.0251       0.0286       0.0035  0.89        7.8e-16      -0.0003
+prediction 1 (identity to 1e-10): TRUE; prediction 2 (mean D > 0 and bias 0.010 to 0.035 in every pool): TRUE; prediction 3 (|simulated - noise-free| < 0.010): TRUE, largest 0.0057; prediction 4 (ANCOVA exact): TRUE
+noise-free two-stage bias over the nine pools: 0.0205 to 0.0251; simulated: 0.0148 to 0.0290
+
+== 3. Table 2.2 rows (ranges over the nine pools; two-stage, then ANCOVA)
+Type I error, unadjusted & Two-stage & 0.053 to 0.067 & 0.053 to 0.073 & 0.057 to 0.073
+ & ANCOVA & 0.043 to 0.055 & 0.041 to 0.054 & 0.042 to 0.059
+Type I error, most exposed excluded & Two-stage & 0.051 to 0.073 & 0.061 to 0.074 & 0.054 to 0.077
+ & ANCOVA & 0.040 to 0.057 & 0.033 to 0.062 & 0.042 to 0.051
+Bias, c=0 & Two-stage & 0.015 to 0.029 & 0.012 to 0.0265 & 0.012 to 0.030
+ & ANCOVA & -0.003 to 0.008 & -0.009 to 0.008 & -0.008 to 0.010
+Power, c=0 & Two-stage & 0.937 to 0.974 & 0.889 to 0.951 & 0.824 to 0.907
+ & ANCOVA & 0.871 to 0.945 & 0.789 to 0.901 & 0.682 to 0.836
+Bias, c=0.35 & Two-stage & 0.110 to 0.151 & 0.115 to 0.148 & 0.112 to 0.151
+ & ANCOVA & 0.085 to 0.129 & 0.093 to 0.121 & 0.086 to 0.129
+RMSE, c=0.35 & Two-stage & 0.176 to 0.2085 & 0.194 to 0.217 & 0.199 to 0.230
+ & ANCOVA & 0.172 to 0.201 & 0.194 to 0.215 & 0.200 to 0.235
+Coverage, c=0.35 & Two-stage & 0.838 to 0.913 & 0.855 to 0.912 & 0.849 to 0.909
+ & ANCOVA & 0.880 to 0.935 & 0.893 to 0.947 & 0.901 to 0.943
+Power, c=0.35 & Two-stage & 0.859 to 0.929 & 0.789 to 0.878 & 0.723 to 0.841
+ & ANCOVA & 0.769 to 0.862 & 0.664 to 0.788 & 0.576 to 0.737
+Bias, most exposed excluded, c=0.35 & Two-stage & 0.067 to 0.100 & 0.0665 to 0.102 & 0.064 to 0.105
+ & ANCOVA & 0.039 to 0.057 & 0.036 to 0.0615 & 0.037 to 0.071
+
+== 5. Tables 2.4 and 2.5 rows
+(a) Two-stage, as deposited: t test, K-2 df & 0.061 & 0.060 & 0.065 & 0.061 & 0.067 & 0.070
+(b) Two-stage estimate, t test on K-4 df & 0.0485 & 0.039 & 0.043 & 0.0455 & 0.0425 & 0.051
+(c) Two-stage estimate, Welch t test & 0.0535 & 0.0475 & 0.0545 & 0.053 & 0.055 & 0.060
+(d) Residual means on arm and stratum, K-3 df & 0.049 & 0.044 & 0.049 & 0.046 & 0.0525 & 0.056
+(e) Residual means on arm and stratum, K-4 df & 0.0425 & 0.031 & 0.038 & 0.0405 & 0.039 & 0.045
+(f) Cluster analysis of covariance, K-4 df & 0.048 & 0.049 & 0.038 & 0.048 & 0.048 & 0.054
+(a) & 0.024 & 0.023 & 0.018 & 0.966 & 0.935 & 0.948 & 0.9095 & 0.873 & 0.914
+(b) & 0.024 & 0.023 & 0.018 & 0.947 & 0.889 & 0.913 & 0.875 & 0.800 & 0.8585
+(c) & 0.024 & 0.023 & 0.018 & 0.953 & 0.907 & 0.924 & 0.8885 & 0.830 & 0.878
+(d) & 0.024 & 0.023 & 0.018 & 0.9605 & 0.920 & 0.930 & 0.893 & 0.8435 & 0.8805
+(e) & 0.024 & 0.023 & 0.018 & 0.950 & 0.893 & 0.903 & 0.871 & 0.801 & 0.8485
+(f) & 0.001 & 0.002 & 0.000 & 0.944 & 0.870 & 0.889 & 0.8555 & 0.786 & 0.826
+Monte Carlo standard error of a rejection rate near 0.05 with 4,000 replicates: 0.0034
+
+== 6. LaTeX rows written to additional_files_numbers/out/af2_table_2_1.tex to af2_table_2_5.tex

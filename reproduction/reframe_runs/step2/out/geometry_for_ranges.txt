@@ -1,0 +1,5 @@
+sites 57; median nearest neighbor 5.89 km; median pairwise distance 147 km; max 517 km
+K =  8: within-cluster pair distance median 28 km (IQR 13 to 42); each site's nearest site in another cluster, median 58.5 km
+K = 12: within-cluster pair distance median 14 km (IQR 8 to 25); each site's nearest site in another cluster, median 36.1 km
+K = 16: within-cluster pair distance median 11 km (IQR 6 to 16); each site's nearest site in another cluster, median 27.8 km
+site order check against the site-level script is not needed: each script builds the field from its own coordinates

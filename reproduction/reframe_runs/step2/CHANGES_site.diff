@@ -1,0 +1,33 @@
+14a15
+> VS <- Sys.getenv("CCR_VARSTRUCT", "iid"); CELLS <- Sys.getenv("CCR_CELLS", "all")   # STEP 2: variance structure and cell subset
+32a34,38
+> # STEP 2 (2026-12-02): half the latent variance as a smooth spatial effect, exponential correlation exp(-d / RANGE_KM),
+> # built from great-circle distances, the same for every design; the other half independent at the site.
+> RANGE_KM <- as.numeric(Sys.getenv("CCR_RANGE_KM", "NA"))
+> if (VS == "spatial") { stopifnot(is.finite(RANGE_KM), RANGE_KM > 0); CHOL <- t(chol(exp(-D / RANGE_KM) + diag(1e-10, n))) }
+> spatial_u <- function(sd_total) sqrt(sd_total^2/2) * as.numeric(CHOL %*% rnorm(n)) + rnorm(n, 0, sqrt(sd_total^2/2))
+50c56
+<   eta0   <- logit(v$p0) + rnorm(n, 0, sigma) + delta * a      # sigma = 0 reproduces the deposited DGM
+---
+>   eta0   <- logit(v$p0) + (if (VS == "spatial") spatial_u(sigma) else rnorm(n, 0, sigma)) + delta * a      # sigma = 0 reproduces the deposited DGM; STEP 2: spatial option
+119a126,129
+> # STEP 2: seeds are assigned on the full deposited grid above, then cells are subset, so each cell keeps its deposited seed
+> if (CELLS == "repro")   grid <- grid[grid$design %in% c("SR","CRR") & grid$est %in% c("naive","corezone") & abs(grid$delta - log(0.5)) < 1e-12 & abs(grid$c - 0.35) < 1e-12 & abs(grid$sigma - SIG[3]) < 1e-12, ]
+> if (CELLS == "spatial") grid <- grid[abs(grid$sigma - SIG[3]) < 1e-12, ]
+> T0 <- Sys.time()
+121c131,132
+< res <- mclapply(seq_len(nrow(grid)), function(k) with(grid[k, ], cell(design, est, delta, c, sigma, NREP, seed)),
+---
+> res <- mclapply(seq_len(nrow(grid)), function(k) { r <- with(grid[k, ], cell(design, est, delta, c, sigma, NREP, seed))   # STEP 2: progress line per cell
+>   cat(sprintf("cell %d of %d done (%s %s delta=%.3f c=%.2f) at %.0f s\n", k, nrow(grid), grid$design[k], grid$est[k], grid$delta[k], grid$c[k], as.numeric(difftime(Sys.time(), T0, units="secs")))); r },
+126c137,138
+< write.csv(out, file.path(OUT, "PROPOSED_icc_site_MAP.csv"), row.names = FALSE)
+---
+> TAG <- sprintf("step2_site_%s_%s_range%s_nrep%d", VS, CELLS, if (VS == "spatial") RANGE_KM else "none", NREP)   # STEP 2: own file names
+> write.csv(cbind(out, seed = grid$seed, varstruct = VS, range_km = RANGE_KM, nrep = NREP), file.path(OUT, paste0(TAG, ".csv")), row.names = FALSE)
+133,134c145,146
+< write.csv(tab, file.path(OUT, "PROPOSED_icc_site_table_MAP.csv"), row.names = FALSE)
+< cat("wrote PROPOSED_icc_site_MAP.csv and PROPOSED_icc_site_table_MAP.csv\n")
+---
+> write.csv(tab, file.path(OUT, paste0(TAG, "_table.csv")), row.names = FALSE)
+> cat(sprintf("wrote %s.csv after %.0f s\n", TAG, as.numeric(difftime(Sys.time(), T0, units="secs"))))

@@ -1,0 +1,7 @@
+none sites SR : SD at c = 0 0.124 | clusters ahead above c = 0.12 to 0.15 across nine pools (uniform all 0.12, K = 8 0.15, full composite 0.14)
+none sites CRR: SD at c = 0 0.131 | clusters ahead above c = 0.13 to 0.17 across nine pools (uniform all 0.14, K = 8 0.17, full composite 0.15)
+k10  sites SR : SD at c = 0 0.132 | clusters ahead above c = 0.15 to 0.18 across nine pools (uniform all 0.15, K = 8 0.18, full composite 0.15)
+k10  sites CRR: SD at c = 0 0.131 | clusters ahead above c = 0.19 to 0.23 across nine pools (uniform all 0.19, K = 8 0.23, full composite 0.19)
+k50  sites SR : SD at c = 0 0.125 | clusters ahead above c = 0.17 to 0.22 across nine pools (uniform all 0.19, K = 8 0.21, full composite 0.20)
+k50  sites CRR: SD at c = 0 0.123 | clusters ahead above c = 0.24 to 0.29 across nine pools (uniform all 0.27, K = 8 0.28, full composite 0.27)
+no sharing, clusters, SD at c = 0: 0.142 to 0.158

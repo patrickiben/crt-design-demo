@@ -1,0 +1,95 @@
+== 1. The rule set before the run (naive cells; limits: Type I 0.067, |bias| at c = 0 of 0.015)
+no sharing     ANCOVA Type I 0.043 to 0.055 (max pool TRIM); bias with no effect -0.005 to 0.003; bias with the effect -0.003 to 0.008
+shared, 10 km  ANCOVA Type I 0.041 to 0.054 (max pool CC-cluster); bias with no effect -0.0085 to 0.005; bias with the effect -0.009 to 0.008
+shared, 50 km  ANCOVA Type I 0.042 to 0.059 (max pool SR-cluster); bias with no effect -0.006 to 0.010; bias with the effect -0.008 to 0.010
+panel (8)      ANCOVA Type I 0.041 to 0.053 (max P-Kmeans-16); bias with no effect -0.004 to 0.008; bias with the effect -0.006 to 0.007
+cells past a limit: 0 -> the fix holds under the rule
+
+== 2. Calibration: Type I error with no contamination and no effect, nine pools (Monte Carlo error about 0.0056)
+naive     no sharing     two-stage 0.053 to 0.067 | ANCOVA 0.043 to 0.055
+naive     shared, 10 km  two-stage 0.053 to 0.073 | ANCOVA 0.041 to 0.054
+naive     shared, 50 km  two-stage 0.057 to 0.073 | ANCOVA 0.042 to 0.059
+corezone  no sharing     two-stage 0.051 to 0.073 | ANCOVA 0.040 to 0.057
+corezone  shared, 10 km  two-stage 0.061 to 0.074 | ANCOVA 0.033 to 0.062
+corezone  shared, 50 km  two-stage 0.054 to 0.077 | ANCOVA 0.042 to 0.051
+
+== 3. Bias, RMSE, coverage and power, effect log 0.5, nine pools: two-stage | ANCOVA
+c = 0.00 no sharing     bias 0.015 to 0.029 | -0.003 to 0.008; RMSE 0.144 to 0.160 | 0.149 to 0.171; coverage 0.939 to 0.961 | 0.943 to 0.963; power 0.937 to 0.974 | 0.871 to 0.945
+c = 0.00 shared, 10 km  bias 0.012 to 0.0265 | -0.009 to 0.008; RMSE 0.165 to 0.179 | 0.170 to 0.194; coverage 0.940 to 0.963 | 0.943 to 0.959; power 0.889 to 0.951 | 0.789 to 0.901
+c = 0.00 shared, 50 km  bias 0.012 to 0.030 | -0.008 to 0.010; RMSE 0.176 to 0.201 | 0.190 to 0.222; coverage 0.929 to 0.957 | 0.949 to 0.960; power 0.824 to 0.907 | 0.682 to 0.836
+c = 0.35 no sharing     bias 0.110 to 0.151 | 0.085 to 0.129; RMSE 0.176 to 0.2085 | 0.172 to 0.201; coverage 0.838 to 0.913 | 0.880 to 0.935; power 0.859 to 0.929 | 0.769 to 0.862
+c = 0.35 shared, 10 km  bias 0.115 to 0.148 | 0.093 to 0.121; RMSE 0.194 to 0.217 | 0.194 to 0.215; coverage 0.855 to 0.912 | 0.893 to 0.947; power 0.789 to 0.878 | 0.664 to 0.788
+c = 0.35 shared, 50 km  bias 0.112 to 0.151 | 0.086 to 0.129; RMSE 0.199 to 0.230 | 0.200 to 0.235; coverage 0.849 to 0.909 | 0.901 to 0.943; power 0.723 to 0.841 | 0.576 to 0.737
+c = 0.50 no sharing     bias 0.148 to 0.204 | 0.122 to 0.179; RMSE 0.209 to 0.2565 | 0.200 to 0.242; coverage 0.725 to 0.871 | 0.819 to 0.919; power 0.743 to 0.875 | 0.631 to 0.792
+
+Differences within each pool, ANCOVA minus two-stage, naive, effect log 0.5:
+c = 0.00 no sharing     bias -0.029 to -0.017; RMSE 0.004 to 0.016; power -0.068 to -0.028
+c = 0.00 shared, 10 km  bias -0.026 to -0.019; RMSE 0.004 to 0.019; power -0.113 to -0.041
+c = 0.00 shared, 50 km  bias -0.025 to -0.016; RMSE 0.012 to 0.021; power -0.143 to -0.065
+c = 0.35 no sharing     bias -0.030 to -0.020; RMSE -0.0085 to -0.001; power -0.091 to -0.059
+c = 0.35 shared, 10 km  bias -0.028 to -0.019; RMSE -0.007 to 0.0035; power -0.139 to -0.079
+c = 0.35 shared, 50 km  bias -0.027 to -0.020; RMSE -0.004 to 0.012; power -0.159 to -0.081
+c = 0.50 no sharing     bias -0.031 to -0.022; RMSE -0.015 to -0.005; power -0.125 to -0.061
+
+Core-zone, c = 0.35, effect log 0.5: two-stage | ANCOVA
+no sharing     bias 0.067 to 0.100 | 0.039 to 0.057; RMSE 0.199 to 0.213 | 0.201 to 0.216; coverage 0.903 to 0.944 | 0.9285 to 0.956; power 0.725 to 0.829 | 0.576 to 0.755; replicates kept 1002 to 1500 | 1002 to 1500
+shared, 10 km  bias 0.0665 to 0.102 | 0.036 to 0.0615; RMSE 0.220 to 0.238 | 0.229 to 0.2565; coverage 0.9085 to 0.938 | 0.934 to 0.953; power 0.6245 to 0.743 | 0.452 to 0.642; replicates kept 1010 to 1500 | 1010 to 1500
+shared, 50 km  bias 0.064 to 0.105 | 0.037 to 0.071; RMSE 0.230 to 0.251 | 0.245 to 0.273; coverage 0.9135 to 0.939 | 0.9365 to 0.960; power 0.539 to 0.687 | 0.347 to 0.593; replicates kept 1006 to 1500 | 1006 to 1500
+
+== 4. The ladder at c = 0.35, effect log 0.5, naive: bias / coverage / power
+| Design | no sharing | shared, 10 km | shared, 50 km |
+|---|---|---|---|
+| Sites, simple randomization | 0.2775 / 0.414 / 0.864 | 0.280 / 0.429 / 0.845 | 0.288 / 0.378 / 0.867 |
+| Sites, two-criterion | 0.239 / 0.514 / 0.940 | 0.2365 / 0.533 / 0.930 | 0.2285 / 0.518 / 0.944 |
+| Clusters (two-stage), SR-cluster | 0.151 / 0.840 / 0.917 | 0.141 / 0.857 / 0.866 | 0.151 / 0.849 / 0.807 |
+| Clusters (two-stage), SR-K8 | 0.128 / 0.913 / 0.869 | 0.139 / 0.891 / 0.791 | 0.134 / 0.904 / 0.731 |
+| Clusters (two-stage), FULL | 0.110 / 0.912 / 0.919 | 0.115 / 0.912 / 0.863 | 0.112 / 0.909 / 0.776 |
+| Clusters (ANCOVA), SR-cluster | 0.129 / 0.880 / 0.857 | 0.121 / 0.893 / 0.787 | 0.129 / 0.901 / 0.726 |
+| Clusters (ANCOVA), SR-K8 | 0.107 / 0.930 / 0.778 | 0.114 / 0.917 / 0.664 | 0.112 / 0.925 / 0.576 |
+| Clusters (ANCOVA), FULL | 0.085 / 0.935 / 0.836 | 0.093 / 0.947 / 0.724 | 0.086 / 0.936 / 0.617 |
+
+The same ladder, bias / RMSE:
+| Design | no sharing | shared, 10 km | shared, 50 km |
+|---|---|---|---|
+| Sites, simple randomization | 0.2775 / 0.315 | 0.280 / 0.319 | 0.288 / 0.325 |
+| Sites, two-criterion | 0.239 / 0.274 | 0.2365 / 0.273 | 0.2285 / 0.265 |
+| Clusters (two-stage), SR-cluster | 0.151 / 0.2085 | 0.141 / 0.217 | 0.151 / 0.230 |
+| Clusters (two-stage), SR-K8 | 0.128 / 0.192 | 0.139 / 0.214 | 0.134 / 0.223 |
+| Clusters (two-stage), FULL | 0.110 / 0.176 | 0.115 / 0.194 | 0.112 / 0.214 |
+| Clusters (ANCOVA), SR-cluster | 0.129 / 0.201 | 0.121 / 0.215 | 0.129 / 0.226 |
+| Clusters (ANCOVA), SR-K8 | 0.107 / 0.191 | 0.114 / 0.215 | 0.112 / 0.227 |
+| Clusters (ANCOVA), FULL | 0.085 / 0.172 | 0.093 / 0.197 | 0.086 / 0.223 |
+
+Ladder rule (every cluster pool's naive bias at least a third below the two-criterion site row):
+no sharing     limit 0.160; largest cluster bias two-stage 0.151, ANCOVA 0.129; margin two-stage 0.008, ANCOVA 0.031
+shared, 10 km  limit 0.158; largest cluster bias two-stage 0.148, ANCOVA 0.121; margin two-stage 0.009, ANCOVA 0.036
+shared, 50 km  limit 0.152; largest cluster bias two-stage 0.151, ANCOVA 0.129; margin two-stage 0.001, ANCOVA 0.0235
+
+== 5. Crossover strength: contamination above which whole clusters have the lower naive RMSE than a site design
+(a calculation from simulated cells: site bias b35 * c / 0.35; cluster bias b0 + (b35 - b0) * c / 0.35; variances from the c = 0 cells)
+two-stage no sharing     sites SR : clusters ahead above c = 0.12 to 0.15 (uniform all 0.12, K = 8 0.15, full composite 0.14)
+two-stage no sharing     sites CRR: clusters ahead above c = 0.13 to 0.17 (uniform all 0.14, K = 8 0.17, full composite 0.15)
+two-stage shared, 10 km  sites SR : clusters ahead above c = 0.15 to 0.18 (uniform all 0.15, K = 8 0.18, full composite 0.15)
+two-stage shared, 10 km  sites CRR: clusters ahead above c = 0.19 to 0.23 (uniform all 0.19, K = 8 0.23, full composite 0.19)
+two-stage shared, 50 km  sites SR : clusters ahead above c = 0.17 to 0.22 (uniform all 0.19, K = 8 0.21, full composite 0.20)
+two-stage shared, 50 km  sites CRR: clusters ahead above c = 0.24 to 0.29 (uniform all 0.27, K = 8 0.28, full composite 0.27)
+ANCOVA    no sharing     sites SR : clusters ahead above c = 0.11 to 0.16 (uniform all 0.12, K = 8 0.16, full composite 0.14)
+ANCOVA    no sharing     sites CRR: clusters ahead above c = 0.12 to 0.18 (uniform all 0.13, K = 8 0.18, full composite 0.15)
+ANCOVA    shared, 10 km  sites SR : clusters ahead above c = 0.15 to 0.19 (uniform all 0.16, K = 8 0.19, full composite 0.17)
+ANCOVA    shared, 10 km  sites CRR: clusters ahead above c = 0.18 to 0.24 (uniform all 0.20, K = 8 0.24, full composite 0.21)
+ANCOVA    shared, 50 km  sites SR : clusters ahead above c = 0.19 to 0.24 (uniform all 0.20, K = 8 0.23, full composite 0.22)
+ANCOVA    shared, 50 km  sites CRR: clusters ahead above c = 0.25 to 0.32 (uniform all 0.27, K = 8 0.30, full composite 0.29)
+
+== 6. The panel (no sharing): naive, effect log 0.5 unless stated; each cell is two-stage / ANCOVA
+| Partition | Bias, c = 0.35 | RMSE | Coverage | Power | Power at c = 0 | Type I at c = 0 | Boundary-censored bias |
+|---|---|---|---|---|---|---|---|
+| CLARA 8 | 0.125 / 0.100 | 0.183 / 0.179 | 0.889 / 0.929 | 0.911 / 0.835 | 0.955 / 0.910 | 0.067 / 0.041 | 0.077 / 0.049 |
+| Spectral 8 | 0.135 / 0.106 | 0.198 / 0.189 | 0.884 / 0.927 | 0.868 / 0.773 | 0.965 / 0.909 | 0.059 / 0.047 | 0.083 / 0.044 |
+| Kmeans 8 | 0.135 / 0.1085 | 0.203 / 0.194 | 0.889 / 0.921 | 0.850 / 0.773 | 0.930 / 0.863 | 0.070 / 0.052 | 0.079 / 0.0395 |
+| Ward 8 | 0.133 / 0.112 | 0.205 / 0.202 | 0.895 / 0.928 | 0.825 / 0.739 | 0.911 / 0.826 | 0.065 / 0.043 | 0.090 / 0.053 |
+| Kmeans 12 | 0.136 / 0.117 | 0.194 / 0.186 | 0.849 / 0.901 | 0.956 / 0.919 | 0.987 / 0.981 | 0.059 / 0.050 | 0.098 / 0.051 |
+| Spectral 12 | 0.150 / 0.128 | 0.2085 / 0.2015 | 0.798 / 0.871 | 0.942 / 0.911 | 0.989 / 0.978 | 0.055 / 0.047 | 0.105 / 0.071 |
+| Kmeans 16 | 0.153 / 0.137 | 0.205 / 0.195 | 0.790 / 0.857 | 0.957 / 0.945 | 0.995 / 0.993 | 0.057 / 0.053 | 0.114 / 0.078 |
+| Spectral 16 | 0.188 / 0.164 | 0.234 / 0.218 | 0.745 / 0.819 | 0.918 / 0.909 | 0.993 / 0.991 | 0.053 / 0.045 | 0.120 / 0.088 |
+two-stage: spread of bias across the four K = 8 algorithms 0.010; mean K = 16 minus mean K = 8 0.0385
+ANCOVA: spread of bias across the four K = 8 algorithms 0.012; mean K = 16 minus mean K = 8 0.044

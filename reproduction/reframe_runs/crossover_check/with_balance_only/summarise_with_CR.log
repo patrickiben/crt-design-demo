@@ -1,0 +1,61 @@
+100 batches per structure. 2754 comparisons in simultaneous family; pointwise t 1.9842; Bonferroni t 4.5055.
+   
+      1
+  1 162
+   structure             denom design_site n_clusters min_linear_root
+ independent distinct_children          CR          9          0.1112
+    shared10 distinct_children          CR          9          0.1545
+    shared50 distinct_children          CR          9          0.1829
+ independent          original          CR          9          0.1112
+    shared10          original          CR          9          0.1545
+    shared50          original          CR          9          0.1829
+ independent distinct_children         CRR          9          0.1239
+    shared10 distinct_children         CRR          9          0.1734
+    shared50 distinct_children         CRR          9          0.2075
+ independent          original         CRR          9          0.1237
+    shared10          original         CRR          9          0.1734
+    shared50          original         CRR          9          0.2075
+ independent distinct_children          SR          9          0.1058
+    shared10 distinct_children          SR          9          0.1503
+    shared50 distinct_children          SR          9          0.1782
+ independent          original          SR          9          0.1058
+    shared10          original          SR          9          0.1503
+    shared50          original          SR          9          0.1782
+ max_linear_root lowest_supported_endpoint highest_supported_endpoint
+          0.1444                     0.100                      0.175
+          0.1851                     0.125                      0.200
+          0.2266                     0.175                      0.250
+          0.1444                     0.100                      0.175
+          0.1851                     0.125                      0.200
+          0.2266                     0.175                      0.250
+          0.1647                     0.100                      0.175
+          0.2071                     0.150                      0.225
+          0.2576                     0.175                      0.275
+          0.1647                     0.100                      0.175
+          0.2071                     0.150                      0.225
+          0.2576                     0.175                      0.275
+          0.1404                     0.075                      0.150
+          0.1800                     0.125                      0.200
+          0.2219                     0.150                      0.250
+          0.1404                     0.075                      0.150
+          0.1799                     0.125                      0.200
+          0.2218                     0.150                      0.250
+ largest_bracket_width
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05
+                  0.05

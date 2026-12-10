@@ -1,0 +1,4 @@
+"allocation_unit","n_allocations","mean_cross_arm_exposure"
+"site_level_random",300,0.566
+"cluster_level_all_candidates",331,0.222
+"cluster_level_elite40",40,0.204

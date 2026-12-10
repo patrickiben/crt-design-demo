@@ -1,0 +1,13 @@
+"structure","denom","design_site","n_clusters","min_linear_root","max_linear_root","lowest_supported_endpoint","highest_supported_endpoint","largest_bracket_width"
+"independent","distinct_children","CRR",9,0.1278626240279,0.162027517959717,0.1,0.175,0.05
+"shared10","distinct_children","CRR",9,0.174714285165169,0.20662819047124,0.15,0.225,0.05
+"shared50","distinct_children","CRR",9,0.206947485737255,0.256941109695854,0.175,0.275,0.05
+"independent","original","CRR",9,0.127767636688452,0.161938911650794,0.1,0.175,0.05
+"shared10","original","CRR",9,0.174666125449903,0.206575330182531,0.15,0.225,0.05
+"shared50","original","CRR",9,0.206988023780606,0.256855322905546,0.175,0.275,0.05
+"independent","distinct_children","SR",9,0.102243209645997,0.135295059008965,0.075,0.15,0.05
+"shared10","distinct_children","SR",9,0.147954465764762,0.178250571153658,0.125,0.2,0.05
+"shared50","distinct_children","SR",9,0.178820992495739,0.221761356594173,0.15,0.25,0.05
+"independent","original","SR",9,0.102335142191891,0.135295488273604,0.075,0.15,0.05
+"shared10","original","SR",9,0.147934054260241,0.178241362379644,0.125,0.2,0.05
+"shared50","original","SR",9,0.178795748205396,0.221737813310939,0.15,0.25,0.05

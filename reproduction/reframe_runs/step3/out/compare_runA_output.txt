@@ -1,0 +1,56 @@
+RUN A: 36 cluster cells, no contamination, no sharing (all between-site variance at the site), ICC 0.05
+ 36 rows
+
+Type I error (no effect):
+       pool estimator reject_cl n_cl   mcse
+ CC-cluster  corezone    0.0689  972 0.0081
+       CORE  corezone    0.0660 1500 0.0064
+ CR-cluster  corezone    0.0635 1275 0.0068
+       FULL  corezone    0.0727 1500 0.0067
+ SR-cluster  corezone    0.0621 1417 0.0064
+ SR-FULLmix  corezone    0.0516 1317 0.0061
+      SR-K8  corezone    0.0591 1302 0.0065
+   SR-Spec8  corezone    0.0506 1266 0.0062
+       TRIM  corezone    0.0531 1261 0.0063
+ CC-cluster     naive    0.0667 1500 0.0064
+       CORE     naive    0.0647 1500 0.0064
+ CR-cluster     naive    0.0667 1500 0.0064
+       FULL     naive    0.0547 1500 0.0059
+ SR-cluster     naive    0.0640 1500 0.0063
+ SR-FULLmix     naive    0.0593 1500 0.0061
+      SR-K8     naive    0.0600 1500 0.0061
+   SR-Spec8     naive    0.0527 1500 0.0058
+       TRIM     naive    0.0613 1500 0.0062
+range 0.051 to 0.073 (naive 0.053 to 0.067, boundary-censored 0.051 to 0.073)
+
+Effect log 0.5, cluster rows:
+       pool estimator bias_cl rmse_cl cover_cl reject_cl n_cl
+ CC-cluster  corezone  0.0130  0.2032   0.9520    0.8390 1000
+       CORE  corezone  0.0324  0.1969   0.9413    0.8460 1500
+ CR-cluster  corezone  0.0450  0.2010   0.9394    0.8228 1270
+       FULL  corezone  0.0260  0.1989   0.9407    0.8087 1500
+ SR-cluster  corezone  0.0378  0.1906   0.9404    0.8478 1426
+ SR-FULLmix  corezone  0.0405  0.2106   0.9324    0.7614 1316
+      SR-K8  corezone  0.0378  0.2030   0.9490    0.7575 1295
+   SR-Spec8  corezone  0.0217  0.1966   0.9488    0.7582 1249
+       TRIM  corezone  0.0378  0.1991   0.9409    0.8494 1268
+ CC-cluster     naive  0.0189  0.1495   0.9613    0.9427 1500
+       CORE     naive  0.0232  0.1449   0.9493    0.9740 1500
+ CR-cluster     naive  0.0290  0.1496   0.9387    0.9613 1500
+       FULL     naive  0.0148  0.1570   0.9433    0.9600 1500
+ SR-cluster     naive  0.0256  0.1441   0.9487    0.9720 1500
+ SR-FULLmix     naive  0.0194  0.1558   0.9553    0.9393 1500
+      SR-K8     naive  0.0211  0.1598   0.9600    0.9373 1500
+   SR-Spec8     naive  0.0286  0.1526   0.9500    0.9453 1500
+       TRIM     naive  0.0156  0.1559   0.9427    0.9640 1500
+
+naive, clusters: bias 0.015 to 0.029, RMSE 0.144 to 0.160, coverage 0.939 to 0.961, power 0.937 to 0.974
+naive, sites (deposited, same structure): bias -0.006 to 0.007, RMSE 0.1245 to 0.132, coverage 0.944 to 0.959, power 0.999 to 1.000
+boundary-censored, clusters: bias 0.013 to 0.045, RMSE 0.191 to 0.211, coverage 0.932 to 0.952, power 0.7575 to 0.849, replicates with a result 1000 to 1500
+
+RULE A
+- Type I: largest 0.073 -> at or below 0.085: 'does not change' stands
+- Power: smallest naive 0.937 -> 0.90 to 0.95: a small but real cost; give the range
+- RMSE: clusters 0.144 to 0.160 against sites 0.1245 to 0.132; largest cluster minus largest site 0.028 -> more than 0.02: give the gap
+
+Prediction A was: Type I 0.045 to 0.085; naive bias 0.012 to 0.030; naive power 0.93 to 0.99; naive RMSE 0.13 to 0.15.

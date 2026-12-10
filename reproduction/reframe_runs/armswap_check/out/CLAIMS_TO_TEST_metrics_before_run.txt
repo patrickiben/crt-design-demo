@@ -1,0 +1,21 @@
+Written 2026-12-02 17:05 EST, before armswap_metric_check.R ran.
+
+Question (Patrick, 2026-12-02): the Results sentence says "three metrics were estimated from six bootstrap resamples"; he
+says four, of which three showed nonzero arm-swap differences. The code (supporting/PROPOSED_design_selection_MAP.R,
+lines 144 to 175) has three bootstrap routines with n_boot = 6, giving four metrics: contam_auc and spatial_mixing (one
+routine), frontier_auc_exposure, and mobility_auc_leakage. Test on the stored scores (cache/ds_results.rds): for every K = 8
+allocation whose complement is scored in the same partition, the difference of each metric between the two.
+
+Predictions, from reading the code:
+1. Symmetric in the arm labels, so no difference in any pair: balance (squared differences of arm means), wasser (mean
+   absolute quantile difference), density_symmetry (1 - |dt - dc| / (dt + dc)), persistence_gap (Wasserstein distance between
+   the two arms' diagrams), vfe (depends on the clusters only).
+2. Euler differs in 114 of the 132 allocations (as armswap_check_output.txt section 3 found).
+3. contam_auc, spatial_mixing, and mobility_auc_leakage differ in nearly every pair (uncoupled resamples).
+4. frontier_auc_exposure is zero for most candidates, so it differs in no pair, or very few.
+If a metric of prediction 1 differs, the Results sentence must name it too.
+
+Added 2026-12-02 17:06 EST, before section 2 ran (section 1 had run; its output is unchanged by section 2):
+5. Site designs: every site allocation gives the treated arm 15 of the 29 northern sites, so no complement is in the 6,000.
+   The site criteria are symmetric, so the mean baseline tilt of SR, CR, and CRR is near zero and their noise-free
+   site-level bias with no effect at c = 0.35 is below 0.005 in size.

@@ -1,0 +1,40 @@
+1. Calibration (100,000 trials per cell) on the sixteen searched designs
+   sharp null, ordinary test                independent candidate sets   4.95 to   5.06 (SD 0.04, MCSE 0.07); rebuilt catalogs   4.92 to   5.02 (SD 0.04)
+   sharp null, ordinary test                shared10    candidate sets   9.27 to  10.00 (SD 0.21, MCSE 0.09); rebuilt catalogs   9.28 to   9.76 (SD 0.19)
+   sharp null, ordinary test                shared50    candidate sets  12.89 to  14.07 (SD 0.37, MCSE 0.11); rebuilt catalogs  13.08 to  14.11 (SD 0.44)
+   sharp null, allocation-based test        independent candidate sets   4.94 to   5.08 (SD 0.05, MCSE 0.07); rebuilt catalogs   4.88 to   5.11 (SD 0.07)
+   sharp null, allocation-based test        shared10    candidate sets   4.88 to   5.16 (SD 0.08, MCSE 0.07); rebuilt catalogs   4.90 to   5.13 (SD 0.07)
+   sharp null, allocation-based test        shared50    candidate sets   4.94 to   5.08 (SD 0.05, MCSE 0.07); rebuilt catalogs   4.90 to   5.09 (SD 0.06)
+   zero target at c = 0.35, ordinary test   independent candidate sets   4.45 to   6.00 (SD 0.52, MCSE 0.07); rebuilt catalogs   4.26 to   6.48 (SD 0.67)
+   zero target at c = 0.35, ordinary test   shared10    candidate sets   8.29 to  10.21 (SD 0.59, MCSE 0.09); rebuilt catalogs   8.36 to  10.30 (SD 0.62)
+   zero target at c = 0.35, ordinary test   shared50    candidate sets  12.28 to  14.03 (SD 0.54, MCSE 0.11); rebuilt catalogs  11.98 to  14.25 (SD 0.69)
+   coverage, delta = log 0.5, c = 0.35      independent candidate sets  78.65 to  81.09 (SD 0.89, MCSE 0.13); rebuilt catalogs  76.80 to  80.95 (SD 1.38)
+   coverage, delta = log 0.5, c = 0.35      shared10    candidate sets  74.74 to  76.93 (SD 0.76, MCSE 0.14); rebuilt catalogs  73.33 to  76.51 (SD 1.05)
+   coverage, delta = log 0.5, c = 0.35      shared50    candidate sets  70.78 to  72.63 (SD 0.63, MCSE 0.14); rebuilt catalogs  69.52 to  72.03 (SD 0.89)
+   latent variance ratio shared10 A: 1.531 to 1.583
+   latent variance ratio shared10 B: 1.515 to 1.568
+   latent variance ratio shared50 A: 2.022 to 2.150
+   latent variance ratio shared50 B: 2.027 to 2.176
+   A: 16 pairs within 5 km share an arm 95.2% to 99.2%; pairs always together 6 to 20; mean saturated exposure 0.279 to 0.296
+   B: 16 pairs within 5 km share an arm 94.2% to 97.5%; pairs always together 3 to 11; mean saturated exposure 0.280 to 0.302
+2. Crossover comparison with balance-only selection added (run_with_CR.R, package seeds, 200 x 100)
+   SR : 27 of 27 with one sign change; roots 0.105818 to 0.221900; by structure independent 0.106-0.140; shared10 0.150-0.180; shared50 0.178-0.222
+   CR : 27 of 27 with one sign change; roots 0.111179 to 0.226627; by structure independent 0.111-0.144; shared10 0.155-0.185; shared50 0.183-0.227
+   CRR: 27 of 27 with one sign change; roots 0.123872 to 0.257594; by structure independent 0.124-0.165; shared10 0.173-0.207; shared50 0.207-0.258
+   published SR and CRR range (distinct children): 0.102243 to 0.256941
+   CR at c = 0: lower MSE than all 27 of 27 pools (27 resolved); at 0.35, clusters lower in 27 of 27 (27 resolved)
+   bias at 0.35 by site design: {'SR': [0.2778, 0.2786], 'CR': [0.2791, 0.2801], 'CRR': [0.2475, 0.248]}
+3. Part B (both sides redrawn) at c = 0.35, 400 batches, fresh seeds
+   independent: below all nine in 5 of 8; failing catalogs ['2', '3', '7'] {'2': ('SR-K8', 0.00879752823648819), '3': ('SR-K8', 0.000709332632188003), '7': ('SR-FULLmix', 0.000261504879499025)}
+   shared10   : below all nine in 7 of 8; failing catalogs ['2'] {'2': ('SR-K8', 0.00276196905963919)}
+   shared50   : below all nine in 8 of 8; failing catalogs [] {}
+      independent catalog 2: pools with lower RMSE (difference, paired MCSE): [('SR-cluster', 0.002697, 0.000391), ('CR-cluster', 0.001503, 0.000364), ('CC-cluster', 0.003592, 0.000382), ('TRIM', 0.002317, 0.00038), ('CORE', 0.004221, 0.000378), ('FULL', 0.004488, 0.000394), ('SR-K8', 0.008798, 0.000393), ('SR-FULLmix', 0.008504, 0.000402), ('SR-Spec8', 0.006495, 0.000374)]
+      independent catalog 3: pools with lower RMSE (difference, paired MCSE): [('SR-K8', 0.000709, 0.000392)]
+      independent catalog 7: pools with lower RMSE (difference, paired MCSE): [('SR-FULLmix', 0.000262, 0.000385)]
+      shared10 catalog 2: pools with lower RMSE (difference, paired MCSE): [('SR-cluster', 0.000683, 0.00043), ('CORE', 0.002311, 0.00042), ('SR-K8', 0.002762, 0.00045), ('SR-FULLmix', 0.001794, 0.000431), ('SR-Spec8', 0.001307, 0.00043)]
+4. Part B crossings on the 29-strength grid (eight rebuilt catalogs, 100 batches)
+   216 series; status {'one switch': 198, 'INSPECT: 0 forward, 0 backward switches': 17, 'INSPECT: 0 forward, 1 backward switches': 1}; one-switch crossings 0.298769 to 0.969860
+   by structure: {'independent': [0.2988, 0.9679], 'shared10': [0.3278, 0.9025], 'shared50': [0.385, 0.9699]}
+   per catalog: {'1': [0.3583, 0.5655], '2': [0.2988, 0.4376], '3': [0.3502, 0.5094], '4': [0.3571, 0.6422], '5': [0.3768, 0.6236], '6': [0.3738, 0.9699], '7': [0.3596, 0.5588], '8': [0.4006, 0.7483]}
+   comparisons not resolved as worse for the site design at any grid strength up to 1: 21 (['CORE', 'CR-cluster', 'SR-cluster', 'TRIM'])
+written: OPEN_ITEMS_RESULTS.json

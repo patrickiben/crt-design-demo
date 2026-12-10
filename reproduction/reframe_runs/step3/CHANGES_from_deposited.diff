@@ -1,0 +1,42 @@
+21a22
+> VS <- Sys.getenv("CCR_VARSTRUCT", "split"); CELLS <- Sys.getenv("CCR_CELLS", "all")   # STEP 1 (2026-12-02): variance structure and cell subset
+31a33,37
+> # STEP 2 (2026-12-02): half the latent variance as a smooth spatial effect, exponential correlation exp(-d / RANGE_KM),
+> # built from great-circle distances, the same for every design; the other half independent at the site.
+> RANGE_KM <- as.numeric(Sys.getenv("CCR_RANGE_KM", "NA"))
+> if (VS == "spatial") { stopifnot(is.finite(RANGE_KM), RANGE_KM > 0); CHOL <- t(chol(exp(-D / RANGE_KM) + diag(1e-10, n))) }
+> spatial_u <- function(sd_total) sqrt(sd_total^2/2) * as.numeric(CHOL %*% rnorm(n)) + rnorm(n, 0, sqrt(sd_total^2/2))
+81c87
+<   eta0 <- logit(v$p0) + rnorm(max(cl), 0, sc)[cl] + rnorm(n, 0, sc) + delta*a
+---
+>   eta0 <- logit(v$p0) + (if (VS == "spatial") spatial_u(tau) else if (VS == "site") rnorm(n, 0, tau) else rnorm(max(cl), 0, sc)[cl] + rnorm(n, 0, sc)) + delta*a   # STEP 1: "site" puts all between-site variance at the site
+131a138,149
+> # STEP 1: seeds are assigned on the full deposited grid above, then cells are subset, so each cell keeps its deposited seed
+> if (CELLS == "ladder") grid <- grid[grid$est %in% c("naive","corezone") & grid$c > 0 & abs(grid$tau - TAU[3]) < 1e-12, ]
+> if (CELLS == "repro")  grid <- grid[grid$pool %in% c("SR-cluster","SR-K8","FULL","CC-cluster") & grid$est %in% c("naive","corezone") & abs(grid$delta - log(0.5)) < 1e-12 & abs(grid$c - 0.35) < 1e-12 & abs(grid$tau - TAU[3]) < 1e-12, ]
+> if (CELLS == "spatial") grid <- grid[grid$est %in% c("naive","corezone") & grid$c < 0.4 & abs(grid$tau - TAU[3]) < 1e-12, ]   # STEP 2
+> if (CELLS == "c0") grid <- grid[grid$est %in% c("naive","corezone") & grid$c == 0 & abs(grid$tau - TAU[3]) < 1e-12, ]   # STEP 3 (2026-12-02): run A, no contamination
+> # STEP 3, run B (2026-12-02): the panel. Each admissible partition becomes its own pool, uniform over its allocations. The pools are
+> # added only here, after the deposited grid has taken its seeds, so no deposited cell changes; the panel cells get new seeds.
+> if (CELLS == "panel") { for (p in sort(unique(part))) pools[[paste0("P-", gsub(" ", "-", p))]] <- which(part == p)
+>   grid <- expand.grid(pool=paste0("P-", gsub(" ", "-", sort(unique(part)))), est=c("naive","corezone"), delta=c(0, log(0.5)), c=c(0, 0.35), tau=TAU[3], stringsAsFactors=FALSE)
+>   grid$seed <- 990000 + seq_len(nrow(grid))
+>   stopifnot(identical(pools[["P-Spectral-8"]], pools[["SR-Spec8"]])) }
+> T0 <- Sys.time()
+133c151,152
+< res <- mclapply(seq_len(nrow(grid)), function(k) with(grid[k, ], cell(pool, est, delta, c, tau, NREP, seed)), mc.cores=CORES, mc.preschedule=FALSE)
+---
+> res <- mclapply(seq_len(nrow(grid)), function(k) { r <- with(grid[k, ], cell(pool, est, delta, c, tau, NREP, seed))   # STEP 1: progress line per cell
+>   cat(sprintf("cell %d of %d done (%s %s delta=%.3f c=%.2f) at %.0f s\n", k, nrow(grid), grid$pool[k], grid$est[k], grid$delta[k], grid$c[k], as.numeric(difftime(Sys.time(), T0, units="secs")))); r }, mc.cores=CORES, mc.preschedule=FALSE)
+137c156
+< write.csv(out, file.path(OUT, "PROPOSED_icc_objectives_MAP.csv"), row.names=FALSE)
+---
+> write.csv(cbind(out, seed=grid$seed, varstruct=VS, range_km=RANGE_KM, nrep=NREP), file.path(OUT, sprintf("step3_cluster_%s_%s_range%s_nrep%d.csv", VS, CELLS, if (VS == "spatial") RANGE_KM else "none", NREP)), row.names=FALSE)   # STEP 1: own file name
+140c159
+< write.csv(pool_k, file.path(OUT, "PROPOSED_icc_objectives_pools_MAP.csv"), row.names=FALSE)
+---
+> write.csv(pool_k, file.path(OUT, sprintf("step3_pools_%s.csv", CELLS)), row.names=FALSE)   # STEP 1: own file name
+142c161
+< cat("wrote PROPOSED_icc_objectives_MAP.csv and PROPOSED_icc_objectives_pools_MAP.csv\n")
+---
+> cat(sprintf("wrote step3_cluster_%s_%s_range%s_nrep%d.csv after %.0f s\n", VS, CELLS, if (VS == "spatial") RANGE_KM else "none", NREP, as.numeric(difftime(Sys.time(), T0, units="secs"))))

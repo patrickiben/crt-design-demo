@@ -1,0 +1,15 @@
+{
+  "cache/ds_foundation.rds": "731c7f012647d53b0969e63a4ef14b37ef5cc73b604fccf8a11fb31a0b1b3e44",
+  "cache/ds_results.rds": "f21244e1b6d894ed051b75aeaf3d696283319012a0caa6b7151300a1f177e9cb",
+  "cache/map_pr_uganda.rds": "af35283836339090ec15a87c6f922d17fc1639c350db5fbfc59720d09e3c0b99",
+  "reframe_runs/step2/icc_site_step2.R": "540fcee67cf4d562cf10980ab51b86aa220ac0f56fb968f44a656f7ba32ee3c0",
+  "reframe_runs/step4/icc_objectives_step4.R": "2b8fb2d14e362086f75b6d4d8721386b25fb25f1578cbde2cb3135f77660000b",
+  "reframe_runs/check3/neon_df_check.csv": "dcac0be287ceb8cbf7deb0ace9fb493309b5f0538394ed83fdbda7ce796ae00f",
+  "reframe_runs/mc_uncertainty/out/finite_cluster.csv": "2e6528d754f2497c45de89776d810588db4af57e27817634a09af466b4671775",
+  "reframe_runs/g4_calibration/calibrate.R": "0153ddfbdebd7e59e02cbdbdb72321b670bb3c540c51459218a6c0c98dbef80c",
+  "reframe_runs/g4_calibration/out/calibration.csv": "4e925608f2d78efef2672139b8a6a08b443533f538bc7f7020eaf49ed66a6010",
+  "reframe_runs/g4_calibration/out/matched_historical.csv": "9a2b31bc061f50ca67568063a95fbffd1982ace143063ca087832c1a7099f007",
+  "reframe_runs/g4_calibration/out/paired_comparisons.csv": "d2cc25e6d71e59618cc02bf19b5abe825f90f23b1200ede2536ebb6b17bde4bf",
+  "reframe_runs/g4_calibration/out/partition_support.csv": "70fee3b6128635aae0c69a697d50c0e1e98b1b481b840c01fa0efbf8210b7a31",
+  "reframe_runs/g4_calibration/out/support.csv": "6d6aa3bd2229a3b9500ee30282c0817a990bffff08dcc107a4e6d9cc5fa27369"
+}

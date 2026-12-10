@@ -1,0 +1,11 @@
+"metric","orientation","weight","raw_value","null_mean","null_sd","Z","affine_fit_max_resid"
+"balance","lower better",0.1025,40.528,57.179,12.104,1.376,4.86e-14
+"wasser","lower better",0.1154,0.41728,0.5673,0.12016,1.249,6.04e-15
+"euler","lower better",0.104,1,1.857,0.84099,1.019,9.14e-14
+"persistence_gap","lower better",0.0793,4.6831,37.031,48.103,0.672,3.82e-14
+"vfe","lower better",0.2201,492.59,500.68,8.1028,0.998,5.96e-12
+"density_symmetry","higher better",0.1368,0.90839,0.73435,0.18461,0.943,5.87e-14
+"contam_auc","lower better",0.0834,121.2,138.06,52.6,0.32,2.05e-14
+"spatial_mixing","lower better",0.0505,6.3812,530420,2897700,0.183,2.19e-14
+"frontier_auc_exposure","lower better",0.0595,0,0.0031126,0.013057,0.238,1.74e-14
+"mobility_auc_leakage","lower better",0.0485,0.018452,0.023612,0.015361,0.336,1.4e-14

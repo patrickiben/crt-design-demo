@@ -1,0 +1,14 @@
+cells matched: 8 of 8 
+bias          max abs difference from deposited: 0.0000
+rmse          max abs difference from deposited: 0.0000
+cover_binom   max abs difference from deposited: 0.0000
+reject_binom  max abs difference from deposited: 0.0000
+n_binom       max abs difference from deposited: 0.0000
+bias_glmm     max abs difference from deposited: 0.0000
+rmse_glmm     max abs difference from deposited: 0.0000
+cover_glmm    max abs difference from deposited: 0.0000
+bias_cl       max abs difference from deposited: 0.0000
+rmse_cl       max abs difference from deposited: 0.0000
+cover_cl      max abs difference from deposited: 0.0000
+reject_cl     max abs difference from deposited: 0.0000
+n_cl          max abs difference from deposited: 0.0000

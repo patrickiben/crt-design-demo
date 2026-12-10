@@ -1,0 +1,2 @@
+site copy, deposited variance: 4 of 4 cells matched; max abs difference over 11 columns: 0.0000
+cluster copy, deposited variance: 8 of 8 cells matched; max abs difference over 10 columns: 0.0000

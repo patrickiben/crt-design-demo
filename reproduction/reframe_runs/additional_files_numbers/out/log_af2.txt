@@ -1,0 +1,3 @@
+Warning message:
+In eval(parse(text = readLines(file)[lines]), e) :
+  NAs introduced by coercion

@@ -1,0 +1,150 @@
+% Online Resource 3 of the Health Services and Outcomes Research Methodology version (draft), 2026-12-02.
+% Tables 3.1 to 3.5 are input from ../../reframe_runs/additional_files_numbers/out/, written by af2_numbers.R; no table number is typed here.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hangindent=1em}p{#1}}
+\usepackage[tableposition=top,skip=6pt]{caption}
+\usepackage[nohyphen]{underscore}
+\renewcommand{\thetable}{3.\arabic{table}}
+\renewcommand{\theequation}{3.\arabic{equation}}
+\makeatletter % the primitive input, so that \bottomrule can follow the rows inside a tabular
+\newcommand{\tablerows}[1]{\@@input ../../reframe_runs/additional_files_numbers/out/af2_table_2_#1.tex }
+\makeatother
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Online Resource 3: The two-stage cluster analysis}\\[6pt]
+\emph{Health Services and Outcomes Research Methodology}\\[4pt]
+Supplement to ``Comparing design and analysis strategies for contamination control in spatial cluster randomized trials: a simulation study using archived Ugandan survey coordinates''\\[4pt]
+Patrick Iben\\
+{\small Independent Researcher, Saint Petersburg, FL, USA \quad\textbar\quad Corresponding author: \texttt{patrickiben@gmail.com}}
+\end{center}
+
+\noindent The deposited code adapted the two-stage approach of \citet{hayes2017cluster}. It adjusted site logits for baseline risk and stratum, averaged the residuals within clusters, and compared arms with an unstratified two-sample $t$ test. For cluster-level analysis of covariance (ANCOVA), we used cluster means of the site logits. This file defines both analyses, compares them on the same simulated trials, and examines two limitations of the deposited two-stage analysis. The calculations preserve the arm labels used in the original simulations, including the tilt described in Online Resource~1. Notation follows the main text, and Section~4 names the file that produced each number.
+
+% ----------------------------------------------------------------------------------------------
+\section{The two analyses}
+\paragraph{Two-stage analysis.} In the first stage, the site empirical logits were regressed by least squares on stratum and $b_i$, without the arm. In the second stage, the residuals were averaged within each cluster, and the treated and control cluster means were compared by a two-sample $t$ test with equal variances on $K-2$ degrees of freedom. The estimate was the difference between the arm means of the cluster residuals.
+
+\paragraph{Cluster ANCOVA.} The site empirical logits and $b_i$ were averaged within each cluster, and the $K$ cluster means were regressed by least squares on arm, stratum, and the mean of $b_i$, with a $t$ interval on the residual degrees of freedom, $K-4$ when all clusters and both strata remained.
+
+\paragraph{Common rules.} With the most exposed sites excluded, both analyses used only the retained sites, and both dropped the stratum term as an implementation safeguard whenever an arm was missing from either stratum (shared with the companion mixed-model fit); cluster ANCOVA required at least two clusters per arm, an estimable arm coefficient, and positive residual degrees of freedom. Both ran in the same script on the same simulated trials, for all 316 cluster cells of the study, and the original macOS rerun reproduced every earlier output column when the ANCOVA columns were added.
+
+% ----------------------------------------------------------------------------------------------
+\section{The two analyses side by side}
+Table~\ref{tab:ladder2} gives the three main cluster designs of the paper at moderate contamination, and Table~\ref{tab:ranges} gives the range over the nine cluster pools of each measure.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{The three main cluster designs at $c=0.35$ with true effect $\log 0.5$, unadjusted, by analysis and variance structure (1,500 replicates). Positive bias is toward no effect. RMSE: root-mean-square error.}
+\label{tab:ladder2}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Two-stage} & \multicolumn{4}{c}{Cluster ANCOVA}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Design & Bias & RMSE & Coverage & Power & Bias & RMSE & Coverage & Power\\
+\midrule
+\tablerows{1}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Range over the nine cluster pools of each measure, by analysis and variance structure (1,500 replicates; Monte Carlo standard error of a rejection rate about 0.0056 near 0.05). Type I error: no contamination and no effect. Other rows: true effect $\log 0.5$.}
+\label{tab:ranges}
+\begin{tabular}{@{}L{1.75in}llll@{}}
+\toprule
+Measure & Analysis & Independent & Shared at 10~km & Shared at 50~km\\
+\midrule
+\tablerows{2}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Calibration.} Without contamination and with no effect, the two-stage analysis rejected in 0.053 to 0.073 of the trials when it used all sites and in 0.051 to 0.077 when it excluded the most exposed sites. Cluster ANCOVA rejected in 0.033 to 0.062.
+
+\paragraph{Bias.} Without contamination, the two-stage analysis was biased toward no effect by 0.012 to 0.030, and cluster ANCOVA bias estimates ranged from $-0.009$ to 0.010. The largest absolute deviation from zero was 1.97 Monte Carlo standard errors across the 27 unadjusted pool-by-variance settings. Within each pool and setting, the bias of cluster ANCOVA was lower by 0.016 to 0.031, with or without contamination.
+
+\paragraph{RMSE and power.} Without contamination, the two-stage analysis had the lower RMSE, by 0.004 to 0.021 within each pool. At $c=0.35$ with independent variance, the estimated RMSE was lower for cluster ANCOVA by 0.001 to 0.0085. The smallest difference, 0.0012 for the uniform $K=8$ pool, was below its paired Monte Carlo standard error of 0.0023. With shared variance, the ANCOVA-minus-two-stage difference changed sign between pools ($-0.007$ to 0.012). The two-stage analysis had the higher power, by 0.028 to 0.159 within each pool, and Section~3 shows that part of this came from rejecting too often.
+
+\paragraph{The conclusions of the paper.} The broad design comparison was similar under the two cluster analyses. Before the run that added cluster ANCOVA, a rule was set: every cluster pool's unadjusted bias should stay at least a third below that of the site design selected for balance and low exposure. The point estimates met this rule under every variance structure. The smallest margins were both for the uniform pool over all resolutions with 50~km sharing: 0.001 for the two-stage analysis (Monte Carlo standard error 0.0053) and 0.0235 for cluster ANCOVA (0.0056). The two-stage margin was too small to establish the one-third reduction at this simulation precision. An approximate crossover calculation held variances at their $c=0$ estimates and interpolated biases linearly to $c=0.35$, with zero site bias at $c=0$. Using biases from the original arm labels, we compared the nine cluster pools with simple site randomization and with site selection for balance and low exposure. The estimated RMSE crossover ranged from 0.12 to 0.17 with independent variance, 0.15 to 0.23 at 10~km, and 0.17 to 0.29 at 50~km under the two-stage analysis, against 0.11 to 0.18, 0.15 to 0.24, and 0.19 to 0.32 under cluster ANCOVA. Online Resource~1 reports the separate directly simulated, fair-label comparisons. In the panel of eight partitions (Table~\ref{tab:panel2}), the bias of the four algorithms at $K=8$ spanned 0.010 under the two-stage analysis and 0.012 under cluster ANCOVA, against mean increases of 0.0385 and 0.044 from $K=8$ to $K=16$.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{The eight partitions, each run as its own pool, with independent between-site variance (1,500 replicates). Each cell gives two-stage / cluster ANCOVA, unadjusted. Bias, RMSE, coverage, and power at $c=0.35$ with true effect $\log 0.5$; power also at $c=0$; Type I error at $c=0$ with no effect.}
+\label{tab:panel2}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Partition & Bias & RMSE & Coverage & Power & Power, $c=0$ & Type I error\\
+\midrule
+\tablerows{3}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------------------------
+\section{The two faults of the two-stage analysis}
+\paragraph{Bias from omitting the arm in the first stage.} Take noise-free logits without contamination, $\eta_i=b_i+\delta a_i$. Let $Pa$ be the least-squares fit of the arm indicator on stratum and $b_i$ over the sites. Because $b$ was a regressor of the first stage, the first-stage residuals were $\delta(a_i-Pa_i)$. The cluster means of $a$ were 1 in treated clusters and 0 in control clusters, so the two-stage estimate was
+\begin{equation}
+\hat\delta=\delta\,(1-D),\label{eq:shrink}
+\end{equation}
+where $D$ was the treated-minus-control difference between the arm means of the cluster means of $Pa$. Write $Pa_i=\alpha+\beta z_i+\gamma b_i$, with $z_i$ the stratum indicator. Each stratum had half of its clusters in each arm, so the stratum term had the same mean in both arms, and $D=\gamma\,\Delta b$, where $\Delta b$ was the treated-minus-control difference of the cluster-mean baselines. Both $\gamma$, the site-level regression coefficient of arm on baseline within strata, and $\Delta b$ follow the baseline difference between the arms in the allocation, so their product was usually positive, whichever arm had the higher baseline, and the estimate was shrunk toward no effect. Cluster ANCOVA had the arm and the mean baseline in one model and returned $\delta$ exactly on these logits.
+
+Four predictions were written before this was computed, and all held. Across the allocations of every pool, Eq.~(\ref{eq:shrink}) held to within $10^{-10}$. The mean of $D$ was 0.0296 to 0.0363, and $D$ was positive in 0.818 to 0.950 of the allocations. The noise-free bias of the two-stage analysis was 0.0205 to 0.0251, against 0.0148 to 0.0290 simulated with independent variance; the largest absolute difference, for the composite pool, was 0.0057, or 1.42 of its Monte Carlo standard errors. Noise-free cluster ANCOVA was exactly unbiased in every pool.
+
+\paragraph{Effect of the test on empirical rejection.} To assess the role of the critical value, six cluster analyses were run on the same 4,000 simulated trials per setting, for the uniform pool over all three resolutions, the pool at $K=8$, and the composite pool (Tables~\ref{tab:df1} and \ref{tab:df2}). Analyses (b) to (e) kept the two-stage estimate and changed only its test. Cluster size differences and correlation among the first-stage residuals can affect the distribution of their cluster means. A change of critical value therefore need not give exact finite-sample calibration. With the deposited $t$ test on $K-2$ degrees of freedom, the two-stage analysis rejected in 0.060 to 0.065 of the trials with independent variance and 0.061 to 0.070 with variance shared at 50~km. The same estimate tested on $K-4$ degrees of freedom, which counts the stratum and baseline terms fitted in the first stage, rejected in 0.039 to 0.0485 and 0.0425 to 0.051. The Welch test rejected in 0.0475 to 0.060 of the trials, and the regression of the residual means on arm and stratum, on $K-3$ degrees of freedom, in 0.044 to 0.056. Cluster ANCOVA rejected in 0.038 to 0.049 and 0.048 to 0.054.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Type I error of six cluster analyses on the same simulated trials, with no contamination and no effect (4,000 replicates; Monte Carlo standard error 0.0034 near 0.05). Pools: uniform over all three resolutions (All), uniform at $K=8$, and the top 40 of the composite. Residual means: the cluster means of the first-stage residuals. df: degrees of freedom.}
+\label{tab:df1}
+\begin{tabular}{@{}L{2.95in}rrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Independent} & \multicolumn{3}{c}{Shared at 50~km}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Analysis & All & $K=8$ & Composite & All & $K=8$ & Composite\\
+\midrule
+\tablerows{4}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Bias and power of the six analyses of Table~\ref{tab:df1}, with independent variance and true effect $\log 0.5$ (4,000 replicates). Analyses (a) to (e) share one estimate and so one bias.}
+\label{tab:df2}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Bias, $c=0$} & \multicolumn{3}{c}{Power, $c=0$} & \multicolumn{3}{c}{Power, $c=0.35$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Analysis & All & $K=8$ & Composite & All & $K=8$ & Composite & All & $K=8$ & Composite\\
+\midrule
+\tablerows{5}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Analyses (a) to (e) shared the two-stage estimate and its bias, 0.018 to 0.024 without contamination; cluster ANCOVA had a bias of $-0.0004$ to 0.0021. Tested on $K-4$ degrees of freedom, the two-stage estimate lost power: 0.889 to 0.947 without contamination, against 0.935 to 0.966 on $K-2$, and cluster ANCOVA had 0.870 to 0.944. Part of the power advantage of the deposited two-stage analysis therefore came from its excess Type I error. Without contamination, the biased two-stage estimate had the lower RMSE, 0.149 to 0.155 against 0.155 to 0.164 for cluster ANCOVA; at $c=0.35$, cluster ANCOVA had the lower RMSE, 0.178 to 0.197 against 0.183 to 0.205.
+
+% ----------------------------------------------------------------------------------------------
+\section{Where the numbers come from}
+Paths are relative to the folder \texttt{reframe_runs/} of the version 2 package.
+\begin{itemize}
+\item The two analyses and all 316 cluster cells: \texttt{step4/icc_objectives_step4.R}, with results in \texttt{step4/out/step4_cluster_*.csv}; reproduction of the earlier columns in \texttt{step4/out/log_run_all.txt}.
+\item Section~2: \texttt{step4/compare_step4.R} (\texttt{step4/out/compare_step4_output.txt}), which also gives the rule set before the run, the within-pool differences, the crossover, and the panel summaries; the rule itself is in \texttt{step4/out/PREDICTION_AND_RULE_before_run.txt}.
+\item Section~3, the bias from omitting the arm: \texttt{additional_files_numbers/af2_numbers.R}, section 1, with the predictions in \texttt{additional_files_numbers/CLAIMS_TO_TEST_af2_before_run.txt}; output \texttt{additional_files_numbers/out/af2_numbers_output.txt}.
+\item Section~3, the six analyses: \texttt{check3/neon_claims_check.R}, part A, and \texttt{check3/neon_df_check.R}, which reproduced the first four analyses exactly on the same seeds (\texttt{check3/neon_df_check.csv}).
+\end{itemize}
+\texttt{af2_numbers.R} wrote the rows of the five tables to \texttt{additional_files_numbers/out/}. This document reads those rows unchanged. The script and its output files keep the prefix \texttt{af2} from an earlier numbering of the additional files: Tables~3.1 to~3.5 are read from \texttt{af2_table_2_1.tex} to \texttt{af2_table_2_5.tex}.
+
+\bibliographystyle{plainnat}
+\bibliography{HSORM_verified_references}
+
+\end{document}

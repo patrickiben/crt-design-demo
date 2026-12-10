@@ -1,0 +1,12 @@
+"metric","bootstrap","allocations_differing","of","largest_raw_difference","largest_standardized_difference","zero_in_both"
+"balance",FALSE,0,144,0,0,0
+"wasser",FALSE,0,144,0,0,0
+"euler",FALSE,124,144,2,2.3782,0
+"persistence_gap",FALSE,0,144,2.842e-14,0,0
+"vfe",FALSE,0,144,0,0,0
+"density_symmetry",FALSE,0,144,0,0,0
+"contam_auc",TRUE,144,144,189.4,3.6015,0
+"spatial_mixing",TRUE,144,144,10580000,3.6516,0
+"frontier_auc_exposure",TRUE,0,144,0,0,144
+"mobility_auc_leakage",TRUE,144,144,0.04245,2.7634,0
+"composite_score",FALSE,144,144,0.4556,0.4556,0

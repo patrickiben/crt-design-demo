@@ -1,0 +1,23 @@
+name: BMC numerical reproduction
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build pinned R environment
+        run: docker build -t bmc-replay -f bmc_reproduction/Containerfile.arm64 .
+      - name: Reproduce the design, numerical tables, crossover and primary simulations
+        run: |
+          set -eu
+          for task in design tables crossover published-primary; do
+            docker run --rm --network none --cap-drop ALL \
+              -v "$PWD:/work:ro" -w /work --entrypoint python3 bmc-replay \
+              bmc_reproduction/replay.py "$task" --workers 4
+          done
+          test -z "$(git status --porcelain)"

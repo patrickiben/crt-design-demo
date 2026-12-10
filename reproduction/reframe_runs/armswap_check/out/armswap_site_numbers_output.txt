@@ -1,0 +1,41 @@
+== 1. Corrected site bias and RMSE, full digits (c = 0.35, effect log 0.5)
+ structure design estimator     bias bias_corrected     rmse rmse_corrected
+      none     SR     naive 0.277500       0.273849 0.315400       0.312193
+       k10     SR     naive 0.280000       0.276349 0.319000       0.315800
+       k50     SR     naive 0.287700       0.284049 0.324800       0.321571
+      none     CR     naive 0.274400       0.273200 0.307300       0.306229
+       k10     CR     naive 0.278300       0.277100 0.313300       0.312235
+       k50     CR     naive 0.273200       0.272000 0.307900       0.306836
+      none    CRR     naive 0.239400       0.252055 0.273700       0.284835
+       k10    CRR     naive 0.236500       0.249155 0.272600       0.283649
+       k50    CRR     naive 0.228500       0.241155 0.265400       0.276370
+      none     SR  corezone 0.237200       0.235759 0.288700       0.287517
+       k10     SR  corezone 0.232000       0.230559 0.292500       0.291358
+       k50     SR  corezone 0.237300       0.235859 0.296400       0.295248
+      none     CR  corezone 0.231500       0.232888 0.281300       0.282444
+       k10     CR  corezone 0.229500       0.230888 0.285600       0.286717
+       k50     CR  corezone 0.227200       0.228588 0.288200       0.289296
+      none    CRR  corezone 0.174300       0.180466 0.234700       0.239315
+       k10    CRR  corezone 0.184700       0.190866 0.255800       0.260287
+       k50    CRR  corezone 0.176900       0.183066 0.254900       0.259217
+naive    all designs and structures: corrected bias 0.241155 to 0.284049; corrected RMSE 0.276370 to 0.321571
+naive    SR and CR only: corrected bias 0.272000 to 0.284049
+naive    shared structures only: corrected bias 0.241155 to 0.284049
+corezone all designs and structures: corrected bias 0.180466 to 0.235859; corrected RMSE 0.239315 to 0.295248
+corezone SR and CR only: corrected bias 0.228588 to 0.235859
+corezone shared structures only: corrected bias 0.183066 to 0.235859
+
+== 2. Exposure-adjusted site RMSE (no tilt correction needed: noise-free it is unbiased) against the corrected unadjusted RMSE, by design
+none SR  adjusted RMSE 0.340000 (bias 0.015200) | unadjusted RMSE simulated 0.315400, corrected 0.312193 | adjusted lower than corrected unadjusted: FALSE
+none CR  adjusted RMSE 0.338100 (bias 0.012000) | unadjusted RMSE simulated 0.307300, corrected 0.306229 | adjusted lower than corrected unadjusted: FALSE
+none CRR adjusted RMSE 0.279000 (bias 0.012800) | unadjusted RMSE simulated 0.273700, corrected 0.284835 | adjusted lower than corrected unadjusted: TRUE
+k10  SR  adjusted RMSE 0.403200 (bias 0.002800) | unadjusted RMSE simulated 0.319000, corrected 0.315800 | adjusted lower than corrected unadjusted: FALSE
+k10  CR  adjusted RMSE 0.395000 (bias -0.008700) | unadjusted RMSE simulated 0.313300, corrected 0.312235 | adjusted lower than corrected unadjusted: FALSE
+k10  CRR adjusted RMSE 0.323700 (bias 0.011900) | unadjusted RMSE simulated 0.272600, corrected 0.283649 | adjusted lower than corrected unadjusted: FALSE
+k50  SR  adjusted RMSE 0.437900 (bias -0.029700) | unadjusted RMSE simulated 0.324800, corrected 0.321571 | adjusted lower than corrected unadjusted: FALSE
+k50  CR  adjusted RMSE 0.431100 (bias 0.028400) | unadjusted RMSE simulated 0.307900, corrected 0.306836 | adjusted lower than corrected unadjusted: FALSE
+k50  CRR adjusted RMSE 0.386300 (bias 0.010700) | unadjusted RMSE simulated 0.265400, corrected 0.276370 | adjusted lower than corrected unadjusted: FALSE
+
+== 3. Noise-free exposure-adjusted bias with no effect at c = 0.35, CRR pool (should be zero: the adjustment holds the blend's terms)
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+CRR, 40 allocations: unadjusted mean -0.012655, SD 0.084033, SE of the mean 0.013287; adjusted mean -0.000000, largest |value| 3.87e-16

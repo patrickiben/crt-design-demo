@@ -1,0 +1,12 @@
+"design","candidates"
+"SR",6000
+"CRR",40
+"SR-cluster",331
+"CR-cluster",40
+"CC-cluster",40
+"TRIM",40
+"CORE",40
+"FULL",40
+"SR-K8",132
+"SR-FULLmix",181
+"SR-Spec8",36

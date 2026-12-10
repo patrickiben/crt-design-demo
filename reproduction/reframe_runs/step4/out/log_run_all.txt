@@ -1,0 +1,18 @@
+started 2026-12-02 14:56:03 EST
+=== ladder start 14:56:03 (cap 1100 s)
+=== ladder exit 0 at 15:01:50; wrote step4_cluster_site_ladder_rangenone_nrep1500.csv after 347 s
+=== c0 start 15:01:50 (cap 500 s)
+=== c0 exit 0 at 15:04:51; wrote step4_cluster_site_c0_rangenone_nrep1500.csv after 180 s
+=== panel start 15:04:51 (cap 800 s)
+=== panel exit 0 at 15:11:01; wrote step4_cluster_site_panel_rangenone_nrep1500.csv after 369 s
+=== spatial10 start 15:11:01 (cap 900 s)
+=== spatial10 exit 0 at 15:16:38; wrote step4_cluster_spatial_spatial_range10_nrep1500.csv after 337 s
+=== spatial50 start 15:16:38 (cap 900 s)
+=== spatial50 exit 0 at 15:22:19; wrote step4_cluster_spatial_spatial_range50_nrep1500.csv after 340 s
+=== comparisons of old columns
+step1_icc_objectives_site_ladder_nrep1500.csv vs step4_cluster_site_ladder_rangenone_nrep1500.csv: 72 old cells, 72 new cells, 72 matched, 16 columns compared, 0 mismatches, seeds equal: TRUE, new columns: bias_anc rmse_anc cover_anc reject_anc n_anc range_km
+step3_cluster_site_c0_rangenone_nrep1500.csv vs step4_cluster_site_c0_rangenone_nrep1500.csv: 36 old cells, 36 new cells, 36 matched, 16 columns compared, 0 mismatches, seeds equal: TRUE, new columns: bias_anc rmse_anc cover_anc reject_anc n_anc
+step3_cluster_site_panel_rangenone_nrep1500.csv vs step4_cluster_site_panel_rangenone_nrep1500.csv: 64 old cells, 64 new cells, 64 matched, 16 columns compared, 0 mismatches, seeds equal: TRUE, new columns: bias_anc rmse_anc cover_anc reject_anc n_anc
+step2_cluster_spatial_spatial_range10_nrep1500.csv vs step4_cluster_spatial_spatial_range10_nrep1500.csv: 72 old cells, 72 new cells, 72 matched, 16 columns compared, 0 mismatches, seeds equal: TRUE, new columns: bias_anc rmse_anc cover_anc reject_anc n_anc
+step2_cluster_spatial_spatial_range50_nrep1500.csv vs step4_cluster_spatial_spatial_range50_nrep1500.csv: 72 old cells, 72 new cells, 72 matched, 16 columns compared, 0 mismatches, seeds equal: TRUE, new columns: bias_anc rmse_anc cover_anc reject_anc n_anc
+finished 2026-12-02 15:22:19 EST

@@ -1,0 +1,18 @@
+started 2026-12-02 12:54:36 EST
+== site 10 range  km (icc_objectives_step2.R, 1500 replicates)
+Error: is.finite(RANGE_KM) is not TRUE
+Execution halted
+== site 10 range  km exit 1 after 1 s
+== site 50 range  km (icc_objectives_step2.R, 1500 replicates)
+Error: is.finite(RANGE_KM) is not TRUE
+Execution halted
+== site 50 range  km exit 1 after 0 s
+== cluster 10 range  km (icc_objectives_step2.R, 1500 replicates)
+Error: is.finite(RANGE_KM) is not TRUE
+Execution halted
+== cluster 10 range  km exit 1 after 1 s
+== cluster 50 range  km (icc_objectives_step2.R, 1500 replicates)
+Error: is.finite(RANGE_KM) is not TRUE
+Execution halted
+== cluster 50 range  km exit 1 after 0 s
+ended 2026-12-02 12:54:38 EST

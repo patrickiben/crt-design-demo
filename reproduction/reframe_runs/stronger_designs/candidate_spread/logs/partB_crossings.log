@@ -1,0 +1,49 @@
+str(seed_01.rds, max.level=1):
+List of 10
+ $ index          : int 57
+ $ seed           : int 620057
+ $ foundation     :List of 1
+ $ full           :'data.frame':	394 obs. of  24 variables:
+ $ clusterings    :List of 9
+ $ means          : Named num [1:10] 56.429 0.559 1.858 35.715 502.36 ...
+  ..- attr(*, "names")= chr [1:10] "balance" "wasser" "euler" "persistence_gap" ...
+ $ sds            : Named num [1:10] 11.144 0.117 0.884 50.826 8.116 ...
+  ..- attr(*, "names")= chr [1:10] "balance" "wasser" "euler" "persistence_gap" ...
+ $ metric_weights : Named num [1:10] 0.0976 0.1092 0.106 0.0652 0.2266 ...
+  ..- attr(*, "names")= chr [1:10] "d_balance" "d_wasser" "d_euler" "d_persistence_gap" ...
+ $ balance_weights: Named num [1:4] 0.199 0.225 0.29 0.286
+  ..- attr(*, "names")= chr [1:4] "mrate_5" "elevation" "log_hh" "water_prox"
+ $ nnull          : int 1000
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.899e+06 CRR 3.5e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=380 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:1 Kmeans 8:8 Spectral 8:13 Ward 8:8 
+[  42.2s] catalogue 1 done
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.873e+06 CRR 4.646e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=329 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=131 SR-FULLmix=131 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 8:9 Spectral 8:13 Ward 8:8 
+[  81.4s] catalogue 2 done
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.895e+06 CRR 5.35e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=328 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=132 SR-Spec8=36 
+FULL partition mix: CLARA 8:8 Kmeans 8:10 Spectral 8:14 Ward 8:8 
+[ 120.3s] catalogue 3 done
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.886e+06 CRR 5.962e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=332 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=182 SR-Spec8=36 
+FULL partition mix: CLARA 8:11 Kmeans 12:1 Kmeans 8:10 Spectral 8:14 Ward 8:4 
+[ 159.2s] catalogue 4 done
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.919e+06 CRR 3.676e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=332 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=182 SR-Spec8=36 
+FULL partition mix: CLARA 8:11 Kmeans 12:1 Kmeans 8:8 Spectral 8:13 Ward 8:7 
+[ 198.0s] catalogue 5 done
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.884e+06 CRR 5.853e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=381 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=231 SR-Spec8=36 
+FULL partition mix: CLARA 8:9 Kmeans 12:2 Kmeans 8:8 Spectral 12:1 Spectral 8:13 Ward 8:7 
+[ 236.8s] catalogue 6 done
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.853e+06 CRR 4.286e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=332 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=182 SR-Spec8=36 
+FULL partition mix: CLARA 8:12 Kmeans 8:7 Spectral 12:1 Spectral 8:13 Ward 8:7 
+[ 275.6s] catalogue 7 done
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.862e+06 CRR 3.328e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=328 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=178 SR-Spec8=36 
+FULL partition mix: CLARA 8:9 Kmeans 12:3 Kmeans 8:9 Spectral 8:14 Ward 8:5 
+[ 314.4s] catalogue 8 done
+[ 317.1s] partB crossings written

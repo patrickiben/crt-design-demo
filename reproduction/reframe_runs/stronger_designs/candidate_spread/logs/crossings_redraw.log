@@ -1,0 +1,13 @@
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+[   3.1s] setup done; 11 designs in run.R pool list
+[  42.2s] catalog 1 of 8 (seed 20260610) done
+[  80.1s] catalog 2 of 8 (seed 101) done
+[ 118.3s] catalog 3 of 8 (seed 202) done
+[ 156.4s] catalog 4 of 8 (seed 303) done
+[ 194.4s] catalog 5 of 8 (seed 404) done
+[ 232.9s] catalog 6 of 8 (seed 505) done
+[ 271.2s] catalog 7 of 8 (seed 606) done
+[ 309.9s] catalog 8 of 8 (seed 707) done
+[ 312.7s] written: 696000 rows

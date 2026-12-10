@@ -1,0 +1,16 @@
+{
+  "rows": 696000,
+  "series": 216,
+  "status": {
+    "INSPECT: 0 forward, 0 backward switches": 17,
+    "INSPECT: 0 forward, 1 backward switches": 1,
+    "one switch": 198
+  },
+  "range_by_structure": {
+    "independent": [0.298769498210442, 0.967869016853454, 66],
+    "shared10": [0.327759023819469, 0.902543147002092, 66],
+    "shared50": [0.385021021298888, 0.969860217242463, 66]
+  },
+  "range_all": [0.298769498210442, 0.969860217242463],
+  "published_range": [0.354367555007015, 0.567902350201105]
+}

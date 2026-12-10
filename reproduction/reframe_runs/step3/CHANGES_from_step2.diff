@@ -1,0 +1,20 @@
+141a142,148
+> if (CELLS == "c0") grid <- grid[grid$est %in% c("naive","corezone") & grid$c == 0 & abs(grid$tau - TAU[3]) < 1e-12, ]   # STEP 3 (2026-12-02): run A, no contamination
+> # STEP 3, run B (2026-12-02): the panel. Each admissible partition becomes its own pool, uniform over its allocations. The pools are
+> # added only here, after the deposited grid has taken its seeds, so no deposited cell changes; the panel cells get new seeds.
+> if (CELLS == "panel") { for (p in sort(unique(part))) pools[[paste0("P-", gsub(" ", "-", p))]] <- which(part == p)
+>   grid <- expand.grid(pool=paste0("P-", gsub(" ", "-", sort(unique(part)))), est=c("naive","corezone"), delta=c(0, log(0.5)), c=c(0, 0.35), tau=TAU[3], stringsAsFactors=FALSE)
+>   grid$seed <- 990000 + seq_len(nrow(grid))
+>   stopifnot(identical(pools[["P-Spectral-8"]], pools[["SR-Spec8"]])) }
+149c156
+< write.csv(cbind(out, seed=grid$seed, varstruct=VS, range_km=RANGE_KM, nrep=NREP), file.path(OUT, sprintf("step2_cluster_%s_%s_range%s_nrep%d.csv", VS, CELLS, if (VS == "spatial") RANGE_KM else "none", NREP)), row.names=FALSE)   # STEP 1: own file name
+---
+> write.csv(cbind(out, seed=grid$seed, varstruct=VS, range_km=RANGE_KM, nrep=NREP), file.path(OUT, sprintf("step3_cluster_%s_%s_range%s_nrep%d.csv", VS, CELLS, if (VS == "spatial") RANGE_KM else "none", NREP)), row.names=FALSE)   # STEP 1: own file name
+152c159
+< write.csv(pool_k, file.path(OUT, "step2_pools.csv"), row.names=FALSE)   # STEP 1: own file name
+---
+> write.csv(pool_k, file.path(OUT, sprintf("step3_pools_%s.csv", CELLS)), row.names=FALSE)   # STEP 1: own file name
+154c161
+< cat(sprintf("wrote step2_cluster_%s_%s_range%s_nrep%d.csv after %.0f s\n", VS, CELLS, if (VS == "spatial") RANGE_KM else "none", NREP, as.numeric(difftime(Sys.time(), T0, units="secs"))))
+---
+> cat(sprintf("wrote step3_cluster_%s_%s_range%s_nrep%d.csv after %.0f s\n", VS, CELLS, if (VS == "spatial") RANGE_KM else "none", NREP, as.numeric(difftime(Sys.time(), T0, units="secs"))))

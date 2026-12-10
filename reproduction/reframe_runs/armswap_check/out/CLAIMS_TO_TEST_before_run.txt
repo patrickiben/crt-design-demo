@@ -1,0 +1,11 @@
+Written 2026-12-02 16:42 EST, before any run. Patrick's message (review of Results): Table 1's composite row has higher mean exposure than
+uniform K = 8 (0.204 vs 0.185) but lower bias (0.085 vs 0.107); the claim is that the 0.022 gap is an arm-label artifact.
+Claims to test, as he stated them:
+ 1. Only 20 of the 40 composite allocations appear with their arm-swapped complement.
+ 2. This tilts baseline prevalence toward treatment.
+ 3. Step 4 cells at delta = 0, c = 0.35 show a bias of about -0.021 for the composite pool under all three variance structures.
+ 4. With a fair arm-label coin flip, noise-free ANCOVA bias is 0.1105 for the composite and 0.1046 for uniform K = 8.
+ 5. Cause: the Euler metric scores only the treatment arm, and three bootstrap metrics use six uncoupled resamples.
+Rule: 1 and 4 are exact counts and noise-free values (confirmed if equal to the stated digits); 3 is confirmed if each
+structure's simulated bias lies within two Monte Carlo standard errors of -0.021; 5 is read from the engine code.
+The other selected pools (balance, leakage, two combined, composite without topology) are checked the same way.

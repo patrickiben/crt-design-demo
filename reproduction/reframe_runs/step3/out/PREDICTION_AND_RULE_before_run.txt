@@ -1,0 +1,38 @@
+Step 3: the two small last runs. Written 2026-12-02 14:19 EST, before any run. Approved by Patrick: "Yes, run them".
+Both runs use the cluster script with all between-site variance at the site (ICC 0.05, no sharing), 1,500 replicates, cluster-level two-stage analysis.
+
+RUN A. The 36 cluster cells with no contamination (c = 0): nine pools x naive and boundary-censored x effect 0 and log 0.5.
+Each cell keeps its deposited seed. These fill the calibration table's "not run" cell and the clean power comparison without sharing.
+
+Prediction A
+- Type I error (no effect): 0.045 to 0.085 across the 18 cells, like the deposited runs with no variance (0.045 to 0.081) and the shared-variance runs (0.053 to 0.077).
+- Naive bias with effect log 0.5: 0.012 to 0.030 toward no effect (the fixed part seen in every other structure).
+- Naive power with effect log 0.5: 0.93 to 0.99. Site rows have 0.999 to 1.000 (deposited).
+- Naive RMSE: 0.13 to 0.15, a little above the site rows (0.1245 to 0.132, deposited).
+
+Rule A
+- Type I: if every cell is at or below 0.085, the plan's "does not change" stands. If any cell is above 0.090, the plan must say the cluster-level analysis is anti-conservative without sharing, and by how much.
+- Power: if every pool is at or above 0.95, "almost no power cost without sharing" stands in the clean comparison. If any pool is below 0.90, the claim must say that clustering costs power even with independent sites.
+  Between 0.90 and 0.95: the cost is small but real, and the claim gives the range.
+- RMSE: if every pool is within 0.02 of the site rows, "sites and clusters are about equal without contamination and without sharing". Otherwise the claim gives the gap.
+
+RUN B. The panel: each of the eight partitions as its own pool, uniform over its allocations. 64 new cells:
+eight partitions x naive and boundary-censored x effect 0 and log 0.5 x c = 0 and 0.35. New seeds (990001 onward).
+
+Prediction B (naive bias at c = 0.35, effect log 0.5; from the noise-free calculation, check2/progress_check_output.txt section I)
+- CLARA 8: 0.125   Ward 8: 0.127   Kmeans 8: 0.131   Spectral 8: 0.135
+- Kmeans 12: 0.141   Spectral 12: 0.154
+- Kmeans 16: 0.153   Spectral 16: 0.184
+- Each simulated value within 0.012 of its prediction (Monte Carlo error about 0.004 per cell).
+- Naive power at c = 0.35: about 0.86 to 0.88 at K = 8, higher at K = 12 and 16 (0.90 to 0.95). Naive RMSE between 0.19 and 0.23 for every partition.
+- Built-in check: the Spectral 8 partition is also the deposited pool SR-Spec8 (step 1: naive bias 0.1386, RMSE 0.2031, coverage 0.8847, power 0.8593 at c = 0.35).
+  The two differ only by seed, so they should agree within about three Monte Carlo errors (0.012 on bias, 0.03 on coverage and power).
+
+Rule B
+- "The resolution matters more than the algorithm" stands if the spread of naive bias across the four algorithms at K = 8 (largest minus smallest)
+  is smaller than the gap between the K = 16 mean and the K = 8 mean. Predicted: spread 0.010, gap 0.039.
+- If the spread at K = 8 is larger than that gap, the paper says the algorithm matters on this map and names the best and worst.
+- If the Spectral 8 check fails (beyond the tolerances above), stop and find out why before using any panel number.
+
+Reproduction check first: the step 3 copy, run with the deposited variance split, must reproduce 8 of 8 deposited cells to four decimals. If not, nothing else runs.
+Expected time: about one minute (reproduction), three to four minutes (run A), six minutes (run B). Cap: 25 minutes per run.

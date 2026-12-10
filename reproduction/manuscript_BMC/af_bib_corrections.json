@@ -1,0 +1,82 @@
+{
+  "campello2013density": {
+    "series": [
+      null,
+      "Lecture Notes in Computer Science"
+    ],
+    "volume": [
+      null,
+      "7819"
+    ]
+  },
+  "villani2008optimal": {
+    "year": [
+      "2008",
+      "2009"
+    ],
+    "series": [
+      null,
+      "Grundlehren der mathematischen Wissenschaften"
+    ]
+  },
+  "fasy2021tda": {
+    "author": [
+      "Fasy, Brittany T. and Kim, Jisu and Lecci, Fabrizio and others",
+      "Fasy, Brittany T. and Kim, Jisu and Lecci, Fabrizio and Maria, Clément and Millman, David L. and Rouvreau, Vincent"
+    ],
+    "year": [
+      "2021",
+      "2025"
+    ],
+    "note": [
+      "R package version 1.9.1",
+      "R package version 1.9.4"
+    ],
+    "doi": [
+      null,
+      "10.32614/CRAN.package.TDA"
+    ]
+  },
+  "hwang1981multiple": {
+    "doi": [
+      null,
+      "10.1007/978-3-642-48318-9"
+    ],
+    "series": [
+      null,
+      "Lecture Notes in Economics and Mathematical Systems"
+    ],
+    "volume": [
+      null,
+      "186"
+    ],
+    "title": [
+      "Multiple Attribute Decision Making: Methods and Applications a State-of-the-Art Survey",
+      "Multiple Attribute Decision Making: Methods and Applications: A State-of-the-Art Survey"
+    ]
+  },
+  "wilson1971": {
+    "doi": [
+      null,
+      "10.1068/a030001"
+    ]
+  },
+  "camacho2018cholera": {
+    "author": [
+      "Camacho, Anton and others",
+      "Camacho, Anton and Bouhenia, Malika and Alyusfi, Reema and Alkohlani, Abdulhakeem and Naji, Munna Abdulla Mohammed and de Radiguès, Xavier and Abubakar, Abdinasir M and Almoalmi, Abdulkareem and Seguin, Caroline and Sagrado, Maria Jose and Poncin, Marc and McRae, Melissa and Musoke, Mohammed and Rakesh, Ankur and Porten, Klaudia and Haskew, Christopher and Atkins, Katherine E and Eggo, Rosalind M and Azman, Andrew S and Broekhuijsen, Marije and Saatcioglu, Mehmet Akif and Pezzoli, Lorenzo and Quilici, Marie-Laure and Al-Mesbahy, Abdul Rahman and Zagaria, Nevio and Luquero, Francisco J"
+    ]
+  },
+  "shannon1948mathematical": {
+    "publisher": [
+      "Nokia Bell Labs",
+      "American Telephone and Telegraph Company"
+    ]
+  },
+  "betson2014detection": {
+    "author": [
+      "BETSON, MARTHA and SOUSA-FIGUEIREDO, JOSÉ C. and ATUHAIRE, AARON and ARINAITWE, MOSES and ADRIKO, MOSES and MWESIGWA, GERALD and NABONGE, JUMA and KABATEREINE, NARCIS B. and SUTHERLAND, COLIN J. and STOTHARD, J. RUSSELL",
+      "Betson, Martha and Sousa-Figueiredo, José C. and Atuhaire, Aaron and Arinaitwe, Moses and Adriko, Moses and Mwesigwa, Gerald and Nabonge, Juma and Kabatereine, Narcis B. and Sutherland, Colin J. and Stothard, J. Russell"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+Written 2026-12-02 15:45 EST, before any run. Patrick asked: "rerun the quick noise-free equal-mass and 20-shuffle check using cluster ANCOVA so it matches the primary estimator".
+
+What runs: section M of check2/progress_check.R (noise-free naive bias at c = 0.35, effect log 0.5; equal masses; the examined
+counts shuffled among sites 20 times, set.seed(2)), with a noise-free cluster ANCOVA added beside the two-stage function. The
+ANCOVA copies step 4's estimate3: cluster means of the site logit and of the logit baseline risk, arm, and the stratum term only
+when both arms appear in every stratum. No random numbers are drawn inside either estimator, so the shuffles are the same.
+
+Note added after the first launch: the first launch stopped at its own row check, because the output files store the effect
+as -0.6931 (four decimals); the row filter now uses a tolerance of 1e-3. Nothing else changed.
+
+Checks, in order:
+1. Reproduction. The two-stage and site columns must equal section M of check2/progress_check_output.txt at three decimals.
+   Any difference means the shuffles or the designs differ, and the ANCOVA columns are not reported.
+2. Noise-free ANCOVA against the simulated ANCOVA (step 4, no sharing, naive, c = 0.35, effect log 0.5), for the nine pools and
+   the eight partitions. Prediction: within 0.010 of the simulated bias in every pool (the two-stage version agreed to within 0.007).
+   Rule: a difference above 0.015 in any pool means the noise-free ANCOVA is not a stand-in for the simulation, and the mass check
+   is reported as two-stage only, with the reason.
+3. The mass check. Prediction: the ANCOVA cluster rows fall 0.015 to 0.030 below the two-stage rows in every mass version, and
+   every cluster row stays below the re-chosen two-criterion site row in 20 of 20 shuffles and with equal masses.
+   Rule: if any cluster row reaches the re-chosen two-criterion site row in any shuffle or with equal masses, the plan's
+   statement "the gravity mass does not decide the ladder" is withdrawn and the count is reported.

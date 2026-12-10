@@ -1,0 +1,5 @@
+"design","starts","distinct_starts","fair_orientations","min_assignment_mass","max_assignment_mass","marginal_min","marginal_max","always_same","always_opposite","pair_count","includes_global_arm"
+"raw",40,40,80,0.0125,0.0125,0.5,0.5,2,0,1596,FALSE
+"saturated",40,40,80,0.0125,0.0125,0.5,0.5,0,0,1596,FALSE
+"exposure_only",40,40,80,0.0125,0.0125,0.5,0.5,0,0,1596,FALSE
+"local_search",40,40,80,0.0125,0.0125,0.5,0.5,11,0,1596,FALSE

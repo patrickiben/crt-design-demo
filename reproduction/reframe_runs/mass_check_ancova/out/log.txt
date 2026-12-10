@@ -1,0 +1,9 @@
+start 15:46:45 EST
+Warning message:
+In eval(parse(text = readLines(file)[lines]), e) :
+  NAs introduced by coercion
+Warning message:
+In eval(parse(text = readLines(file)[lines]), e) :
+  NAs introduced by coercion
+exit 0
+end 15:47:03 EST

@@ -1,0 +1,13 @@
+"label","actual_model_n","reference_rate","reference_bias"
+"FULL_independent_null_0_historical",152,0.038,-4e-04
+"SR-K8_independent_null_0_historical",195,0.0488,0.0024
+"SR-cluster_independent_null_0_historical",193,0.0482,0.0027
+"FULL_independent_benefit_0_historical",3556,0.889,-4e-04
+"SR-K8_independent_benefit_0_historical",3479,0.8698,0.0021
+"SR-cluster_independent_benefit_0_historical",3777,0.9442,0.001
+"FULL_independent_benefit_0.35_historical",3303,0.8258,0.0903
+"SR-K8_independent_benefit_0.35_historical",3144,0.786,0.1032
+"SR-cluster_independent_benefit_0.35_historical",3422,0.8555,0.1231
+"FULL_50km_null_0_historical",216,0.054,-0.001
+"SR-K8_50km_null_0_historical",192,0.048,-0.0018
+"SR-cluster_50km_null_0_historical",192,0.048,-0.0043

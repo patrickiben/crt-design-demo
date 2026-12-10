@@ -1,0 +1,59 @@
+--- reframe_runs/crossover_check/summarise.R
++++ reframe_runs/crossover_check/with_balance_only/summarise_with_CR.R
+@@ -1,8 +1,13 @@
+ #!/usr/bin/env Rscript
+-# Paired independent-batch Monte Carlo uncertainty. Run from the containing folder.
++# Paired independent-batch Monte Carlo uncertainty. Run from crossover_check/, the folder above this one:
++#   Rscript --vanilla with_balance_only/summarise_with_CR.R production
++# Variant of crossover_check/summarise.R (Claude (Opus 5.5), 7 December 2026): three site designs (SR, CR, CRR)
++# instead of two, so the simultaneous family has 2,754 contrasts instead of 1,836; it reads and writes in
++# with_balance_only/, and its outputs carry the prefix with_CR_.
+ argv <- commandArgs(trailingOnly=TRUE)
+ mode <- if (length(argv)) match.arg(argv[1],c("benchmark","production")) else "production"
+-input <- paste0(mode,"_batches.csv")
++setwd("with_balance_only")
++input <- paste0(mode,"_batches_with_CR.csv")
+ if (!file.exists(input) && file.exists(paste0(input,".gz"))) input <- paste0(input,".gz")
+ x <- read.csv(input)
+ expected_batches <- length(unique(x$batch))
+@@ -18,8 +23,8 @@
+                mcse_rmse=sd(rows$mse)/(2*rmse*sqrt(B)), mcse_bias=sd(rows$bias)/sqrt(B))
+ }))
+ join <- c("structure","denom","strength","batch")
+-site <- subset(x, design %in% c("SR","CRR"),c(join,"design","mse"))
+-cluster <- subset(x, !design %in% c("SR","CRR"),c(join,"design","mse"))
++site <- subset(x, design %in% c("SR","CR","CRR"),c(join,"design","mse"))
++cluster <- subset(x, !design %in% c("SR","CR","CRR"),c(join,"design","mse"))
+ z <- merge(site,cluster,by=join,suffixes=c("_site","_cluster"))
+ z$diff <- z$mse_site-z$mse_cluster
+ key <- c("structure","denom","design_site","design_cluster","strength")
+@@ -69,7 +74,7 @@
+ point <- order_rows(point,c("structure","denom","design","strength"))
+ means <- order_rows(means,key)
+ bracket <- order_rows(bracket,groups)
+-prefix <- if (mode=="benchmark") "benchmark_" else ""
++prefix <- if (mode=="benchmark") "benchmark_with_CR_" else "with_CR_"
+ put <- function(x,name) write.csv(x,paste0(prefix,name),row.names=FALSE,na="")
+ if (mode=="production") {
+     put(point,"design_performance.csv");put(means,"paired_comparisons.csv")
+@@ -79,7 +84,7 @@
+             B,ncomparisons,tc,tc_sim))
+ print(table(bracket$raw_changes,bracket$simultaneous_changes))
+ if (mode=="production") {
+-    stopifnot(nrow(point)==1122,nrow(means)==1836,nrow(bracket)==108,
++    stopifnot(nrow(point)==1224,nrow(means)==2754,nrow(bracket)==162,
+               all(is.finite(means$mcse_mse_diff)),all(means$mcse_mse_diff>0))
+     if (all(bracket$raw_changes==1) && all(bracket$simultaneous_negative_to_positive_only)) {
+         bracket$root <- as.numeric(bracket$linear_descriptive_root)
+@@ -99,9 +104,9 @@
+                 stopifnot(nrow(row)==1)
+                 sprintf("%.3f--%.3f",row$min_linear_root,row$max_linear_root)
+             }
+-            paste(labels[[nm]],"&",get_range("SR"),"&",get_range("CRR"),strrep(intToUtf8(92),2))
++            paste(labels[[nm]],"&",get_range("SR"),"&",get_range("CR"),"&",get_range("CRR"),strrep(intToUtf8(92),2))
+         },"")
+-        writeLines(lines,"crossover_ranges_table.tex")
++        writeLines(lines,"with_CR_crossover_ranges_table.tex")
+ 
+     }
+ }

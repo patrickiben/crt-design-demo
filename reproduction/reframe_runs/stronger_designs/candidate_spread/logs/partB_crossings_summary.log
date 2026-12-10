@@ -1,0 +1,31 @@
+Published candidate set, for reference only: crossings 0.3544 to 0.5679
+
+Status of the 216 catalog x structure x pool series:
+
+INSPECT: 0 forward, 0 backward switches INSPECT: 0 forward, 1 backward switches 
+                                     17                                       1 
+                             one switch 
+                                    198 
+
+Interpolated crossings by structure, all eight catalogs (one-switch series only):
+  independent n= 66  range 0.2988 to 0.9679
+  shared10    n= 66  range 0.3278 to 0.9025
+  shared50    n= 66  range 0.3850 to 0.9699
+  all         n=198  range 0.2988 to 0.9699
+
+Per catalog, range over the 27 series:
+  catalog 1 (seed        1): 0.3583 to 0.5655; series not one-switch: 0
+  catalog 2 (seed        2): 0.2988 to 0.4376; series not one-switch: 0
+  catalog 3 (seed        3): 0.3502 to 0.5094; series not one-switch: 0
+  catalog 4 (seed        4): 0.3571 to 0.6422; series not one-switch: 0
+  catalog 5 (seed        5): 0.3768 to 0.6236; series not one-switch: 9
+  catalog 6 (seed        6): 0.3738 to 0.9699; series not one-switch: 9
+  catalog 7 (seed        7): 0.3596 to 0.5588; series not one-switch: 0
+  catalog 8 (seed        8): 0.4006 to 0.7483; series not one-switch: 0
+
+At c = 0.35: catalogs where the site's RMSE point estimate is below all nine cluster pools:
+  independent 7 of 8; catalogs failing: 2; largest (site - cluster)/MCSE per catalog: -1.45 11.05 -0.04 -1.11 -3.86 -4.37 -1.65 -6.65
+  shared10    7 of 8; catalogs failing: 2; largest (site - cluster)/MCSE per catalog: -8.90 3.13 -6.08 -6.45 -9.76 -9.54 -7.07 -12.80
+  shared50    8 of 8; catalogs failing: ; largest (site - cluster)/MCSE per catalog: -8.40 -5.06 -7.96 -14.81 -10.93 -20.49 -7.21 -13.94
+
+written: crossings_by_catalog.csv, moderate_by_catalog.csv, crossings_summary.json

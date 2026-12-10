@@ -1,0 +1,36 @@
+{
+  "qualifying_rows": 344,
+  "nulls": 1000,
+  "max_abs_auc_difference": 8.526512829121202e-14,
+  "max_abs_mix_difference": 5.587935447692871e-09,
+  "max_rel_mix_difference": 1.583362246612467e-15,
+  "top40_overlap": 31,
+  "original_winner_rank_after": 2,
+  "alternative_winner_original_rank": 4,
+  "nominated_record": 217,
+  "nominated_values": {
+    "hist_auc": 121.20026882974379,
+    "bare_auc": 112.64460271520423,
+    "hist_mix": 6.381165993895798,
+    "bare_mix": 0.7681400311897555
+  },
+  "original_weights": [0.1025057181218308, 0.1153638549879741, 0.1040188374438184, 0.07925402030866795, 0.2200737453270807, 0.1368338196152038, 0.08336237309591443, 0.05053027681592689, 0.05954140281467685, 0.04851595146890607],
+  "alternative_weights": [0.1021946090262974, 0.1142785140391467, 0.1012995906790716, 0.07761961777352584, 0.2146859797029936, 0.1370476212874203, 0.1032958477372249, 0.04422608032495209, 0.05802353802193842, 0.04732860140742905],
+  "source_null_mix": [530421.21259008569, 2897723.9377909792],
+  "alternative_null_mix": [0.8642053983494273, 0.231364870675103],
+  "frontier_den_min": 1128,
+  "frontier_bound_hits": 0,
+  "frontier_draws": 8064,
+  "mobility_den_min_by_exponent": [20915.84710556654, 5232.9664897805724, 1513.2568663368106, 424.24519747468929, 135.50562487261891],
+  "mobility_bound_hits_by_exponent": [0, 0, 0, 0, 0],
+  "mobility_draws_by_exponent": [8028, 8028, 8028, 8028, 8028],
+  "original_mix": {
+    "8": 37,
+    "12": 3
+  },
+  "alternative_mix": {
+    "8": 34,
+    "12": 6
+  },
+  "signed_unchanged_source": "supporting/PROPOSED_design_selection_MAP.R"
+}

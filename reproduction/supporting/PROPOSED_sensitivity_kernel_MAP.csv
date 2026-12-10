@@ -1,0 +1,37 @@
+"kernel","design","estimator","bias","rmse","cover","power","nrep"
+"gravity d^-2 (as designed)","SR","naive",0.28,0.372,0.191,0.911,1000
+"gravity d^-2 (as designed)","SR","corezone",0.206,0.25,0.275,0.989,1000
+"gravity d^-2 (as designed)","SR","adjusted",0.009,0.157,0.953,0.958,1000
+"gravity d^-2 (as designed)","CR","naive",0.311,0.393,0.161,0.876,1000
+"gravity d^-2 (as designed)","CR","corezone",0.208,0.249,0.255,0.993,1000
+"gravity d^-2 (as designed)","CR","adjusted",-0.005,0.146,0.949,0.979,1000
+"gravity d^-2 (as designed)","CRR","naive",0.195,0.226,0.181,1,1000
+"gravity d^-2 (as designed)","CRR","corezone",0.15,0.178,0.331,1,1000
+"gravity d^-2 (as designed)","CRR","adjusted",-0.005,0.102,0.944,0.999,1000
+"gravity d^-1","SR","naive",0.284,0.36,0.174,0.924,1000
+"gravity d^-1","SR","corezone",0.258,0.301,0.195,0.975,1000
+"gravity d^-1","SR","adjusted",0.145,0.249,0.752,0.886,1000
+"gravity d^-1","CR","naive",0.315,0.381,0.153,0.902,1000
+"gravity d^-1","CR","corezone",0.261,0.295,0.144,0.991,1000
+"gravity d^-1","CR","adjusted",0.139,0.223,0.743,0.916,1000
+"gravity d^-1","CRR","naive",0.223,0.255,0.094,1,1000
+"gravity d^-1","CRR","corezone",0.196,0.227,0.221,1,1000
+"gravity d^-1","CRR","adjusted",0.107,0.174,0.726,0.981,1000
+"gravity d^-3","SR","naive",0.25,0.353,0.199,0.907,1000
+"gravity d^-3","SR","corezone",0.175,0.229,0.384,0.986,1000
+"gravity d^-3","SR","adjusted",-0.074,0.206,0.884,0.981,1000
+"gravity d^-3","CR","naive",0.281,0.376,0.169,0.907,1000
+"gravity d^-3","CR","corezone",0.191,0.244,0.334,0.981,1000
+"gravity d^-3","CR","adjusted",-0.067,0.194,0.894,0.985,1000
+"gravity d^-3","CRR","naive",0.17,0.211,0.278,0.999,1000
+"gravity d^-3","CRR","corezone",0.111,0.146,0.518,1,1000
+"gravity d^-3","CRR","adjusted",-0.05,0.12,0.893,1,1000
+"exponential exp(-d/10 km)","SR","naive",0.281,0.386,0.175,0.907,1000
+"exponential exp(-d/10 km)","SR","corezone",0.207,0.299,0.333,0.943,1000
+"exponential exp(-d/10 km)","SR","adjusted",0.042,0.273,0.729,0.913,1000
+"exponential exp(-d/10 km)","CR","naive",0.297,0.392,0.143,0.905,1000
+"exponential exp(-d/10 km)","CR","corezone",0.219,0.307,0.321,0.932,1000
+"exponential exp(-d/10 km)","CR","adjusted",0.037,0.266,0.704,0.919,1000
+"exponential exp(-d/10 km)","CRR","naive",0.192,0.282,0.235,0.951,1000
+"exponential exp(-d/10 km)","CRR","corezone",0.131,0.213,0.376,1,1000
+"exponential exp(-d/10 km)","CRR","adjusted",0.005,0.267,0.51,0.941,1000

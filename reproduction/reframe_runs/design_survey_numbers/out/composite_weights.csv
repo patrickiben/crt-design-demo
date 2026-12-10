@@ -1,0 +1,11 @@
+"metric","weight"
+"d_balance",0.102505718121831
+"d_wasser",0.115363854987974
+"d_euler",0.104018837443818
+"d_persistence_gap",0.079254020308668
+"d_vfe",0.220073745327081
+"d_density_symmetry",0.136833819615204
+"d_contam_auc",0.0833623730959144
+"d_spatial_mixing",0.0505302768159269
+"d_frontier_auc_exposure",0.0595414028146769
+"d_mobility_auc_leakage",0.0485159514689061

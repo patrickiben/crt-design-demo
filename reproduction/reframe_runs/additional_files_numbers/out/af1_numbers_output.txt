@@ -1,0 +1,112 @@
+== 1. Cached survey points for Uganda: 1474 rows
+rows from 2009 on with coordinates, examined > 0, and a prevalence: 113
+merged points 110; dropped: examined < 30 52, prevalence 0 1, prevalence 1 0; analytic sites 57; sites merged from more than one row 3
+                                                                                                                                                          source records sites examined years              method
+                                                                                                                                                  Brooker (2012)      22    22     1194  2010       Microscopy 22
+                                                                                                                                                 Talisuna (2009)      12    12     1140  2009       Microscopy 12
+ (2021). Deletions of pfhrp2 and pfhrp3 genes were uncommon in rapid diagnostic test-negative Plasmodium falciparum isolates from Uganda. Malaria Journal (2021)       6     3     7032  2012 Microscopy 3; RDT 3
+                                                                                                                                                   Betson (2014)       6     6     1209  2009        Microscopy 6
+                                                                                                                                                Al-Shehri (2016)       5     5      271  2015               RDT 5
+                                                                                                                                                 Proietti (2011)       4     4      420  2009        Microscopy 4
+                                                                                                                                                 Wanzirah (2015)       3     3     1544  2011        Microscopy 3
+                                                                                                                                               Nankabirwa (2013)       1     1      740  2011        Microscopy 1
+                                                                                                                                                 Stothard (2011)       1     1      247  2009        Microscopy 1
+                                                                   ages
+ 3-15, 5-55, 4-16, 5-35, 5-14, 5-15, 5-16, 3-14, 4-14, 3-48, 7-15, 4-45
+                               5-16, 7-15, 7-16, 7-17, 8-16, 6-15, 6-14
+                                                                 0.5-15
+                                                                    0-6
+                                                                   5-10
+                                                                   0-14
+                                                                 0.5-10
+                                                                   6-14
+                                                                  0.5-6
+total: 60 records, 9 sources, 13797 examined
+
+full first citations:
+ - Talisuna, A., . (2009) personal communication. 
+ - Brooker, SJ, Pullan, RL, Gitonga, CW, Ashton, RA, Kolaczinski, JH, Kabatereine, NB and Snow, RW (2012). Plasmodium-Helminth Coinfection and Its Sources of Heterogeneity Across East Africa. The Journal of Infectious Diseases, 0(0):0 
+ - Nankabirwa, J, Wandera, B, Kiwanuka, N, Staedke, SG, Kamya, MR and Brooker, SJ (2013). Asymptomatic Plasmodium infection and cognition among primary schoolchildren in a high malaria transmission setting in Uganda. The American journal of tropical medicine and hygiene, 88(6):1102-8 
+ - Proietti, C, Pettinato, DD, Kanoi, BN, Ntege, E, Crisanti, A, Riley, EM, Egwang, TG, Drakeley, C and Bousema, T (2011). Continuing intense malaria transmission in northern Uganda. The American journal of tropical medicine and hygiene, 84(5):830-7 
+ - Stothard, JR, Sousa-Figueiredo, JC, Betson, M, Seto, EY and Kabatereine, NB (2011). Investigating the spatial micro-epidemiology of diseases within a point-prevalence sample: a field applicable method for rapid mapping of households using low-cost GPS-dataloggers. Transactions of the Royal Society of Tropical Medicine and Hygiene, 105(9):500-6 
+ - Wanzirah, H, Tusting, LS, Arinaitwe, E, Katureebe, A, Maxwell, K, Rek, J, Bottomley, C, Staedke, SG, Kamya, M, Dorsey, G and Lindsay, SW (2015). Mind the gap: house structure and the risk of malaria in Uganda. PloS One, 10(1):e0117396 
+ - Betson, M, Sousa-Figueiredo, JC, Atuhaire, A, Arinaitwe, M, Adriko, M, Mwesigwa, G, Nabonge, J, Kabatereine, NB, Sutherland, CJ and Stothard, JR (2014). Detection of persistent Plasmodium spp. infections in Ugandan children after artemether-lumefantrine treatment. Parasitology, 141(14):1880-90 
+ - Al-Shehri, H, Stanton, M.C, LaCourse, J.E, Atuhaire, A, Arinaitwe, M, Wamboko, A, Adriko, M, Kabatereine, N.B and Stothard, J.R (2016). An extensive burden of giardiasis associated with intestinal schistosomiasis and anaemia in school children on the shoreline of Lake Albert, Uganda . Transactions of the Royal Society of Tropical Medicine and Hygiene, 110( ):597 - 603 
+ - (2021). Deletions of pfhrp2 and pfhrp3 genes were uncommon in rapid diagnostic test-negative Plasmodium falciparum isolates from Uganda. Malaria Journal, 20(1) 
+
+== 2. Arm-label tilt by pool (c = 0.35, no effect)
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+       pool    unit allocations with_complement    tilt noisefree_null sim_none sim_k10 sim_k50
+         SR    site        6000               0  0.0031         0.0037   0.0063  0.0037  0.0081
+         CR    site        1500               0  0.0012         0.0012   0.0013 -0.0127  0.0004
+        CRR    site          40               0 -0.0162        -0.0127  -0.0168 -0.0194 -0.0124
+ SR-cluster cluster         331             144 -0.0134         0.0000   0.0047 -0.0016 -0.0037
+ CR-cluster cluster          40              26 -0.0222        -0.0003  -0.0009  0.0027  0.0114
+ CC-cluster cluster          40              16 -0.0078         0.0047   0.0104  0.0067  0.0003
+       TRIM cluster          40              16 -0.0145        -0.0034  -0.0063 -0.0089 -0.0056
+       CORE cluster          40              10  0.0411        -0.0121  -0.0159 -0.0102 -0.0113
+       FULL cluster          40              20  0.1319        -0.0210  -0.0211 -0.0208 -0.0222
+      SR-K8 cluster         132             132 -0.0000         0.0000  -0.0032  0.0018 -0.0022
+ SR-FULLmix cluster         181             138 -0.0010         0.0003   0.0007  0.0036  0.0067
+   SR-Spec8 cluster          36              36 -0.0000        -0.0000   0.0064 -0.0039  0.0102
+
+== 3. Simulated Type I error of the site analyses (c = 0, no effect; least squares, t interval)
+ structure design analysis replicates typeI
+       k10     SR    naive       1000 0.047
+       k10     SR corezone       1000 0.070
+       k10     SR adjusted       1000 0.100
+       k10     CR    naive       1000 0.043
+       k10     CR corezone       1000 0.068
+       k10     CR adjusted       1000 0.091
+       k10    CRR    naive       1000 0.048
+       k10    CRR corezone       1000 0.086
+       k10    CRR adjusted       1000 0.097
+       k50     SR    naive       1000 0.047
+       k50     SR corezone       1000 0.094
+       k50     SR adjusted       1000 0.107
+       k50     CR    naive       1000 0.054
+       k50     CR corezone       1000 0.098
+       k50     CR adjusted       1000 0.119
+       k50    CRR    naive       1000 0.063
+       k50    CRR corezone       1000 0.118
+       k50    CRR adjusted       1000 0.162
+      none     SR    naive       1000 0.054
+      none     SR corezone       1000 0.049
+      none     SR adjusted       1000 0.048
+      none     CR    naive       1000 0.037
+      none     CR corezone       1000 0.040
+      none     CR adjusted       1000 0.044
+      none    CRR    naive       1000 0.062
+      none    CRR corezone       1000 0.053
+      none    CRR adjusted       1000 0.049
+
+== 4. Sites merged from more than one record
+ site_name latitude longitude month_start year_start month_end lower_age upper_age examined positive     method
+    Kahihi  -0.2833   30.6000           5       2012         6       0.5        15     1077      419 Microscopy
+    Kahihi  -0.2833   30.6000           5       2012         6       0.5        15     1077      399        RDT
+ Nagongera   0.7758   34.0147           1       2012         2       0.5        15     1400      885 Microscopy
+ Nagongera   0.7758   34.0147           1       2012         2       0.5        15     1400      828        RDT
+  Walukuba   1.8417   31.3788           3       2012         4       0.5        15     1039      189 Microscopy
+  Walukuba   1.8417   31.3788           3       2012         4       0.5        15     1039      170        RDT
+records that repeat another record's site, dates, ages, and examined count with another test: 3 (examined 3516)
+examined per site, summed over records (as used): 34 to 2800, median 86, total 13797
+examined per site, each survey counted once: 34 to 1400, median 86, total 10281; in records with upper age 15 or less: 9283
+records with upper age 15 or less, as used: 47 of 60 records, 12799 examined
+
+== 5. Simulated minus noise-free bias with no effect, c = 0.35, by pool and variance structure
+       pool  d_none   d_k10   d_k50 z_none z_k10 z_k50 mcse_max
+         SR  0.0026  0.0000  0.0044   0.55  0.01  0.90   0.0050
+         CR  0.0001 -0.0139 -0.0008   0.02 -3.19 -0.18   0.0044
+        CRR -0.0041 -0.0067  0.0003  -0.98 -1.64  0.06   0.0044
+ SR-cluster  0.0047 -0.0016 -0.0037   1.21 -0.37 -0.80   0.0046
+ CR-cluster -0.0006  0.0030  0.0117  -0.14  0.65  2.37   0.0049
+ CC-cluster  0.0057  0.0020 -0.0044   1.43  0.42 -0.87   0.0051
+       TRIM -0.0029 -0.0055 -0.0022  -0.74 -1.27 -0.44   0.0050
+       CORE -0.0038  0.0019  0.0008  -1.05  0.48  0.19   0.0045
+       FULL -0.0001  0.0002 -0.0012  -0.02  0.05 -0.23   0.0050
+      SR-K8 -0.0032  0.0018 -0.0022  -0.80  0.37 -0.42   0.0053
+ SR-FULLmix  0.0004  0.0033  0.0064   0.10  0.69  1.22   0.0053
+   SR-Spec8  0.0064 -0.0039  0.0102   1.53 -0.81  2.00   0.0051
+largest |difference| 0.0139 (CR, k10), 3.19 Monte Carlo standard errors; cells beyond 2 SE: 3 of 36; beyond 3 SE: 1
+
+== 6. LaTeX rows written to additional_files_numbers/out/af1_table_1_1.tex, af1_table_1_2.tex, and af1_table_1_3.tex

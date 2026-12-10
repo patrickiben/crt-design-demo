@@ -1,0 +1,52 @@
+18a19,21
+> # STEP 4 (2026-12-02): adds (4) cluster ANCOVA beside (3), with nothing else changed: the site empirical logits and the
+> # logit baseline risk are averaged by cluster, and the cluster means are regressed on arm, stratum and baseline risk,
+> # t interval on the residual df (clusters - 4). It uses no random numbers, so every earlier column must reproduce exactly.
+81a85,86
+> # STEP 4: every cluster lies inside one stratum in every allocation, so a cluster has one stratum label
+> stopifnot(all(vapply(seq_len(ncol(CL)), function(j) all(tapply(v$strat, CL[, j], function(x) length(unique(x))) == 1), logical(1))))
+97c102
+<   res <- rep(NA_real_, 12)
+---
+>   res <- rep(NA_real_, 16)   # STEP 4: 13 to 16 hold cluster ANCOVA
+117c122,130
+<         e <- unname(diff(rev(tt$estimate))); res[9:12] <- c(e, tt$conf.int[1], tt$conf.int[2], tt$p.value) } } }
+---
+>         e <- unname(diff(rev(tt$estimate))); res[9:12] <- c(e, tt$conf.int[1], tt$conf.int[2], tt$p.value) } }
+>     # STEP 4: cluster ANCOVA on the same sites (after censoring for core-zone); stratum only under the same rule as above
+>     elc <- tapply(df$el, df$cl, mean); p0c <- tapply(df$p0, df$cl, mean); arc <- tapply(df$arm, df$cl, function(x) x[1])
+>     stc <- tapply(as.integer(df$strat), df$cl, function(x) x[1]); ok <- !is.na(elc)
+>     cd <- data.frame(el = elc[ok], arm = arc[ok], p0 = p0c[ok], strat = factor(stc[ok]))
+>     if (sum(cd$arm == 1) >= 2 && sum(cd$arm == 0) >= 2) {
+>       fa <- tryCatch(lm(reformulate(c("arm", if (both && nlevels(cd$strat) >= 2) "strat", "p0"), response = "el"), data = cd), error = function(e) NULL)
+>       if (!is.null(fa) && df.residual(fa) >= 1 && !is.na(coef(fa)["arm"])) { ca <- summary(fa)$coefficients; ci <- confint(fa, "arm")
+>         res[13:16] <- c(ca["arm", 1], ci[1], ci[2], ca["arm", 4]) } } }
+120c133
+<   set.seed(seed); M <- matrix(NA_real_, nrep, 12)
+---
+>   set.seed(seed); M <- matrix(NA_real_, nrep, 16)   # STEP 4
+125c138
+<     M[r, ] <- tryCatch(estimate3(sim$y, a, cl, keep, expo), error=function(e) rep(NA_real_, 12)) }
+---
+>     M[r, ] <- tryCatch(estimate3(sim$y, a, cl, keep, expo), error=function(e) rep(NA_real_, 16)) }   # STEP 4
+129c142
+<   b <- sm(1:4); g <- sm(5:8); l <- sm(9:12)
+---
+>   b <- sm(1:4); g <- sm(5:8); l <- sm(9:12); an <- sm(13:16)   # STEP 4
+133c146,147
+<     bias_cl=l[1], rmse_cl=l[2], cover_cl=l[3], reject_cl=l[4], n_cl=l[5]) }
+---
+>     bias_cl=l[1], rmse_cl=l[2], cover_cl=l[3], reject_cl=l[4], n_cl=l[5],
+>     bias_anc=an[1], rmse_anc=an[2], cover_anc=an[3], reject_anc=an[4], n_anc=an[5]) }   # STEP 4
+156c170
+< write.csv(cbind(out, seed=grid$seed, varstruct=VS, range_km=RANGE_KM, nrep=NREP), file.path(OUT, sprintf("step3_cluster_%s_%s_range%s_nrep%d.csv", VS, CELLS, if (VS == "spatial") RANGE_KM else "none", NREP)), row.names=FALSE)   # STEP 1: own file name
+---
+> write.csv(cbind(out, seed=grid$seed, varstruct=VS, range_km=RANGE_KM, nrep=NREP), file.path(OUT, sprintf("step4_cluster_%s_%s_range%s_nrep%d.csv", VS, CELLS, if (VS == "spatial") RANGE_KM else "none", NREP)), row.names=FALSE)   # STEP 1: own file name
+159c173
+< write.csv(pool_k, file.path(OUT, sprintf("step3_pools_%s.csv", CELLS)), row.names=FALSE)   # STEP 1: own file name
+---
+> write.csv(pool_k, file.path(OUT, sprintf("step4_pools_%s.csv", CELLS)), row.names=FALSE)   # STEP 1: own file name
+161c175
+< cat(sprintf("wrote step3_cluster_%s_%s_range%s_nrep%d.csv after %.0f s\n", VS, CELLS, if (VS == "spatial") RANGE_KM else "none", NREP, as.numeric(difftime(Sys.time(), T0, units="secs"))))
+---
+> cat(sprintf("wrote step4_cluster_%s_%s_range%s_nrep%d.csv after %.0f s\n", VS, CELLS, if (VS == "spatial") RANGE_KM else "none", NREP, as.numeric(difftime(Sys.time(), T0, units="secs"))))

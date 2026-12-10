@@ -1,0 +1,70 @@
+== Table 4.1: malaria site designs, c = 0.35, sigma = 0, binomial analysis
+wrote additional_files_numbers/out/af4_table_4_1.tex (14 rows)
+wrote additional_files_numbers/out/af4_table_4_2.tex (5 rows)
+wrote additional_files_numbers/out/af4_table_4_3.tex (28 rows)
+Table 4.3 text: at c = 0, coverage 0.935 to 0.955, rejection 0.033 to 0.065 over the six pools and three analyses
+  c = 0.20 unadjusted: composite 0.0575 (0.052 simulated); uniform 0.060 (0.062); lowest corrected: CC-cluster 0.052
+  c = 0.35 unadjusted: composite 0.099 (0.089 simulated); uniform 0.104 (0.107); lowest corrected: CC-cluster 0.093
+  c = 0.50 unadjusted: composite 0.146 (0.132 simulated); uniform 0.154 (0.159); lowest corrected: CC-cluster 0.137
+  core-zone n (allocations estimable) per pool: SR-cluster 325, CR-cluster 34, CC-cluster 36, TRIM 34, CORE 40, FULL 40
+wrote additional_files_numbers/out/af4_table_4_4.tex (9 rows)
+Table 4.4 text: replicates per cell 1500 to 1500 (GLMM 1500 to 1500); ICC > 0: binomial coverage 0.274 to 0.564, GLMM coverage 0.745 to 0.857
+wrote additional_files_numbers/out/af4_table_4_5.tex (15 rows)
+Table 4.5 text: SR unadjusted bias over the three wrong kernels: simulated 0.250 to 0.284, tilt removed 0.2495 to 0.285
+Table 4.5 text: CR unadjusted bias over the three wrong kernels: simulated 0.281 to 0.315, tilt removed 0.266 to 0.304
+Table 4.5 text: CRR unadjusted bias over the three wrong kernels: simulated 0.170 to 0.223, tilt removed 0.180 to 0.243
+  adjusted coverage: d^-1 0.726 to 0.752, d^-3 0.884 to 0.894, exponential 0.510 to 0.729, assumed 0.944 to 0.953
+wrote additional_files_numbers/out/af4_table_4_6a.tex (3 rows)
+wrote additional_files_numbers/out/af4_table_4_6b.tex (4 rows)
+wrote additional_files_numbers/out/af4_table_4_7.tex (8 rows)
+Table 4.7 text: CRR most exposed excluded, tilt removed, by seed: 20260610 0.135, 101 0.144, 202 0.137, 303 0.138, 404 0.144, 505 0.143, 606 0.143, 707 0.146
+wrote additional_files_numbers/out/af4_table_4_8.tex (14 rows)
+wrote additional_files_numbers/out/af4_table_4_9.tex (17 rows)
+wrote additional_files_numbers/out/af4_table_4_8b.tex (3 rows)
+wrote additional_files_numbers/out/af4_table_4_9b.tex (4 rows)
+Yemen c = 0: coverage 0.938 to 0.959, rejection with no effect 0.041 to 0.059, unadjusted and core-zone bias $-$0.005 to 0.004
+Louisiana c = 0: coverage 0.946 to 0.958, rejection with no effect 0.041 to 0.055, unadjusted and core-zone bias $-$0.024 to 0.006
+Louisiana diagnostics (net-flux imbalance, total flux, covariate imbalance):
+   design mean_net_flux_imbalance mean_total_cross_arm_flux mean_covariate_imbalance
+1      SR              1038673.91                   6334213               0.36814371
+2      CR               908133.30                   6755289               0.14668036
+3 CRR_sym               700057.18                   4076637               0.08543963
+4 CRR_dir                39460.06                   6985605               0.05802819
+  design mean_total_cross_arm_flux mean_covariate_imbalance
+1     CC                   2945868                0.7034345
+Yemen diagnostics:
+  design mean_mobility_leakage mean_covariate_imbalance
+1     SR          172711537767                0.7447734
+2     CR          178870827230                0.2909580
+3    CRR           25150171921                0.1728413
+  design mean_mobility_leakage mean_covariate_imbalance
+1     CC           16466768807                 1.573171
+Yemen: largest |noise-free - simulated| 0.009; corrected unadjusted bias: SR 0.2975, CR 0.314, CRR 0.257, CC 0.2675
+Louisiana: largest |noise-free - simulated| 0.018; corrected unadjusted bias: SR 0.297, CR 0.300, CRR_sym 0.285, CRR_dir 0.303, CC 0.261
+wrote additional_files_numbers/out/af4_table_4_10.tex (5 rows)
+Table 4.10 text: over the 22 versions, SR 0.272 to 0.282, CRR 0.237 to 0.253, fair-coin cluster rows 0.080 to 0.134; smallest gap CRR minus largest fair-coin cluster row 0.115 (shuffle_9)
+  two-stage minus ANCOVA (as drawn), all rows: 0.008 to 0.040
+
+Tilt run: rows 204; largest |noise-free - simulated| (unadjusted, core-zone) 0.020, at c <= 0.5 0.018; adjusted under the assumed kernel, largest |noise-free bias| 8.7e-16
+  subtraction minus fair coin: unadjusted and core-zone 0.005, all rows 0.008
+  site pools, unadjusted at c = 0.35, noise-free bias with no effect: malaria main SR 0.003; malaria main CR 0.0015; malaria main CRR $-$0.022; malaria main CC 0.023; Yemen SR 0.0035; Yemen CR 0.002; Yemen CRR $-$0.001; Yemen CC 0.0005; Louisiana SR $-$0.001; Louisiana CR $-$0.002; Louisiana CRR_sym $-$0.013; Louisiana CRR_dir $-$0.010; Louisiana CC $-$0.015
+  exponential kernel, adjusted, balance and low exposure: noise-free bias with no effect $-$0.094
+
+Monte Carlo standard errors (SD from the rounded RMSE and bias)
+  Table 4.1, malaria site designs (n = 1000): largest MCSE of bias, unadjusted and most exposed excluded 0.0074, adjusted 0.0047; largest MCSE of coverage 0.0158
+  Table 4.3, cluster pools (n = 1500): largest MCSE of bias, unadjusted and most exposed excluded 0.0031, adjusted 0.0026; largest MCSE of coverage 0.0129
+  Table 4.5, kernels (n = 1000): largest MCSE of bias, unadjusted and most exposed excluded 0.0084, adjusted 0.0085; largest MCSE of coverage 0.0158
+  Table 4.6a, censoring (n = 1000): largest MCSE of bias, unadjusted and most exposed excluded 0.0049, adjusted none; largest MCSE of coverage 0.0158
+  Table 4.6b, pool size (n = 1000): largest MCSE of bias, unadjusted and most exposed excluded 0.0047, adjusted 0.0033; largest MCSE of coverage 0.0155
+  Table 4.7, seeds (n = 1000): largest MCSE of bias, unadjusted and most exposed excluded 0.0077, adjusted 0.0052; largest MCSE of coverage 0.0158
+  Table 4.8, Yemen (n = 1000): largest MCSE of bias, unadjusted and most exposed excluded 0.0070, adjusted 0.0539; largest MCSE of coverage 0.0158
+  Table 4.9, Louisiana (n = 2500): largest MCSE of bias, unadjusted and most exposed excluded 0.0067, adjusted 0.0342; largest MCSE of coverage 0.0097
+Differences quoted in the text (tilt removed; MCSE of the simulated difference, which the tilt removal does not change):
+  malaria, unadjusted, low exposure only minus balance and low exposure: 0.175 against 0.186, difference -0.011, MCSE 0.0048, 2.3 MCSEs
+  Yemen, unadjusted, balance and low exposure minus simple randomization: 0.257 against 0.2975, difference -0.0405, MCSE 0.0051, 7.9 MCSEs
+  Louisiana, unadjusted, balance and low total flux minus simple randomization: 0.285 against 0.297, difference -0.012, MCSE 0.0061, 1.9 MCSEs
+  Louisiana, unadjusted, low net flux minus low total flux: 0.303 against 0.285, difference 0.0175, MCSE 0.0057, 3.0 MCSEs
+  Louisiana, most exposed excluded, low net flux minus low total flux: 0.256 against 0.243, difference 0.013, MCSE 0.0079, 1.6 MCSEs
+  clusters c = 0.35, unadjusted, composite minus uniform: 0.099 against 0.104, difference -0.005, MCSE 0.0030, 1.6 MCSEs
+  clusters c = 0.35, unadjusted, leakage only minus composite: 0.093 against 0.099, difference -0.0055, MCSE 0.0027, 2.0 MCSEs
+  exponential kernel, unadjusted, balance minus simple randomization: 0.286 against 0.285, difference 0.001, MCSE 0.0116, 0.1 MCSEs

@@ -1,0 +1,4 @@
+"design","estimator","bias","rmse","cover","typeI","power"
+"CC","adjusted",0,0.091,0.945,0.045,0.998
+"CC","corezone",0.108,0.153,0.523,0.261,1
+"CC","naive",0.198,0.231,0.179,0.414,1

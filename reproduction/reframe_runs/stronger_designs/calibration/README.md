@@ -1,0 +1,22 @@
+# Inference for the optimized site allocation pool
+
+This analysis checks ordinary site-level inference for the 40 optimized allocations and their 40 equally likely arm reversals in the original design catalog. No allocation is reoptimized. The outcome generator uses the original archived baselines and inverse-square gravity weights on 57 survey coordinates. Binomial outcomes count the paired assays once (10,281 examinations). Under each covariance model, 100,000 independent trials per condition draw an allocation, a latent Gaussian field, and infection counts. The latent intraclass correlation is 0.05. The two spatial settings give half the variance to an exponential correlation at 10 or 50 km. The primary simulated treatment contrast is the common conditional site log odds ratio.
+
+Run from any directory, substituting the path to this script and a destination for its outputs.
+
+    Rscript --vanilla run.R production OUTPUT_DIRECTORY
+
+Use the original layout of the extracted reviewer archives so the script can locate its dependencies. It reads the saved 80-orientation assignment law in `../grid/site_allocations.csv`, the geographic preparation in `../../step2/icc_site_step2.R`, and the package's `cache/map_pr_uganda.rds`. No network access or additional R packages are required. The benchmark command replaces `production` with `benchmark` and runs two smaller cells in a separate output directory.
+
+| Output | Contents |
+|---|---|
+| `geometry.csv` | For the original balance-and-low-exposure pool and its optimized replacement, the design-averaged saturated exposure and the probability of same-arm assignment among unordered site pairs within each listed distance. The infinite-distance row covers all 1,596 pairs. |
+| `latent_variance.csv` | The ratio of the mean true variance of the arm coefficient to the mean expected ordinary variance estimate, averaged over the exact 80-orientation law for each sharp-null latent field. This calculation excludes binomial observation noise. |
+| `rates.csv` | The independent seed, trial count, event counts, rates, and Monte Carlo standard errors for each of nine cells. Two-sided ordinary rejection uses 0.05, and interval coverage is assessed against the generating conditional treatment coefficient. The sharp-null randomization test uses all 80 orientations. The bias and RMSE columns describe the fitted point estimate for the same trials. |
+| `table.tex` | Supplementary table rows with the variance ratios, sharp-null ordinary and exact rejection, contaminated-zero ordinary rejection, and coverage with a treatment effect and contamination. Each percentage and count comes from the corresponding unrounded CSV entry. |
+
+For a fixed allocation, the model regresses the empirical site logits on an intercept, arm, latitude stratum, and the baseline logit, with equal site weight. The ordinary variance estimate uses the residual mean square and the usual least-squares covariance factor; the two-sided critical value has 53 degrees of freedom. The analytic latent variance uses the arm-coefficient weight vector and the specified covariance matrix; the expected residual mean square uses the trace of the residual projection times that covariance.
+
+Under the sharp null (zero treatment coefficient and zero contamination), the observed outcomes are fixed under reassignment. The exact test compares the absolute observed arm coefficient with the coefficients for all 80 orientations of that same outcome vector. It includes absolute ties using a relative numerical tolerance of 1e-12 with a unit floor. A two-sided p-value of 0.05 is attainable: two complementary orientations give the same absolute statistic, so the minimum is 2/80 and rejection at 0.05 permits four of the 80 orientations. The implementation checks the boundary on a fixed untied-up-to-complement field, the constant-field all-tie case, the contamination equation, and both the coefficient and standard error against a direct fit. With a zero treatment coefficient and positive contamination, the generated outcomes can change with allocation. Exact sharp-null test cells for that condition are deliberately empty.
+
+The eligible site pairs, optimized assignment space, gravity weights, exposure mechanism and working covariance models fix the scope of this comparison. Searching the site pool changes the point-estimation bias and variance. The underestimation of variance by ordinary regression affects the intervals and tests; the point estimate itself does not use that variance estimate.

@@ -1,0 +1,16 @@
+"method","k","attempts","best_joint_minimum","accepted"
+"AvgLink",8,80,1,FALSE
+"CLARA",8,80,1,FALSE
+"Kmeans",8,68,3,TRUE
+"Spectral",8,12,4,TRUE
+"Ward",8,80,1,FALSE
+"AvgLink",12,80,1,FALSE
+"CLARA",12,80,1,FALSE
+"Kmeans",12,80,1,FALSE
+"Spectral",12,19,2,TRUE
+"Ward",12,80,1,FALSE
+"AvgLink",16,80,1,FALSE
+"CLARA",16,80,1,FALSE
+"Kmeans",16,80,1,FALSE
+"Spectral",16,80,1,FALSE
+"Ward",16,80,1,FALSE

@@ -1,0 +1,4 @@
+subcounty,district,map_nsobya_name,wanzirah_latitude_dms,wanzirah_longitude_dms,nsobya_samples,nsobya_microscopy_positive,nsobya_microscopy_positive_rdt_negative,counts_doi,counts_locator,position_doi,position_locator
+Kihihi,Kanungu,Kahihi,00 45 03.1 S,29 42 03.6 E,1077,419,20,10.1186/s12936-020-03547-4,Table 1 Kanungu,10.1371/journal.pone.0117396,Methods - Study site
+Walukuba,Jinja,Walukuba,00 26 33.2 N,33 13 32.3 E,1039,189,19,10.1186/s12936-020-03547-4,Table 1 Jinja,10.1371/journal.pone.0117396,Methods - Study site
+Nagongera,Tororo,Nagongera,00 46 10.6 N,34 01 34.1 E,1400,885,57,10.1186/s12936-020-03547-4,Table 1 Tororo,10.1371/journal.pone.0117396,Methods - Study site

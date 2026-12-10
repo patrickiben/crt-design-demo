@@ -1,0 +1,10 @@
+Population Balance & Squared arm-mean differences in raw units, elevation in meters & Elevation supplied 97.9\% to 99.9998\% of its square (median 99.88\%)\\
+Water proximity (used by four metrics) & One minus the rank of elevation, scaled to $[0,1]$ & Spearman correlation with elevation $-$1.000; it marks low-lying sites, not water\\
+Euler Characteristic & Connected pieces of the treated arm's cells only ($b_0$) & Differed from the arm-swapped complement in 124 of 144 allocations at $K=8$, by up to 2 pieces\\
+Variational Free Energy & BIC of the residuals on the cluster factor; the arm is not in the model & One value per partition (8 values in 344 rows): it ranks partitions, not allocations, with the largest weight, 0.220\\
+Contamination AUC, Spatial Mixing, Mobility Network Leakage & Mean over two-arm resamples among six cluster draws per allocation & Each differed from the complement in 144 of 144 allocations at $K=8$\\
+Spatial Mixing & A ratio whose denominator can be near zero (floor $10^{-6}$) & Null mean $5.30\times10^{5}$, standard deviation $2.90\times10^{6}$; median of the candidates 2.36; 7.6\% of them above 100\\
+Frontier Risk & Buffers up to 5~km, below the median nearest-neighbor distance (5.89~km) & Zero for 297 of the 331 candidates\\
+Weighting & A bootstrap rank-stability factor & The mean rank of $N$ values is always $(N+1)/2$, so the factor is uniform and drops out\\
+Composite & Not symmetric in the arm labels (the Euler and bootstrap rows above) & 20 of the top 40 had their complement in the pool; mean logit baseline 0.132 higher in the treated arm\\
+Composite & A weighted sum, so gains offset losses & 37 of the top 40 scored below the null mean on at least one metric, by up to 1.359 null standard deviations\\

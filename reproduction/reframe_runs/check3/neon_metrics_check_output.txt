@@ -1,0 +1,31 @@
+candidates after dedup: 331 
+
+== 1. Site geometry (haversine as in the script)
+median nearest-neighbor distance 5.8914 km; sites with a neighbor within 1 km: 7; within 3 km: 16; pairs: 1596; pairs within 1 km: 5; within 3 km: 11
+gravity flux m_i m_j / d^2: top pair 35.32%; top 5 pairs 97.61%; top 10 pairs 99.26%
+sites in the top 5 pairs: 7 ; their examined counts: 248, 247, 491, 2800, 193, 56, 2078 ; distances of the 5 pairs (km): 0.215, 0.332, 1.446, 0.826, 0.531 
+examined: median 86 ; these sites' share of all examined: 0.443 
+
+== 2. Frontier Risk (raw frontier_auc_exposure; buffer radii 0.5 to 5 km)
+exactly zero: 297 of 331; at most 1e-12: 297
+
+== 3. Spatial Mixing (stability_ratio = contamination at 10 km / max(contamination at 2 km, 1e-6))
+spatial_mixing: null mean 530421, null SD 2.89772e+06 (fit residual max 5.2e-08)
+balance: null mean 57.1791, null SD 12.1039 (fit residual max 1.1e-12)
+frontier_auc_exposure: null mean 0.00311255, null SD 0.0130569 (fit residual max 1.4e-15)
+candidates: mean 3.564e+05, SD 2.09e+06, median 2.365, max 2.138e+07, share above 100: 0.076
+
+== 4. Population Balance: share of its squared norm from each covariate
+weights: mrate_5 0.1990; elevation 0.2248; log_hh 0.2899; water_prox 0.2862 | same under another seed: TRUE 
+recomputed balance matches the cache: max abs difference 0
+elevation share of the squared norm: mean 0.9971 median 0.9988 min 0.9794 
+mean share of each covariate: mrate_5 0.0028; elevation 0.9971; log_hh 0.0000; water_prox 0.0000 
+pooled share (sum over candidates): mrate_5 0.0024; elevation 0.9976; log_hh 0.0000; water_prox 0.0000 
+covariate SDs: mrate_5 19.6; elevation 173; log_hh 1; water_prox 0.296 
+
+== 5. Definitions in the script (quoted)
+line 63: wp <- 1 - (rank(gd$elevation)-1)/(n-1)                       # 0..1, higher = closer to water
+line 143: r<-residuals(nm); BIC(lm(r~as.factor(df$cluster_assignment))) },error=function(e) Inf) }
+line 130: tg<-st_union(m[m$arm=="Treatment",]); length(st_cast(tg,"POLYGON")) },error=function(e) NA_real_) }
+line 151: ta<-sum(diff(prof$dk)*(prof$mr[-1]+prof$mr[-length(prof$mr)])/2); data.frame(total_auc_risk=ta,stability_ratio=prof$mr[prof$dk==10]/pmax(prof$mr[prof$dk==2],1e-6)) }
+line 114: B<-250; rv<-matrix(0,B,ncol(D)); for(b in 1:B){idx<-sample(nrow(Dn),replace=TRUE); rk<-apply(Dn[idx,,drop=FALSE],2,function(x) mean(rank(x))); rv[b,]<-rk}

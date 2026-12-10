@@ -1,0 +1,412 @@
+started 2026-12-02 12:55:15 EST
+== icc_site_step2.R range 10 km, 1000 replicates
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+36 cells x 1000 replicates on 12 cores
+cell 6 of 36 done (CRR corezone delta=0.000 c=0.00) at 26 s
+cell 5 of 36 done (CR corezone delta=0.000 c=0.00) at 26 s
+cell 4 of 36 done (SR corezone delta=0.000 c=0.00) at 27 s
+cell 12 of 36 done (CRR naive delta=-0.693 c=0.00) at 27 s
+cell 11 of 36 done (CR naive delta=-0.693 c=0.00) at 27 s
+cell 2 of 36 done (CR naive delta=0.000 c=0.00) at 27 s
+cell 10 of 36 done (SR naive delta=-0.693 c=0.00) at 27 s
+cell 3 of 36 done (CRR naive delta=0.000 c=0.00) at 27 s
+cell 1 of 36 done (SR naive delta=0.000 c=0.00) at 27 s
+cell 9 of 36 done (CRR adjusted delta=0.000 c=0.00) at 51 s
+cell 15 of 36 done (CRR corezone delta=-0.693 c=0.00) at 53 s
+cell 13 of 36 done (SR corezone delta=-0.693 c=0.00) at 53 s
+cell 14 of 36 done (CR corezone delta=-0.693 c=0.00) at 53 s
+cell 20 of 36 done (CR naive delta=0.000 c=0.35) at 54 s
+cell 21 of 36 done (CRR naive delta=0.000 c=0.35) at 54 s
+cell 19 of 36 done (SR naive delta=0.000 c=0.35) at 54 s
+cell 7 of 36 done (SR adjusted delta=0.000 c=0.00) at 55 s
+cell 8 of 36 done (CR adjusted delta=0.000 c=0.00) at 55 s
+cell 18 of 36 done (CRR adjusted delta=-0.693 c=0.00) at 77 s
+cell 22 of 36 done (SR corezone delta=0.000 c=0.35) at 77 s
+cell 23 of 36 done (CR corezone delta=0.000 c=0.35) at 79 s
+cell 24 of 36 done (CRR corezone delta=0.000 c=0.35) at 79 s
+cell 28 of 36 done (SR naive delta=-0.693 c=0.35) at 81 s
+cell 17 of 36 done (CR adjusted delta=-0.693 c=0.00) at 81 s
+cell 16 of 36 done (SR adjusted delta=-0.693 c=0.00) at 81 s
+cell 29 of 36 done (CR naive delta=-0.693 c=0.35) at 82 s
+cell 30 of 36 done (CRR naive delta=-0.693 c=0.35) at 82 s
+cell 27 of 36 done (CRR adjusted delta=0.000 c=0.35) at 102 s
+cell 31 of 36 done (SR corezone delta=-0.693 c=0.35) at 103 s
+cell 32 of 36 done (CR corezone delta=-0.693 c=0.35) at 103 s
+cell 33 of 36 done (CRR corezone delta=-0.693 c=0.35) at 104 s
+cell 25 of 36 done (SR adjusted delta=0.000 c=0.35) at 105 s
+cell 26 of 36 done (CR adjusted delta=0.000 c=0.35) at 105 s
+cell 36 of 36 done (CRR adjusted delta=-0.693 c=0.35) at 127 s
+cell 34 of 36 done (SR adjusted delta=-0.693 c=0.35) at 130 s
+cell 35 of 36 done (CR adjusted delta=-0.693 c=0.35) at 131 s
+ design estimator    c  icc    bias   rmse bias_glmm rmse_glmm bias_lm rmse_lm
+     CR  adjusted 0.00 0.05  0.0065 0.5144   -0.0153    0.4132 -0.0120  0.4185
+    CRR  adjusted 0.00 0.05 -0.0148 0.4596   -0.0152    0.3369 -0.0123  0.3367
+     SR  adjusted 0.00 0.05  0.0155 0.5159   -0.0006    0.4173  0.0001  0.4226
+     CR  corezone 0.00 0.05  0.0210 0.2479    0.0059    0.1715  0.0053  0.1727
+    CRR  corezone 0.00 0.05  0.0157 0.2933   -0.0008    0.1833 -0.0008  0.1842
+     SR  corezone 0.00 0.05  0.0157 0.2557   -0.0030    0.1742 -0.0048  0.1735
+     CR     naive 0.00 0.05  0.0068 0.2232   -0.0036    0.1283 -0.0035  0.1298
+    CRR     naive 0.00 0.05  0.0158 0.2284    0.0024    0.1301  0.0028  0.1315
+     SR     naive 0.00 0.05  0.0160 0.2241    0.0012    0.1304  0.0011  0.1324
+     CR  adjusted 0.35 0.05  0.0152 0.4745   -0.0056    0.3900 -0.0087  0.3950
+    CRR  adjusted 0.35 0.05  0.0193 0.4321    0.0125    0.3217  0.0119  0.3237
+     SR  adjusted 0.35 0.05  0.0148 0.5027    0.0040    0.3996  0.0028  0.4032
+     CR  corezone 0.35 0.05  0.2274 0.3322    0.2263    0.2826  0.2295  0.2856
+    CRR  corezone 0.35 0.05  0.1220 0.2948    0.1768    0.2485  0.1847  0.2558
+     SR  corezone 0.35 0.05  0.2238 0.3400    0.2298    0.2899  0.2320  0.2925
+     CR     naive 0.35 0.05  0.2837 0.3951    0.2780    0.3135  0.2783  0.3133
+    CRR     naive 0.35 0.05  0.1750 0.2742    0.2308    0.2673  0.2365  0.2726
+     SR     naive 0.35 0.05  0.2669 0.3875    0.2778    0.3185  0.2800  0.3190
+ cover_binom cover_quasi cover_glmm cover_lm reject_binom_power
+       0.416       0.757      0.871    0.919              0.825
+       0.286       0.577      0.858    0.906              0.912
+       0.424       0.803      0.877    0.921              0.817
+       0.363       0.748      0.899    0.934              0.990
+       0.289       0.628      0.859    0.892              0.975
+       0.403       0.756      0.882    0.918              0.984
+       0.328       0.672      0.931    0.954              0.996
+       0.299       0.661      0.925    0.939              0.997
+       0.311       0.691      0.927    0.935              0.993
+       0.463       0.752      0.840    0.891              0.830
+       0.310       0.558      0.812    0.872              0.904
+       0.429       0.742      0.836    0.883              0.825
+       0.263       0.553      0.592    0.636              0.930
+       0.274       0.612      0.687    0.711              0.969
+       0.285       0.569      0.599    0.651              0.924
+       0.148       0.402      0.382    0.407              0.915
+       0.218       0.552      0.507    0.533              0.977
+       0.197       0.439      0.381    0.429              0.920
+ reject_quasi_power reject_glmm_power reject_lm_power reject_binom_size
+              0.549             0.570           0.489             0.585
+              0.746             0.737           0.668             0.733
+              0.546             0.566           0.493             0.579
+              0.942             0.993           0.986             0.660
+              0.910             0.990           0.984             0.724
+              0.926             0.991           0.985             0.620
+              0.974             1.000           1.000             0.692
+              0.974             0.999           0.998             0.717
+              0.969             1.000           1.000             0.710
+              0.599             0.647           0.572             0.562
+              0.771             0.777           0.706             0.714
+              0.576             0.648           0.573             0.555
+              0.765             0.877           0.834             0.630
+              0.875             0.919           0.881             0.698
+              0.748             0.851           0.808             0.620
+              0.745             0.892           0.871             0.773
+              0.922             0.952           0.930             0.706
+              0.765             0.869           0.845             0.784
+ reject_quasi_size reject_glmm_size reject_lm_size
+             0.231            0.128          0.091
+             0.440            0.154          0.097
+             0.219            0.124          0.100
+             0.278            0.090          0.068
+             0.382            0.120          0.086
+             0.251            0.108          0.070
+             0.320            0.058          0.043
+             0.360            0.067          0.048
+             0.357            0.064          0.047
+             0.263            0.159          0.102
+             0.452            0.198          0.134
+             0.253            0.161          0.114
+             0.266            0.124          0.092
+             0.346            0.134          0.102
+             0.257            0.112          0.090
+             0.431            0.122          0.093
+             0.322            0.098          0.083
+             0.443            0.132          0.113
+wrote step2_site_spatial_spatial_range10_nrep1000.csv after 131 s
+== icc_site_step2.R range 10 km exit 0 after 131 s
+== icc_site_step2.R range 50 km, 1000 replicates
+pools: SR 6000 CR 1500 CRR 40 | mean leakage SR 3.894e+06 CRR 5.323e+05 (deposited 3.89e6 / 5.32e5)
+36 cells x 1000 replicates on 12 cores
+cell 6 of 36 done (CRR corezone delta=0.000 c=0.00) at 28 s
+cell 4 of 36 done (SR corezone delta=0.000 c=0.00) at 28 s
+cell 5 of 36 done (CR corezone delta=0.000 c=0.00) at 28 s
+cell 10 of 36 done (SR naive delta=-0.693 c=0.00) at 28 s
+cell 3 of 36 done (CRR naive delta=0.000 c=0.00) at 28 s
+cell 1 of 36 done (SR naive delta=0.000 c=0.00) at 28 s
+cell 12 of 36 done (CRR naive delta=-0.693 c=0.00) at 29 s
+cell 11 of 36 done (CR naive delta=-0.693 c=0.00) at 29 s
+cell 2 of 36 done (CR naive delta=0.000 c=0.00) at 29 s
+cell 9 of 36 done (CRR adjusted delta=0.000 c=0.00) at 53 s
+cell 14 of 36 done (CR corezone delta=-0.693 c=0.00) at 55 s
+cell 13 of 36 done (SR corezone delta=-0.693 c=0.00) at 56 s
+cell 15 of 36 done (CRR corezone delta=-0.693 c=0.00) at 56 s
+cell 19 of 36 done (SR naive delta=0.000 c=0.35) at 57 s
+cell 20 of 36 done (CR naive delta=0.000 c=0.35) at 57 s
+cell 21 of 36 done (CRR naive delta=0.000 c=0.35) at 57 s
+cell 8 of 36 done (CR adjusted delta=0.000 c=0.00) at 57 s
+cell 7 of 36 done (SR adjusted delta=0.000 c=0.00) at 58 s
+cell 22 of 36 done (SR corezone delta=0.000 c=0.35) at 82 s
+cell 18 of 36 done (CRR adjusted delta=-0.693 c=0.00) at 82 s
+cell 24 of 36 done (CRR corezone delta=0.000 c=0.35) at 84 s
+cell 23 of 36 done (CR corezone delta=0.000 c=0.35) at 84 s
+cell 17 of 36 done (CR adjusted delta=-0.693 c=0.00) at 86 s
+cell 28 of 36 done (SR naive delta=-0.693 c=0.35) at 86 s
+cell 29 of 36 done (CR naive delta=-0.693 c=0.35) at 87 s
+cell 30 of 36 done (CRR naive delta=-0.693 c=0.35) at 87 s
+cell 16 of 36 done (SR adjusted delta=-0.693 c=0.00) at 87 s
+cell 27 of 36 done (CRR adjusted delta=0.000 c=0.35) at 108 s
+cell 31 of 36 done (SR corezone delta=-0.693 c=0.35) at 109 s
+cell 32 of 36 done (CR corezone delta=-0.693 c=0.35) at 110 s
+cell 33 of 36 done (CRR corezone delta=-0.693 c=0.35) at 111 s
+cell 25 of 36 done (SR adjusted delta=0.000 c=0.35) at 111 s
+cell 26 of 36 done (CR adjusted delta=0.000 c=0.35) at 112 s
+cell 36 of 36 done (CRR adjusted delta=-0.693 c=0.35) at 135 s
+cell 34 of 36 done (SR adjusted delta=-0.693 c=0.35) at 137 s
+cell 35 of 36 done (CR adjusted delta=-0.693 c=0.35) at 138 s
+ design estimator    c  icc    bias   rmse bias_glmm rmse_glmm bias_lm rmse_lm
+     CR  adjusted 0.00 0.05  0.0096 0.5358    0.0071    0.4459  0.0094  0.4470
+    CRR  adjusted 0.00 0.05  0.0069 0.4942   -0.0109    0.3886 -0.0112  0.3863
+     SR  adjusted 0.00 0.05  0.0236 0.5579    0.0086    0.4680  0.0097  0.4699
+     CR  corezone 0.00 0.05  0.0083 0.2481   -0.0010    0.1751 -0.0005  0.1759
+    CRR  corezone 0.00 0.05  0.0097 0.2944    0.0058    0.1817  0.0053  0.1803
+     SR  corezone 0.00 0.05  0.0130 0.2600   -0.0123    0.1714 -0.0135  0.1693
+     CR     naive 0.00 0.05  0.0121 0.2238   -0.0014    0.1237 -0.0021  0.1254
+    CRR     naive 0.00 0.05  0.0103 0.2317    0.0003    0.1231  0.0002  0.1233
+     SR     naive 0.00 0.05  0.0134 0.2164    0.0063    0.1226  0.0059  0.1249
+     CR  adjusted 0.35 0.05  0.0187 0.5111    0.0287    0.4279  0.0284  0.4311
+    CRR  adjusted 0.35 0.05  0.0200 0.5008    0.0097    0.3923  0.0107  0.3863
+     SR  adjusted 0.35 0.05 -0.0129 0.5169   -0.0286    0.4339 -0.0297  0.4379
+     CR  corezone 0.35 0.05  0.2153 0.3228    0.2228    0.2835  0.2272  0.2882
+    CRR  corezone 0.35 0.05  0.1123 0.3063    0.1692    0.2509  0.1769  0.2549
+     SR  corezone 0.35 0.05  0.2096 0.3303    0.2327    0.2926  0.2373  0.2964
+     CR     naive 0.35 0.05  0.2869 0.3960    0.2729    0.3090  0.2732  0.3079
+    CRR     naive 0.35 0.05  0.1730 0.2711    0.2239    0.2610  0.2285  0.2654
+     SR     naive 0.35 0.05  0.2833 0.4021    0.2873    0.3256  0.2877  0.3248
+ cover_binom cover_quasi cover_glmm cover_lm reject_binom_power
+       0.410       0.750      0.827    0.878              0.831
+       0.275       0.549      0.776    0.852              0.897
+       0.411       0.762      0.834    0.879              0.793
+       0.366       0.725      0.871    0.904              0.991
+       0.289       0.616      0.832    0.883              0.984
+       0.391       0.725      0.890    0.923              0.986
+       0.313       0.685      0.921    0.942              0.993
+       0.291       0.635      0.933    0.944              0.998
+       0.312       0.671      0.933    0.947              0.998
+       0.448       0.734      0.800    0.850              0.822
+       0.271       0.508      0.730    0.813              0.885
+       0.436       0.748      0.809    0.854              0.833
+       0.261       0.565      0.584    0.621              0.942
+       0.280       0.607      0.678    0.711              0.958
+       0.258       0.587      0.564    0.594              0.931
+       0.158       0.393      0.388    0.427              0.905
+       0.250       0.524      0.490    0.518              0.986
+       0.168       0.418      0.357    0.378              0.909
+ reject_quasi_power reject_glmm_power reject_lm_power reject_binom_size
+              0.570             0.598           0.534             0.607
+              0.746             0.718           0.652             0.738
+              0.531             0.541           0.477             0.596
+              0.941             0.988           0.982             0.639
+              0.926             0.986           0.983             0.721
+              0.925             0.994           0.991             0.611
+              0.970             0.999           0.998             0.673
+              0.976             1.000           1.000             0.708
+              0.985             0.999           0.999             0.688
+              0.605             0.631           0.564             0.590
+              0.771             0.775           0.723             0.725
+              0.616             0.659           0.607             0.571
+              0.798             0.882           0.841             0.630
+              0.866             0.919           0.890             0.705
+              0.801             0.858           0.808             0.648
+              0.742             0.902           0.892             0.780
+              0.923             0.958           0.944             0.722
+              0.738             0.882           0.867             0.778
+ reject_quasi_size reject_glmm_size reject_lm_size
+             0.253            0.160          0.119
+             0.472            0.221          0.162
+             0.224            0.151          0.107
+             0.315            0.127          0.098
+             0.412            0.165          0.118
+             0.263            0.122          0.094
+             0.323            0.072          0.054
+             0.389            0.077          0.063
+             0.321            0.064          0.047
+             0.278            0.201          0.139
+             0.480            0.258          0.166
+             0.242            0.176          0.123
+             0.302            0.135          0.107
+             0.391            0.150          0.102
+             0.280            0.152          0.119
+             0.456            0.114          0.091
+             0.379            0.121          0.095
+             0.417            0.170          0.143
+wrote step2_site_spatial_spatial_range50_nrep1000.csv after 138 s
+== icc_site_step2.R range 50 km exit 0 after 139 s
+== icc_objectives_step2.R range 10 km, 1500 replicates
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+72 cells x 1500 replicates on 12 cores
+cell 11 of 72 done (CR-cluster corezone delta=0.000 c=0.00) at 58 s
+cell 12 of 72 done (CC-cluster corezone delta=0.000 c=0.00) at 60 s
+cell 10 of 72 done (SR-cluster corezone delta=0.000 c=0.00) at 66 s
+cell 5 of 72 done (CORE naive delta=0.000 c=0.00) at 68 s
+cell 4 of 72 done (TRIM naive delta=0.000 c=0.00) at 68 s
+cell 6 of 72 done (FULL naive delta=0.000 c=0.00) at 69 s
+cell 1 of 72 done (SR-cluster naive delta=0.000 c=0.00) at 69 s
+cell 2 of 72 done (CR-cluster naive delta=0.000 c=0.00) at 69 s
+cell 7 of 72 done (SR-K8 naive delta=0.000 c=0.00) at 69 s
+cell 3 of 72 done (CC-cluster naive delta=0.000 c=0.00) at 69 s
+cell 8 of 72 done (SR-FULLmix naive delta=0.000 c=0.00) at 70 s
+cell 9 of 72 done (SR-Spec8 naive delta=0.000 c=0.00) at 70 s
+cell 13 of 72 done (TRIM corezone delta=0.000 c=0.00) at 116 s
+cell 14 of 72 done (CORE corezone delta=0.000 c=0.00) at 129 s
+cell 18 of 72 done (SR-Spec8 corezone delta=0.000 c=0.00) at 134 s
+cell 16 of 72 done (SR-K8 corezone delta=0.000 c=0.00) at 134 s
+cell 17 of 72 done (SR-FULLmix corezone delta=0.000 c=0.00) at 135 s
+cell 15 of 72 done (FULL corezone delta=0.000 c=0.00) at 136 s
+cell 19 of 72 done (SR-cluster naive delta=-0.693 c=0.00) at 140 s
+cell 23 of 72 done (CORE naive delta=-0.693 c=0.00) at 141 s
+cell 22 of 72 done (TRIM naive delta=-0.693 c=0.00) at 141 s
+cell 20 of 72 done (CR-cluster naive delta=-0.693 c=0.00) at 142 s
+cell 24 of 72 done (FULL naive delta=-0.693 c=0.00) at 143 s
+cell 21 of 72 done (CC-cluster naive delta=-0.693 c=0.00) at 143 s
+cell 25 of 72 done (SR-K8 naive delta=-0.693 c=0.00) at 190 s
+cell 29 of 72 done (CR-cluster corezone delta=-0.693 c=0.00) at 196 s
+cell 30 of 72 done (CC-cluster corezone delta=-0.693 c=0.00) at 197 s
+cell 31 of 72 done (TRIM corezone delta=-0.693 c=0.00) at 200 s
+cell 28 of 72 done (SR-cluster corezone delta=-0.693 c=0.00) at 201 s
+cell 26 of 72 done (SR-FULLmix naive delta=-0.693 c=0.00) at 202 s
+cell 27 of 72 done (SR-Spec8 naive delta=-0.693 c=0.00) at 207 s
+cell 36 of 72 done (SR-Spec8 corezone delta=-0.693 c=0.00) at 208 s
+cell 34 of 72 done (SR-K8 corezone delta=-0.693 c=0.00) at 208 s
+cell 35 of 72 done (SR-FULLmix corezone delta=-0.693 c=0.00) at 209 s
+cell 32 of 72 done (CORE corezone delta=-0.693 c=0.00) at 210 s
+cell 33 of 72 done (FULL corezone delta=-0.693 c=0.00) at 211 s
+cell 37 of 72 done (SR-cluster naive delta=0.000 c=0.35) at 256 s
+cell 38 of 72 done (CR-cluster naive delta=0.000 c=0.35) at 263 s
+cell 39 of 72 done (CC-cluster naive delta=0.000 c=0.35) at 264 s
+cell 47 of 72 done (CR-cluster corezone delta=0.000 c=0.35) at 265 s
+cell 40 of 72 done (TRIM naive delta=0.000 c=0.35) at 266 s
+cell 41 of 72 done (CORE naive delta=0.000 c=0.35) at 268 s
+cell 48 of 72 done (CC-cluster corezone delta=0.000 c=0.35) at 268 s
+cell 42 of 72 done (FULL naive delta=0.000 c=0.35) at 269 s
+cell 46 of 72 done (SR-cluster corezone delta=0.000 c=0.35) at 273 s
+cell 43 of 72 done (SR-K8 naive delta=0.000 c=0.35) at 273 s
+cell 45 of 72 done (SR-Spec8 naive delta=0.000 c=0.35) at 274 s
+cell 44 of 72 done (SR-FULLmix naive delta=0.000 c=0.35) at 274 s
+cell 49 of 72 done (TRIM corezone delta=0.000 c=0.35) at 310 s
+cell 52 of 72 done (SR-K8 corezone delta=0.000 c=0.35) at 324 s
+cell 50 of 72 done (CORE corezone delta=0.000 c=0.35) at 325 s
+cell 54 of 72 done (SR-Spec8 corezone delta=0.000 c=0.35) at 326 s
+cell 53 of 72 done (SR-FULLmix corezone delta=0.000 c=0.35) at 326 s
+cell 51 of 72 done (FULL corezone delta=0.000 c=0.35) at 327 s
+cell 55 of 72 done (SR-cluster naive delta=-0.693 c=0.35) at 331 s
+cell 56 of 72 done (CR-cluster naive delta=-0.693 c=0.35) at 333 s
+cell 58 of 72 done (TRIM naive delta=-0.693 c=0.35) at 337 s
+cell 59 of 72 done (CORE naive delta=-0.693 c=0.35) at 337 s
+cell 57 of 72 done (CC-cluster naive delta=-0.693 c=0.35) at 337 s
+cell 60 of 72 done (FULL naive delta=-0.693 c=0.35) at 339 s
+cell 61 of 72 done (SR-K8 naive delta=-0.693 c=0.35) at 373 s
+cell 65 of 72 done (CR-cluster corezone delta=-0.693 c=0.35) at 378 s
+cell 66 of 72 done (CC-cluster corezone delta=-0.693 c=0.35) at 379 s
+cell 67 of 72 done (TRIM corezone delta=-0.693 c=0.35) at 382 s
+cell 64 of 72 done (SR-cluster corezone delta=-0.693 c=0.35) at 383 s
+cell 62 of 72 done (SR-FULLmix naive delta=-0.693 c=0.35) at 386 s
+cell 63 of 72 done (SR-Spec8 naive delta=-0.693 c=0.35) at 387 s
+cell 68 of 72 done (CORE corezone delta=-0.693 c=0.35) at 391 s
+cell 70 of 72 done (SR-K8 corezone delta=-0.693 c=0.35) at 392 s
+cell 71 of 72 done (SR-FULLmix corezone delta=-0.693 c=0.35) at 392 s
+cell 72 of 72 done (SR-Spec8 corezone delta=-0.693 c=0.35) at 393 s
+cell 69 of 72 done (FULL corezone delta=-0.693 c=0.35) at 395 s
+       pool size n_K8 n_K12 n_K16
+ SR-cluster  331  132    99   100
+ CR-cluster   40   26     8     6
+ CC-cluster   40   32     6     2
+       TRIM   40   24    11     5
+       CORE   40   16    20     4
+       FULL   40   37     3     0
+      SR-K8  132  132     0     0
+ SR-FULLmix  181  132    49     0
+   SR-Spec8   36   36     0     0
+wrote step2_cluster_spatial_spatial_range10_nrep1500.csv after 395 s
+== icc_objectives_step2.R range 10 km exit 0 after 396 s
+== icc_objectives_step2.R range 50 km, 1500 replicates
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+72 cells x 1500 replicates on 12 cores
+cell 11 of 72 done (CR-cluster corezone delta=0.000 c=0.00) at 48 s
+cell 12 of 72 done (CC-cluster corezone delta=0.000 c=0.00) at 49 s
+cell 10 of 72 done (SR-cluster corezone delta=0.000 c=0.00) at 56 s
+cell 5 of 72 done (CORE naive delta=0.000 c=0.00) at 58 s
+cell 4 of 72 done (TRIM naive delta=0.000 c=0.00) at 58 s
+cell 9 of 72 done (SR-Spec8 naive delta=0.000 c=0.00) at 58 s
+cell 1 of 72 done (SR-cluster naive delta=0.000 c=0.00) at 58 s
+cell 2 of 72 done (CR-cluster naive delta=0.000 c=0.00) at 58 s
+cell 8 of 72 done (SR-FULLmix naive delta=0.000 c=0.00) at 59 s
+cell 6 of 72 done (FULL naive delta=0.000 c=0.00) at 59 s
+cell 7 of 72 done (SR-K8 naive delta=0.000 c=0.00) at 59 s
+cell 3 of 72 done (CC-cluster naive delta=0.000 c=0.00) at 59 s
+cell 13 of 72 done (TRIM corezone delta=0.000 c=0.00) at 97 s
+cell 14 of 72 done (CORE corezone delta=0.000 c=0.00) at 105 s
+cell 18 of 72 done (SR-Spec8 corezone delta=0.000 c=0.00) at 111 s
+cell 16 of 72 done (SR-K8 corezone delta=0.000 c=0.00) at 113 s
+cell 17 of 72 done (SR-FULLmix corezone delta=0.000 c=0.00) at 113 s
+cell 15 of 72 done (FULL corezone delta=0.000 c=0.00) at 113 s
+cell 19 of 72 done (SR-cluster naive delta=-0.693 c=0.00) at 116 s
+cell 23 of 72 done (CORE naive delta=-0.693 c=0.00) at 117 s
+cell 20 of 72 done (CR-cluster naive delta=-0.693 c=0.00) at 117 s
+cell 22 of 72 done (TRIM naive delta=-0.693 c=0.00) at 117 s
+cell 21 of 72 done (CC-cluster naive delta=-0.693 c=0.00) at 118 s
+cell 24 of 72 done (FULL naive delta=-0.693 c=0.00) at 118 s
+cell 25 of 72 done (SR-K8 naive delta=-0.693 c=0.00) at 156 s
+cell 29 of 72 done (CR-cluster corezone delta=-0.693 c=0.00) at 163 s
+cell 26 of 72 done (SR-FULLmix naive delta=-0.693 c=0.00) at 164 s
+cell 30 of 72 done (CC-cluster corezone delta=-0.693 c=0.00) at 165 s
+cell 31 of 72 done (TRIM corezone delta=-0.693 c=0.00) at 167 s
+cell 28 of 72 done (SR-cluster corezone delta=-0.693 c=0.00) at 170 s
+cell 27 of 72 done (SR-Spec8 naive delta=-0.693 c=0.00) at 172 s
+cell 34 of 72 done (SR-K8 corezone delta=-0.693 c=0.00) at 173 s
+cell 36 of 72 done (SR-Spec8 corezone delta=-0.693 c=0.00) at 174 s
+cell 35 of 72 done (SR-FULLmix corezone delta=-0.693 c=0.00) at 174 s
+cell 32 of 72 done (CORE corezone delta=-0.693 c=0.00) at 175 s
+cell 33 of 72 done (FULL corezone delta=-0.693 c=0.00) at 176 s
+cell 37 of 72 done (SR-cluster naive delta=0.000 c=0.35) at 212 s
+cell 38 of 72 done (CR-cluster naive delta=0.000 c=0.35) at 219 s
+cell 39 of 72 done (CC-cluster naive delta=0.000 c=0.35) at 221 s
+cell 40 of 72 done (TRIM naive delta=0.000 c=0.35) at 222 s
+cell 47 of 72 done (CR-cluster corezone delta=0.000 c=0.35) at 223 s
+cell 41 of 72 done (CORE naive delta=0.000 c=0.35) at 224 s
+cell 48 of 72 done (CC-cluster corezone delta=0.000 c=0.35) at 225 s
+cell 42 of 72 done (FULL naive delta=0.000 c=0.35) at 228 s
+cell 46 of 72 done (SR-cluster corezone delta=0.000 c=0.35) at 229 s
+cell 43 of 72 done (SR-K8 naive delta=0.000 c=0.35) at 230 s
+cell 44 of 72 done (SR-FULLmix naive delta=0.000 c=0.35) at 231 s
+cell 45 of 72 done (SR-Spec8 naive delta=0.000 c=0.35) at 231 s
+cell 49 of 72 done (TRIM corezone delta=0.000 c=0.35) at 259 s
+cell 50 of 72 done (CORE corezone delta=0.000 c=0.35) at 275 s
+cell 52 of 72 done (SR-K8 corezone delta=0.000 c=0.35) at 276 s
+cell 54 of 72 done (SR-Spec8 corezone delta=0.000 c=0.35) at 276 s
+cell 53 of 72 done (SR-FULLmix corezone delta=0.000 c=0.35) at 278 s
+cell 51 of 72 done (FULL corezone delta=0.000 c=0.35) at 279 s
+cell 55 of 72 done (SR-cluster naive delta=-0.693 c=0.35) at 283 s
+cell 56 of 72 done (CR-cluster naive delta=-0.693 c=0.35) at 285 s
+cell 58 of 72 done (TRIM naive delta=-0.693 c=0.35) at 287 s
+cell 57 of 72 done (CC-cluster naive delta=-0.693 c=0.35) at 288 s
+cell 59 of 72 done (CORE naive delta=-0.693 c=0.35) at 288 s
+cell 60 of 72 done (FULL naive delta=-0.693 c=0.35) at 290 s
+cell 61 of 72 done (SR-K8 naive delta=-0.693 c=0.35) at 317 s
+cell 65 of 72 done (CR-cluster corezone delta=-0.693 c=0.35) at 326 s
+cell 66 of 72 done (CC-cluster corezone delta=-0.693 c=0.35) at 328 s
+cell 67 of 72 done (TRIM corezone delta=-0.693 c=0.35) at 331 s
+cell 64 of 72 done (SR-cluster corezone delta=-0.693 c=0.35) at 332 s
+cell 62 of 72 done (SR-FULLmix naive delta=-0.693 c=0.35) at 334 s
+cell 63 of 72 done (SR-Spec8 naive delta=-0.693 c=0.35) at 334 s
+cell 68 of 72 done (CORE corezone delta=-0.693 c=0.35) at 341 s
+cell 70 of 72 done (SR-K8 corezone delta=-0.693 c=0.35) at 341 s
+cell 71 of 72 done (SR-FULLmix corezone delta=-0.693 c=0.35) at 342 s
+cell 72 of 72 done (SR-Spec8 corezone delta=-0.693 c=0.35) at 342 s
+cell 69 of 72 done (FULL corezone delta=-0.693 c=0.35) at 343 s
+       pool size n_K8 n_K12 n_K16
+ SR-cluster  331  132    99   100
+ CR-cluster   40   26     8     6
+ CC-cluster   40   32     6     2
+       TRIM   40   24    11     5
+       CORE   40   16    20     4
+       FULL   40   37     3     0
+      SR-K8  132  132     0     0
+ SR-FULLmix  181  132    49     0
+   SR-Spec8   36   36     0     0
+wrote step2_cluster_spatial_spatial_range50_nrep1500.csv after 343 s
+== icc_objectives_step2.R range 50 km exit 0 after 344 s
+ended 2026-12-02 13:12:06 EST

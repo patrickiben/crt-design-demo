@@ -1,0 +1,125 @@
+== 0. Sites: 57; merged from more than one record: 3; examined as used 13797, each survey counted once 10281
+
+== 1. Partitions and candidates
+rows 344; distinct site-level allocations 331
+distinct values of the Variational Free Energy metric per partition: CLARA 8 1; Kmeans 12 1; Kmeans 16 1; Kmeans 8 1; Spectral 12 1; Spectral 16 1; Spectral 8 1; Ward 8 1 | in all 344 rows: 8 
+the engine's line: r<-residuals(nm); BIC(lm(r~as.factor(df$cluster_assignment))) },error=function(e) Inf) } 
+   partition scored kept top40 median_composite      vfe   d_vfe
+      Ward 8     36   29     5           0.0558 494.0191  0.8220
+     CLARA 8     36   36    10           0.2633 493.4503  0.8922
+    Kmeans 8     36   31     9           0.2943 493.7342  0.8572
+  Spectral 8     36   36    13           0.3531 492.5934  0.9979
+   Kmeans 12     50   49     3          -0.0653 502.6938 -0.2486
+ Spectral 12     50   50     0           0.0706 503.4250 -0.3388
+   Kmeans 16     50   50     0          -0.2957 514.8393 -1.7475
+ Spectral 16     50   50     0          -0.4822 511.7624 -1.3678
+top 40 by K: 8 37, 12 3; by partition at K = 8: CLARA 8 10, Kmeans 8 9, Spectral 8 13, Ward 8 5
+wrote additional_files_numbers/out/af3_table_3_1.tex (8 rows)
+SD of longitude 1.0351 deg, of latitude 0.7799 deg (ratio 1.327); jitter 0.03 SD = 0.0311 deg (3.453 km) in longitude and 0.0234 deg (2.602 km) in latitude at the mean latitude
+median nearest-neighbor distance 5.8914 km
+HDBSCAN screen (supporting/PROPOSED_hdbscan_screen_MAP.csv):
+ space minPts n_sites n_clusters n_noise
+ 2D_km      2      57         16       4
+ 3D_km      2      57         16       4
+ 2D_km      3      57         12       6
+ 3D_km      3      57         12       6
+ 2D_km      4      57          5      15
+ 3D_km      4      57          5      15
+CLARA at K = 12 (supporting/PROPOSED_text_claims_MAP.csv):
+                claim_id      value                                                                                                   note
+ clara_k12_seed_20260614 none in 80                                                                                                       
+       clara_k12_streams          3 attempts: none,none,none,none,none,none,17,none,none,none,65,none,none,3,none,none,none,none,none,none
+
+== 2. Weights
+covariate weights: mrate_5 0.1990; elevation 0.2248; log_hh 0.2899; water_prox 0.2862 
+metric weights recomputed against the deposited profile file: largest difference 0 (file rounds to 4 decimals)
+variance of the mean rank over the 250 resamples, by column: largest 0; stability weights all equal 0.1: TRUE
+composite from the cube-root fusion: largest difference from the deposited composite 2.2e-16; from the square-root fusion: 0.1952
+                metric critic entropy weight
+               balance 0.0925  0.0895 0.1025
+                wasser 0.1012  0.1166 0.1154
+                 euler 0.1199  0.0721 0.1040
+       persistence_gap 0.0902  0.0424 0.0793
+                   vfe 0.1956  0.4187 0.2201
+      density_symmetry 0.1280  0.1538 0.1368
+            contam_auc 0.0855  0.0521 0.0834
+        spatial_mixing 0.0606  0.0164 0.0505
+ frontier_auc_exposure 0.0719  0.0226 0.0595
+  mobility_auc_leakage 0.0547  0.0160 0.0485
+wrote additional_files_numbers/out/af3_table_3_2.tex (12 rows)
+
+== 3. Defects
+elevation share of the squared Population Balance, 331 candidates: min 0.979402 median 0.998777 max 0.999998; pool leader 0.991181
+Spearman correlation of water proximity with elevation: -1.000000
+Frontier Risk exactly zero: 297 of 331; sites with another site within 5 km: 23 of 57; median nearest-neighbor distance 5.8914 km
+                             mean          sd         res
+balance               5.71791e+01 1.21039e+01 5.96929e-13
+wasser                5.67302e-01 1.20160e-01 7.79313e-16
+euler                 1.85700e+00 8.40986e-01 6.16074e-14
+persistence_gap       3.70311e+01 4.81033e+01 6.12905e-13
+vfe                   5.00680e+02 8.10278e+00 4.83293e-11
+density_symmetry      7.34347e-01 1.84613e-01 1.09628e-14
+contam_auc            1.38056e+02 5.26001e+01 6.37388e-13
+spatial_mixing        5.30421e+05 2.89772e+06 1.08480e-07
+frontier_auc_exposure 3.11255e-03 1.30569e-02 2.25518e-16
+mobility_auc_leakage  2.36121e-02 1.53612e-02 1.27800e-16
+Spatial Mixing over the 331: median 2.3646, share above 100 0.0755, maximum 2.138e+07; null mean 530421, null SD 2.89772e+06
+Spatial Mixing gain of the 331: positive for 319, between 0.18 and 0.19 for 319; covariate SDs: mrate_5 19.59; elevation 172.6; log_hh 1.004; water_prox 0.2961
+                metric bootstrap allocations_differing  of largest_raw_difference largest_standardized_difference zero_in_both
+               balance     FALSE                     0 144              0.000e+00                          0.0000            0
+                wasser     FALSE                     0 144              0.000e+00                          0.0000            0
+                 euler     FALSE                   124 144              2.000e+00                          2.3782            0
+       persistence_gap     FALSE                     0 144              2.842e-14                          0.0000            0
+                   vfe     FALSE                     0 144              0.000e+00                          0.0000            0
+      density_symmetry     FALSE                     0 144              0.000e+00                          0.0000            0
+            contam_auc      TRUE                   144 144              1.894e+02                          3.6015            0
+        spatial_mixing      TRUE                   144 144              1.058e+07                          3.6516            0
+ frontier_auc_exposure      TRUE                     0 144              0.000e+00                          0.0000          144
+  mobility_auc_leakage      TRUE                   144 144              4.245e-02                          2.7634            0
+       composite_score     FALSE                   144 144              4.556e-01                          0.4556            0
+top 40 of the composite (armswap_check): 20 with their complement in the pool; treated minus control mean logit baseline 0.1319
+top 40: 37 score below the null mean on at least one metric; lowest standardized gain -1.3591 (d_euler)
+331 candidates: mean |r| 0.1595; largest |r| 0.8196 (d_wasser, d_balance); participation ratio 6.9812; components for 90% of the variance 8
+top 40 with the Variational Free Energy term left out (other weights as they are): 8 21, 12 15, 16 4
+wrote additional_files_numbers/out/af3_table_3_3.tex (10 rows)
+
+== 4. Leave-one-out and equal weights
+against the deposited file: largest difference in rho 0, in rank shift 0; leader's rank identical: TRUE
+                metric weight    rho   shift leader
+               balance 0.1025 0.9764 15.0634      1
+                wasser 0.1154 0.9609 20.2659      1
+                 euler 0.1040 0.9636 19.8369      1
+       persistence_gap 0.0793 0.9801 11.6073      2
+                   vfe 0.2201 0.8192 47.0997      1
+      density_symmetry 0.1368 0.9367 26.7553      2
+            contam_auc 0.0834 0.9798 14.3867      2
+        spatial_mixing 0.0505 0.9971  2.3505      1
+ frontier_auc_exposure 0.0595 0.9857  7.1360      1
+  mobility_auc_leakage 0.0485 0.9938  7.1299      1
+mean rho 0.9593; leader first in 7, second in 3
+equal weights: leader's rank 1; top 40 in common 34; Spearman 0.9560; equal-weight top 40 by K: 8 32, 12 8
+wrote additional_files_numbers/out/af3_table_3_4.tex (10 rows)
+
+== 5. The pool leader
+Spectral 8, composite 0.8594; next: Ward 8 0.8087; CLARA 8 0.7982; Spectral 8 0.7979
+ Spectral 8      Ward 8     CLARA 8    Kmeans 8   Kmeans 12 Spectral 12   Kmeans 16 Spectral 16 
+     0.8594      0.8087      0.7982      0.6884      0.5494      0.4164      0.1402      0.0318 
+against the deposited profile file: largest relative difference in raw value 0, null mean 0, null SD 0; in Z 0
+                metric    weight         raw        mean          sd        Z
+               balance 0.1025060  40.5279000 5.71791e+01 1.21039e+01 1.375690
+                wasser 0.1153640   0.4172810 5.67302e-01 1.20160e-01 1.248500
+                 euler 0.1040190   1.0000000 1.85700e+00 8.40986e-01 1.019040
+       persistence_gap 0.0792540   4.6830500 3.70311e+01 4.81033e+01 0.672470
+                   vfe 0.2200740 492.5930000 5.00680e+02 8.10278e+00 0.997947
+      density_symmetry 0.1368340   0.9083910 7.34347e-01 1.84613e-01 0.942755
+            contam_auc 0.0833624 121.2000000 1.38056e+02 5.26001e+01 0.320456
+        spatial_mixing 0.0505303   6.3811700 5.30421e+05 2.89772e+06 0.183045
+ frontier_auc_exposure 0.0595414   0.0000000 3.11255e-03 1.30569e-02 0.238384
+  mobility_auc_leakage 0.0485160   0.0184516 2.36121e-02 1.53612e-02 0.335946
+wrote additional_files_numbers/out/af3_table_3_5.tex (10 rows)
+       arm sites south north  used once mean_p0 wtd_p0 wtd_once mean_s
+ Treatment    21    11    10  2564 2564  0.6013 0.5800   0.5800 0.3127
+   Control    36    17    19 11233 7717  0.5160 0.4116   0.4118 0.1329
+against the deposited arms file: sites TRUE, examined TRUE, mean exposure TRUE
+treated minus control mean logit baseline 0.4079; twice-recorded sites in the treated arm 0, in the control arm 3
+wrote additional_files_numbers/out/af3_table_3_6.tex (2 rows)

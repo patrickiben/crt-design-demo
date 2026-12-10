@@ -1,0 +1,9 @@
+PUBLIC MAP geography: 57 sites (examined>=30, prev in (0,1))
+median nearest neighbor 5.89 km; sites with another within 1 km: 7; within 3 km: 16; pairs within 1 km: 5 of 1596; closest pair 0.215 km
+  pair 22-23: examined 248 and 247, 0.21 km
+  pair 49-50: examined 56 and 2078, 0.33 km
+  pair 32-33: examined 491 and 2800, 1.45 km
+  pair 48-50: examined 193 and 2078, 0.83 km
+  pair 48-49: examined 193 and 56, 0.53 km
+examined total 13797; sites 33 and 50 hold 35.4%
+largest examined counts, site:count -> 33:2800 8:2154 50:2078 31:740 

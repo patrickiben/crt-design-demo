@@ -1,0 +1,30 @@
+Written 2026-12-02 12:52:51 EST, before any spatial run. Approved by Patrick: "Yes, run it".
+
+MODEL. Latent between-site variance at ICC 0.05 (as in step 1). Half of it is a smooth spatial effect with exponential
+correlation exp(-d / range) on great-circle distance, the same field model for every design and both units; the other half
+is independent at each site. Applied identically in copies of the site-level and cluster-level scripts.
+
+RANGES (chosen from out/geometry_for_ranges.txt). Median nearest neighbor 5.89 km; K = 8 clusters have median within-cluster
+pair distance 28 km, and each site's nearest site in another cluster is a median 58.5 km away.
+  10 km: local. Correlation 0.55 at the median nearest neighbor, 0.06 at the median within-cluster distance of K = 8.
+  50 km: cluster scale. Correlation 0.57 at 28 km, 0.31 at 58.5 km.
+
+CELLS. Site rows: SR, balance only, two-criterion; naive, boundary-censored, spillover-adjusted; c = 0 and 0.35; with and
+without a treatment effect; 1,000 replicates (as deposited); 36 cells per range. Cluster rows: the nine pools; naive and
+boundary-censored, two-stage cluster-level analysis; c = 0 and 0.35; with and without a treatment effect; 1,500 replicates
+(as deposited); 72 cells per range. Each unit analyzed at the unit it randomizes (site: least squares on empirical logits).
+
+RULE (c = 0.35, each range).
+  Ladder holds: every whole-cluster row keeps a naive bias at least a third below the two-criterion site row of the same range,
+    and a naive and boundary-censored coverage above it.
+  Power clause: the naive power gap (two-criterion site row minus each cluster row) is reported per range. If every cluster row
+    is within 0.05 of the site row at both ranges, the paper says clustering costs little power. If any gap is above 0.10 at
+    either range, the paper says clustering costs power when variance is shared at the cluster scale, with the numbers.
+  Stop: the order reverses, or a unit-level analysis loses calibration at c = 0 (Type I error above 0.10 or coverage below
+    0.90), since then the comparison needs a different analysis before the claim is written.
+
+PREDICTION (a guess, written to be checked).
+  Bias about unchanged from step 1 at both ranges (it comes from exposure).
+  10 km: little change from step 1; cluster naive power stays near 0.85 to 0.92.
+  50 km: cluster naive power falls toward the deposited split values (0.56 to 0.71); site rows lose a little power.
+  The site-level analysis stays near calibrated at 10 km and becomes mildly anti-conservative at 50 km (Type I error 0.06 to 0.09).

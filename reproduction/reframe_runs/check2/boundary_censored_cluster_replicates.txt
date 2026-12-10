@@ -1,0 +1,10 @@
+       pool         n_cl
+ CC-cluster  998 to 1044
+       CORE 1500 to 1500
+ CR-cluster 1231 to 1303
+       FULL 1500 to 1500
+ SR-cluster 1395 to 1434
+ SR-FULLmix 1293 to 1329
+      SR-K8 1273 to 1321
+   SR-Spec8 1227 to 1264
+       TRIM 1260 to 1314

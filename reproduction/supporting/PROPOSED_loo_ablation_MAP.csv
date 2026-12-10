@@ -1,0 +1,11 @@
+"metric_dropped","weight","spearman_rho","one_minus_rho","mean_abs_rank_shift","mean_abs_rank_shift_normalized","featured_rank_reduced"
+"balance",0.1025,0.9764,0.0236,15.06,0.0455,1
+"wasser",0.1154,0.9609,0.0391,20.27,0.0612,1
+"euler",0.104,0.9636,0.0364,19.84,0.0599,1
+"persistence_gap",0.0793,0.9801,0.0199,11.61,0.0351,2
+"vfe",0.2201,0.8192,0.1808,47.1,0.1423,1
+"density_symmetry",0.1368,0.9367,0.0633,26.76,0.0808,2
+"contam_auc",0.0834,0.9798,0.0202,14.39,0.0435,2
+"spatial_mixing",0.0505,0.9971,0.0029,2.35,0.0071,1
+"frontier_auc_exposure",0.0595,0.9857,0.0143,7.14,0.0216,1
+"mobility_auc_leakage",0.0485,0.9938,0.0062,7.13,0.0215,1

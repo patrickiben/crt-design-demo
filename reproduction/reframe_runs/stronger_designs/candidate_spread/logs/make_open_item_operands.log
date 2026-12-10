@@ -1,0 +1,72 @@
+calibration, percent, full digits:
+  sharp_ordinary_independent_A             4.951000 to 5.058000
+  sharp_ordinary_independent_B             4.917000 to 5.018000
+  sharp_ordinary_independent_AB            4.917000 to 5.058000
+  sharp_ordinary_shared10_A                9.272000 to 9.996000
+  sharp_ordinary_shared10_B                9.277000 to 9.764000
+  sharp_ordinary_shared10_AB               9.272000 to 9.996000
+  sharp_ordinary_shared50_A                12.889000 to 14.073000
+  sharp_ordinary_shared50_B                13.085000 to 14.113000
+  sharp_ordinary_shared50_AB               12.889000 to 14.113000
+  sharp_ordinary_mcse_independent_A        0.068599 to 0.069298
+  sharp_ordinary_mcse_independent_B        0.068376 to 0.069038
+  sharp_ordinary_mcse_independent_AB       0.068376 to 0.069298
+  sharp_ordinary_mcse_shared10_A           0.091719 to 0.094851
+  sharp_ordinary_mcse_shared10_B           0.091741 to 0.093865
+  sharp_ordinary_mcse_shared10_AB          0.091719 to 0.094851
+  sharp_ordinary_mcse_shared50_A           0.105961 to 0.109966
+  sharp_ordinary_mcse_shared50_B           0.106643 to 0.110096
+  sharp_ordinary_mcse_shared50_AB          0.105961 to 0.110096
+  sharp_exact_independent_A                4.940000 to 5.080000
+  sharp_exact_independent_B                4.877000 to 5.111000
+  sharp_exact_independent_AB               4.877000 to 5.111000
+  sharp_exact_shared10_A                   4.884000 to 5.161000
+  sharp_exact_shared10_B                   4.898000 to 5.127000
+  sharp_exact_shared10_AB                  4.884000 to 5.161000
+  sharp_exact_shared50_A                   4.942000 to 5.082000
+  sharp_exact_shared50_B                   4.900000 to 5.088000
+  sharp_exact_shared50_AB                  4.900000 to 5.088000
+  zero_target_independent_A                4.448000 to 6.002000
+  zero_target_independent_B                4.256000 to 6.475000
+  zero_target_independent_AB               4.256000 to 6.475000
+  zero_target_shared10_A                   8.288000 to 10.209000
+  zero_target_shared10_B                   8.362000 to 10.304000
+  zero_target_shared10_AB                  8.288000 to 10.304000
+  zero_target_shared50_A                   12.283000 to 14.028000
+  zero_target_shared50_B                   11.978000 to 14.254000
+  zero_target_shared50_AB                  11.978000 to 14.254000
+  coverage_independent_A                   78.648000 to 81.090000
+  coverage_independent_B                   76.801000 to 80.955000
+  coverage_independent_AB                  76.801000 to 81.090000
+  coverage_shared10_A                      74.742000 to 76.928000
+  coverage_shared10_B                      73.326000 to 76.514000
+  coverage_shared10_AB                     73.326000 to 76.928000
+  coverage_shared50_A                      70.780000 to 72.628000
+  coverage_shared50_B                      69.521000 to 72.028000
+  coverage_shared50_AB                     69.521000 to 72.628000
+  latent_ratio_shared10_A                  1.530808 to 1.583255
+  latent_ratio_shared10_B                  1.514974 to 1.567914
+  latent_ratio_shared10_AB                 1.514974 to 1.583255
+  latent_ratio_shared50_A                  2.021844 to 2.149811
+  latent_ratio_shared50_B                  2.027420 to 2.176391
+  latent_ratio_shared50_AB                 2.021844 to 2.176391
+  share_arm_5km_A                          95.156250 to 99.218750
+  share_arm_5km_B                          94.218750 to 97.500000
+  share_arm_5km_AB                         94.218750 to 99.218750
+  always_same_all_pairs_A                  6.000000 to 20.000000
+  always_same_all_pairs_B                  3.000000 to 11.000000
+  sharp_exact_all_AB                       4.877000 to 5.161000
+  between_set_sd_sharp_ordinary_independent_A 0.042377
+  between_set_sd_sharp_ordinary_independent_B 0.039212
+  between_set_sd_sharp_ordinary_shared10_A 0.205614
+  between_set_sd_sharp_ordinary_shared10_B 0.192533
+  between_set_sd_sharp_ordinary_shared50_A 0.374840
+  between_set_sd_sharp_ordinary_shared50_B 0.436505
+rerun with balance alone: {'roots_SR': '0.105818 to 0.221900', 'roots_SR_independent': '0.105818 to 0.140411', 'roots_SR_shared10': '0.150282 to 0.179979', 'roots_SR_shared50': '0.178180 to 0.221900', 'roots_CR': '0.111179 to 0.226627', 'roots_CR_independent': '0.111179 to 0.144371', 'roots_CR_shared10': '0.154506 to 0.185083', 'roots_CR_shared50': '0.182866 to 0.226627', 'roots_CRR': '0.123872 to 0.257594', 'roots_CRR_independent': '0.123872 to 0.164697', 'roots_CRR_shared10': '0.173358 to 0.207087', 'roots_CRR_shared50': '0.207486 to 0.257594', 'roots_SR_and_CRR': '0.105818 to 0.257594', 'CR_resolved_site_lower_at_0': 27, 'CR_resolved_cluster_lower_at_035': 27, 'CR_one_sign_change': 27}
+design-seed runs: {'roots_SR': '0.096486 to 0.228977', 'endpoint0_z_min_SR': 9.641, 'endpoint35_z_min_SR': 54.864, 'roots_CR': '0.096616 to 0.233595', 'endpoint0_z_min_CR': 10.734, 'endpoint35_z_min_CR': 52.74, 'roots_CRR': '0.114382 to 0.270799', 'endpoint0_z_min_CRR': 11.782, 'endpoint35_z_min_CRR': 29.212, 'roots_SR_and_CRR': '0.096486 to 0.270799'}
+rebuilt catalogs, fresh: {'site_minus_best_independent': '-0.005934 to 0.008798', 'lost_diffs_independent': '0.000262 to 0.008798', 'lost_mcse_independent': '0.000364 to 0.000402', 'lost_catalogs_independent': [2, 3, 7], 'lost_diffs_independent_cat2': '0.001503 to 0.008798', 'lost_mcse_independent_cat2': '0.000364 to 0.000402', 'lost_diffs_independent_cat3': '0.000709 to 0.000709', 'lost_mcse_independent_cat3': '0.000392 to 0.000392', 'lost_diffs_independent_cat7': '0.000262 to 0.000262', 'lost_mcse_independent_cat7': '0.000385 to 0.000385', 'site_minus_best_shared10': '-0.011045 to 0.002762', 'lost_diffs_shared10': '0.000683 to 0.002762', 'lost_mcse_shared10': '0.000420 to 0.000450', 'lost_catalogs_shared10': [2], 'lost_diffs_shared10_cat2': '0.000683 to 0.002762', 'lost_mcse_shared10_cat2': '0.000420 to 0.000450', 'site_minus_best_shared50': '-0.017472 to -0.002695', 'lost_diffs_shared50': [], 'lost_mcse_shared50': [], 'lost_catalogs_shared50': [], 'site_bias_035': '0.135947 to 0.146934'}
+rebuilt catalogs, grid: {'one_switch': 198, 'other': 18, 'roots_one_switch': '0.298769 to 0.969860', 'other_catalogs': [5, 6], 'other_pools': ['CORE', 'CR-cluster', 'TRIM'], 'other_site_lower_at_positive_strengths': [28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 26, 28, 28], 'other_mse_diff_at_zero': [-0.005662870017556804, -0.007738701401771842, -0.004029538029631282, -0.006014454278412898, -0.00965876193965738, -0.004603734624037262, -0.007865042308535165, -0.01285684258353885, -0.0047564669975203545, -0.00411247344555554, -0.005843998731979145, -0.004604368160519477, -0.001962817608668907, -0.00434831035569823, -0.004779188802748503, 0.00040166182268812725, -0.00434560499067524, -0.0049757271990980186], 'other_strengths_not_lower': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0], 'positive_strengths': 28, 'inverted': {'catalog': 6, 'structure': 'shared50', 'pool': 'CR-cluster', 'strengths': [0.0, 0.025, 0.05], 'diffs': [0.00040166182268812725, 0.000593722194142695, 0.00025734151932404103], 'mcse': [0.0003361691609245484, 0.00034667824141717456, 0.00031209728860950674]}, 'inverted_diffs': [0.00040166182268812725, 0.000593722194142695, 0.00025734151932404103], 'inverted_mcse': [0.0003361691609245484, 0.00034667824141717456, 0.00031209728860950674], 'other_pool_bias_035': [0.138884472998597, 0.12877333836438, 0.138375838341441, 0.138942420486403, 0.129000888038418, 0.138073817589245, 0.138602831809496, 0.128863524465571, 0.138334820376192, 0.170339548067762, 0.159310884759495, 0.147869639453456, 0.170329793366351, 0.158671738547116, 0.147690522386594, 0.170367643568274, 0.159268639529462, 0.147514395303284], 'other_site_bias_035': [0.137368996893551, 0.137399112301606, 0.137480917217377, 0.137744797899256, 0.137804745668126, 0.1382426030863]}
+repairs of 7 December: {'candidate_site_minus_best_independent': '-0.006210 to 0.003502', 'candidate_abs_z_independent': '1.601603 to 18.356907', 'candidate_site_minus_best_shared10': '-0.007224 to 0.000746', 'candidate_abs_z_shared10': '1.457390 to 18.388489', 'candidate_site_minus_best_shared50': '-0.009829 to -0.002268', 'candidate_abs_z_shared50': '4.923692 to 23.089641', 'candidate_exceptions_mcse_shared10': '0.000399 to 0.000435', 'rebuilt_lost_z_independent_cat2': '4.123158 to 22.402705', 'rebuilt_lost_z_independent_cat3': '1.807672 to 1.807672', 'rebuilt_lost_z_independent_cat7': '0.679813 to 0.679813', 'rebuilt_lost_z_shared10_cat2': '1.588170 to 6.133848', 'candidate_crossings_above_08': 5, 'candidate_crossings_above_08_unresolved': 5, 'candidate_crossings_above_08_SR_cluster': 5, 'candidate_crossings_above_08_n_catalogs': 2, 'candidate_crossings_at_or_below_08_unresolved': 0, 'candidate_crossings_max_resolved': 0.760153618112144, 'rebuilt_crossings_above_08': 3, 'rebuilt_crossings_above_08_unresolved': 3, 'rebuilt_crossings_above_08_SR_cluster': 3, 'rebuilt_crossings_above_08_n_catalogs': 1, 'rebuilt_crossings_at_or_below_08_unresolved': 0, 'rebuilt_crossings_max_resolved': 0.748261156496664}
+repairs of 7 December, round 2: {'fresh_all_pools_lower_independent_catalogs': [2], 'rebuilt_grid_site_minus_best_independent': '-0.006186 to 0.008627', 'rebuilt_grid_failing_catalogs_independent': [2], 'rebuilt_grid_same_failing_as_fresh_independent': 0, 'rebuilt_grid_failing_is_all_pools_catalog_independent': 1, 'rebuilt_grid_site_minus_best_shared10': '-0.011418 to 0.002750', 'rebuilt_grid_failing_catalogs_shared10': [2], 'rebuilt_grid_same_failing_as_fresh_shared10': 1, 'rebuilt_grid_failing_is_all_pools_catalog_shared10': 1, 'rebuilt_grid_site_minus_best_shared50': '-0.016664 to -0.004853', 'rebuilt_grid_failing_catalogs_shared50': [], 'rebuilt_grid_same_failing_as_fresh_shared50': 1, 'rebuilt_grid_failing_is_all_pools_catalog_shared50': 0, 'fresh_failed10_catalog': 2, 'fresh_failed10_n_lower_shared10': 5, 'fresh_failed10_n_beyond2_shared10': 4, 'fresh_failed10_n_lower_independent': 9, 'candidate_failing_seeds_independent': ['101', '707'], 'candidate_failing_diffs_independent': '0.002889 to 0.003502', 'candidate_failing_mcse_independent': '0.000339 to 0.000359', 'grid_pools': ['CC-cluster', 'CORE', 'CR-cluster', 'FULL', 'SR-FULLmix', 'SR-K8', 'SR-Spec8', 'SR-cluster', 'TRIM'], 'grid_searched_bias_035': '0.139782 to 0.140220', 'grid_pool_bias_035': '0.103159 to 0.126002'}
+finish batch of 7 December: {'kernel_square_independent_site_rmse': 0.189607334346763, 'kernel_square_independent_cluster_rmse': '0.189688 to 0.196284', 'kernel_square_shared10_site_rmse': 0.201913417303611, 'kernel_square_shared10_cluster_rmse': '0.204254 to 0.212869', 'kernel_square_shared50_site_rmse': 0.210474194362113, 'kernel_square_shared50_cluster_rmse': '0.215419 to 0.230891', 'kernel_inverse_independent_site_rmse': 0.262115040143586, 'kernel_inverse_independent_cluster_rmse': '0.262785 to 0.277396', 'kernel_inverse_shared10_site_rmse': 0.268705669467312, 'kernel_inverse_shared10_cluster_rmse': '0.272105 to 0.284730', 'kernel_inverse_shared50_site_rmse': 0.273819770900677, 'kernel_inverse_shared50_cluster_rmse': '0.284301 to 0.292686', 'kernel_cube_independent_site_rmse': 0.163345020640149, 'kernel_cube_independent_cluster_rmse': '0.160815 to 0.172334', 'kernel_cube_shared10_site_rmse': 0.179344768952354, 'kernel_cube_shared10_cluster_rmse': '0.179358 to 0.194294', 'kernel_cube_shared50_site_rmse': 0.189266081840125, 'kernel_cube_shared50_cluster_rmse': '0.194724 to 0.219815', 'kernel_exponential_independent_site_rmse': 0.196382000157549, 'kernel_exponential_independent_cluster_rmse': '0.172326 to 0.185818', 'kernel_exponential_shared10_site_rmse': 0.208339248066143, 'kernel_exponential_shared10_cluster_rmse': '0.190456 to 0.205324', 'kernel_exponential_shared50_site_rmse': 0.218941852729308, 'kernel_exponential_shared50_cluster_rmse': '0.206071 to 0.231736', 'kernel_exponential_shared50_core_rmse': 0.206070619664245, 'g4_cluster_sharp_null_exact_t_pct': '4.125000 to 5.000000', 'g4_spec8_sharp_null_exact_t_pct': '0.000000 to 0.000000', 'gravity_paired_assay_share_counted_once_pct': 45.59776803614395, 'candidate_sets_distinct': [40, 40, 40, 40, 40, 40, 39, 40], 'A_606_distinct': 39, 'with_balance_only_n_contrasts': 2754}
+written: /private/tmp/crt_dep_run.2HMGMB/pkg/reframe_runs/stronger_designs/candidate_spread/open_items_operands.json

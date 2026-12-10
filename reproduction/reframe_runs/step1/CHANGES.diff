@@ -1,0 +1,28 @@
+21a22
+> VS <- Sys.getenv("CCR_VARSTRUCT", "split"); CELLS <- Sys.getenv("CCR_CELLS", "all")   # STEP 1 (2026-12-02): variance structure and cell subset
+81c82
+<   eta0 <- logit(v$p0) + rnorm(max(cl), 0, sc)[cl] + rnorm(n, 0, sc) + delta*a
+---
+>   eta0 <- logit(v$p0) + (if (VS == "site") rnorm(n, 0, tau) else rnorm(max(cl), 0, sc)[cl] + rnorm(n, 0, sc)) + delta*a   # STEP 1: "site" puts all between-site variance at the site
+131a133,136
+> # STEP 1: seeds are assigned on the full deposited grid above, then cells are subset, so each cell keeps its deposited seed
+> if (CELLS == "ladder") grid <- grid[grid$est %in% c("naive","corezone") & grid$c > 0 & abs(grid$tau - TAU[3]) < 1e-12, ]
+> if (CELLS == "repro")  grid <- grid[grid$pool %in% c("SR-cluster","SR-K8","FULL","CC-cluster") & grid$est %in% c("naive","corezone") & abs(grid$delta - log(0.5)) < 1e-12 & abs(grid$c - 0.35) < 1e-12 & abs(grid$tau - TAU[3]) < 1e-12, ]
+> T0 <- Sys.time()
+133c138,139
+< res <- mclapply(seq_len(nrow(grid)), function(k) with(grid[k, ], cell(pool, est, delta, c, tau, NREP, seed)), mc.cores=CORES, mc.preschedule=FALSE)
+---
+> res <- mclapply(seq_len(nrow(grid)), function(k) { r <- with(grid[k, ], cell(pool, est, delta, c, tau, NREP, seed))   # STEP 1: progress line per cell
+>   cat(sprintf("cell %d of %d done (%s %s delta=%.3f c=%.2f) at %.0f s\n", k, nrow(grid), grid$pool[k], grid$est[k], grid$delta[k], grid$c[k], as.numeric(difftime(Sys.time(), T0, units="secs")))); r }, mc.cores=CORES, mc.preschedule=FALSE)
+137c143
+< write.csv(out, file.path(OUT, "PROPOSED_icc_objectives_MAP.csv"), row.names=FALSE)
+---
+> write.csv(cbind(out, seed=grid$seed, varstruct=VS, nrep=NREP), file.path(OUT, sprintf("step1_icc_objectives_%s_%s_nrep%d.csv", VS, CELLS, NREP)), row.names=FALSE)   # STEP 1: own file name
+140c146
+< write.csv(pool_k, file.path(OUT, "PROPOSED_icc_objectives_pools_MAP.csv"), row.names=FALSE)
+---
+> write.csv(pool_k, file.path(OUT, "step1_pools.csv"), row.names=FALSE)   # STEP 1: own file name
+142c148
+< cat("wrote PROPOSED_icc_objectives_MAP.csv and PROPOSED_icc_objectives_pools_MAP.csv\n")
+---
+> cat(sprintf("wrote step1_icc_objectives_%s_%s_nrep%d.csv after %.0f s\n", VS, CELLS, NREP, as.numeric(difftime(Sys.time(), T0, units="secs"))))

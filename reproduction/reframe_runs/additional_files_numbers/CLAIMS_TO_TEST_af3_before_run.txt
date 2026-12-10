@@ -1,0 +1,43 @@
+Claims to test for Additional file 3 (the design engine), written 2026-12-02 18:21 EST, before af3_numbers.R ran.
+Sources of the expected values: S3_implementation_details.md, supporting/PROPOSED_*_MAP.csv, reframe_runs/check3/neon_metrics_check_output.txt,
+reframe_runs/armswap_check/out/armswap_metric_check_output.txt. Each claim is recomputed from cache/ds_results.rds, cache/ds_foundation.rds,
+cache/map_pr_uganda.rds and the engine's own functions where it can be.
+
+A. Candidates
+A1. cache/ds_results.rds has 344 rows: 36 for each of the four K = 8 partitions and 50 for each of the four K = 12 and 16 partitions.
+A2. Merged by site-level assignment (highest composite kept), 331 remain: Ward 8 29, CLARA 8 36, K-means 8 31, 12 49, 16 50, Spectral 8 36, 12 50, 16 50.
+A3. The top 40 by composite: 37 at K = 8 (Spectral 13, CLARA 10, K-means 9, Ward 5) and three K-means K = 12.
+A4. Jitter SD 0.03 in standardized units is about 3.46 km in longitude and 2.60 km in latitude; median nearest-neighbor distance 5.89 km.
+
+B. Weights
+B1. The engine's ensemble_weights on the 57 x 4 covariate matrix: mrate_5 0.1990, elevation 0.2248, log_hh 0.2899, water_prox 0.2862.
+B2. On the 344 x 10 standardized metric matrix it returns the deposited weights (to four decimals): balance 0.1025, wasser 0.1154,
+    euler 0.1040, persistence_gap 0.0793, vfe 0.2201, density_symmetry 0.1368, contam_auc 0.0834, spatial_mixing 0.0505,
+    frontier 0.0595, mobility 0.0485.
+B3. The bootstrap rank-stability vector is uniform: the variance of the mean rank is 0 for every column.
+B4. The cube root of the normalized CRITIC x entropy product reproduces the deposited composite to machine precision; the square root
+    misses it by up to about 0.195.
+
+C. Defects
+C1. NEW, not checked before: the "Variational Free Energy" metric takes one value per partition (8 distinct values in 344 rows), because
+    its model regresses the residual on the cluster factor and never sees the arm. If so, it scores the partition, not the allocation.
+C2. Population Balance: elevation supplies 97.9% to 99.9% of its square over the 331 candidates (min 0.9794, median 0.9988); 0.9912 for
+    the pool leader.
+C3. water_prox has Spearman correlation -1 with elevation.
+C4. Frontier Risk is exactly zero for 297 of 331 candidates.
+C5. Spatial Mixing: null mean about 530,421, null SD about 2.898e6; candidate median 2.365; 7.6% of candidates above 100.
+C6. Euler (b0 of the treated arm): differs from the complement's value in 124 of 144 K = 8 pairs, by up to 2.
+C7. The bootstrap metrics: contam_auc, spatial_mixing, mobility differ from the complement's in 144 of 144 K = 8 pairs; frontier is zero in all 144.
+C8. Top 40: 20 have their complement in the pool; the mean logit baseline of the treated arm exceeds the control arm's by 0.132.
+C9. Top 40: 37 score below the null mean on at least one metric; the lowest standardized gain is -1.359, on Euler.
+C10. Over the 331: mean absolute Pearson correlation 0.159; largest pair balance and Wasserstein, r = 0.820; participation ratio 6.98.
+
+D. Leave-one-out and equal weights (recomputed, against the deposited CSVs)
+D1. Spearman rho from 0.8192 (VFE dropped) to 0.9971 (Spatial Mixing dropped); the leader stays first in seven and second in three.
+D2. Equal weights: the leader stays first; 34 of the 40 in common; Spearman 0.956.
+
+E. The pool leader
+E1. Spectral K = 8; its raw values, null means and SDs, and Z equal supporting/PROPOSED_selected_design_profile_MAP.csv.
+E2. Arms: treatment 21 sites (11 south, 10 north), examined 2,564 as used; control 36 (17, 19), 11,233. Counted once, the two totals sum
+    to 10,281 (not predicted per arm).
+E3. Treated minus control mean logit baseline 0.408.

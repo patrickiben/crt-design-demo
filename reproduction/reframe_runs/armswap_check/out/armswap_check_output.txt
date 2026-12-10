@@ -1,0 +1,142 @@
+pools: SR-cluster=331 CR-cluster=40 CC-cluster=40 TRIM=40 CORE=40 FULL=40 SR-K8=132 SR-FULLmix=181 SR-Spec8=36 
+FULL partition mix: CLARA 8:10 Kmeans 12:3 Kmeans 8:9 Spectral 8:13 Ward 8:5 
+== 1. By pool: allocations whose arm-swapped complement is in the same pool; mean baseline tilt (treated minus control,
+   logit scale); noise-free ANCOVA bias at c = 0.35 as drawn and with a fair arm-label coin flip (mean of a and 1 - a)
+       pool allocations with_complement    tilt nf_null_drawn nf_null_flip nf_eff_drawn nf_eff_flip
+ SR-cluster         331             144 -0.0134        0.0000      -0.0000       0.1244      0.1244
+ CR-cluster          40              26 -0.0222       -0.0003      -0.0000       0.1187      0.1190
+ CC-cluster          40              16 -0.0078        0.0047      -0.0000       0.1084      0.1037
+       TRIM          40              16 -0.0145       -0.0034      -0.0000       0.1161      0.1196
+       CORE          40              10  0.0411       -0.0121      -0.0000       0.1132      0.1253
+       FULL          40              20  0.1319       -0.0210      -0.0000       0.0895      0.1105
+      SR-K8         132             132 -0.0000        0.0000      -0.0000       0.1046      0.1046
+ SR-FULLmix         181             138 -0.0010        0.0003      -0.0000       0.1060      0.1057
+   SR-Spec8          36              36 -0.0000       -0.0000      -0.0000       0.1068      0.1068
+
+== 2. Simulated cluster ANCOVA bias with no effect (step 4, naive): c = 0, 0.35, and (independent variance only) 0.5, with Monte Carlo standard errors
+ structure       pool bias_c0 mcse_c0 bias_c35 mcse_c35 bias_c50 mcse_c50
+      none SR-cluster  0.0002  0.0039   0.0047   0.0039   0.0019   0.0043
+      none CR-cluster -0.0024  0.0042  -0.0009   0.0040  -0.0005   0.0042
+      none CC-cluster -0.0032  0.0042   0.0104   0.0040  -0.0015   0.0042
+      none       TRIM  0.0015  0.0041  -0.0063   0.0039  -0.0009   0.0042
+      none       CORE  0.0026  0.0038  -0.0159   0.0036  -0.0132   0.0038
+      none       FULL -0.0051  0.0041  -0.0211   0.0040  -0.0328   0.0039
+      none      SR-K8  0.0028  0.0041  -0.0032   0.0040  -0.0034   0.0042
+      none SR-FULLmix -0.0037  0.0042   0.0007   0.0042  -0.0026   0.0042
+      none   SR-Spec8 -0.0016  0.0038   0.0064   0.0042  -0.0073   0.0044
+       k10 SR-cluster -0.0085  0.0046  -0.0016   0.0044       NA       NA
+       k10 CR-cluster  0.0024  0.0047   0.0027   0.0046       NA       NA
+       k10 CC-cluster  0.0017  0.0048   0.0067   0.0047       NA       NA
+       k10       TRIM  0.0051  0.0047  -0.0089   0.0043       NA       NA
+       k10       CORE  0.0013  0.0045  -0.0102   0.0041       NA       NA
+       k10       FULL  0.0028  0.0047  -0.0208   0.0046       NA       NA
+       k10      SR-K8 -0.0047  0.0048   0.0018   0.0048       NA       NA
+       k10 SR-FULLmix -0.0060  0.0047   0.0036   0.0048       NA       NA
+       k10   SR-Spec8  0.0040  0.0046  -0.0039   0.0048       NA       NA
+       k50 SR-cluster  0.0040  0.0050  -0.0037   0.0046       NA       NA
+       k50 CR-cluster  0.0003  0.0053   0.0114   0.0049       NA       NA
+       k50 CC-cluster  0.0103  0.0056   0.0003   0.0051       NA       NA
+       k50       TRIM  0.0038  0.0052  -0.0056   0.0050       NA       NA
+       k50       CORE -0.0048  0.0049  -0.0113   0.0045       NA       NA
+       k50       FULL -0.0056  0.0055  -0.0222   0.0050       NA       NA
+       k50      SR-K8 -0.0033  0.0055  -0.0022   0.0053       NA       NA
+       k50 SR-FULLmix  0.0011  0.0055   0.0067   0.0053       NA       NA
+       k50   SR-Spec8 -0.0017  0.0054   0.0102   0.0051       NA       NA
+
+== 3. Composite pool (FULL): each allocation, its complement's rank by composite score among the 331, and the
+   standardized Euler metric and composite score of the allocation minus those of its complement (K = 8 only: all 36 splits exist)
+ rank  partition    tilt complement_rank d_euler_diff composite_diff
+    1 Spectral 8  0.4079              11       1.1891         0.2055
+    2     Ward 8  0.1187               6       1.1891         0.1078
+    3    CLARA 8 -0.0014              25       2.3782         0.2533
+    4 Spectral 8  0.1496              27       2.3782         0.2704
+    5 Spectral 8 -0.2502              29       1.1891         0.1845
+    6     Ward 8 -0.1187               2      -1.1891        -0.1078
+    7    CLARA 8  0.5766              57       1.1891         0.3193
+    8 Spectral 8 -0.2333              12       1.1891         0.0556
+    9    CLARA 8  0.2008              70       2.3782         0.3668
+   10   Kmeans 8  0.0609              14       1.1891         0.0710
+   11 Spectral 8 -0.4079               1      -1.1891        -0.2055
+   12 Spectral 8  0.2333               8      -1.1891        -0.0556
+   13 Spectral 8  0.0234              17       1.1891         0.0275
+   14   Kmeans 8 -0.0609              10      -1.1891        -0.0710
+   15    CLARA 8  0.1989              55       1.1891         0.2203
+   16    CLARA 8 -0.4089              26       1.1891         0.0814
+   17 Spectral 8 -0.0234              13      -1.1891        -0.0275
+   18   Kmeans 8  0.1360              77       2.3782         0.2868
+   19     Ward 8  0.1032              82       2.3782         0.2944
+   20     Ward 8  0.0540              36       1.1891         0.0899
+   21     Ward 8  0.4727              95       2.3782         0.3308
+   22  Kmeans 12 -0.0795              NA           NA             NA
+   23  Kmeans 12  0.2559              NA           NA             NA
+   24 Spectral 8  0.1372              67       2.3782         0.2063
+   25    CLARA 8  0.0014               3      -2.3782        -0.2533
+   26    CLARA 8  0.4089              16      -1.1891        -0.0814
+   27 Spectral 8 -0.1496               4      -2.3782        -0.2704
+   28    CLARA 8  0.4364              80       1.1891         0.2381
+   29 Spectral 8  0.2502               5      -1.1891        -0.1845
+   30   Kmeans 8  0.1564              47       2.3782         0.0954
+   31   Kmeans 8  0.5176             102       2.3782         0.3163
+   32 Spectral 8  0.4852              78       1.1891         0.1992
+   33   Kmeans 8  0.4386              54       1.1891         0.1001
+   34 Spectral 8  0.1004              42       1.1891         0.0433
+   35    CLARA 8  0.0500              81       1.1891         0.1818
+   36   Kmeans 8 -0.0540              20      -1.1891        -0.0899
+   37   Kmeans 8 -0.2682              51       1.1891         0.0619
+   38   Kmeans 8  0.4836             103       2.3782         0.2813
+   39  Kmeans 12  0.3734              NA           NA             NA
+   40    CLARA 8  0.4999              72       0.0000         0.1274
+FULL allocations at K = 8: 37; complement also in FULL: 20; complement ranked 41 or lower: 17
+among those with the complement outside FULL: mean tilt 0.2780; mean Euler difference 1.6787; mean composite difference 0.2159
+all K = 8 allocations with a complement (132): composite differs from its complement's in 132; Euler differs in 114;
+  weight of Euler in the composite 0.1040; correlation of the Euler part (weight x difference) with the composite difference 0.8337
+  correlation, across all K = 8 allocations, of the baseline tilt with the standardized Euler metric 0.3557 and with the composite 0.0943
+
+== 4. Unadjusted cluster ANCOVA bias at c = 0.35, effect log 0.5, as simulated and with the arm-label artifact removed
+ structure       pool    b35 b35_corrected corezone_null_c35
+      none SR-cluster 0.1290        0.1290            0.0041
+      none CR-cluster 0.1133        0.1136            0.0070
+      none CC-cluster 0.0995        0.0948            0.0058
+      none       TRIM 0.1183        0.1217           -0.0068
+      none       CORE 0.1159        0.1280           -0.0088
+      none       FULL 0.0852        0.1062           -0.0087
+      none      SR-K8 0.1071        0.1071           -0.0012
+      none SR-FULLmix 0.1080        0.1077            0.0044
+      none   SR-Spec8 0.1084        0.1084            0.0059
+       k10 SR-cluster 0.1214        0.1214           -0.0018
+       k10 CR-cluster 0.1209        0.1212            0.0107
+       k10 CC-cluster 0.1073        0.1026            0.0041
+       k10       TRIM 0.1161        0.1195           -0.0123
+       k10       CORE 0.1150        0.1271           -0.0055
+       k10       FULL 0.0934        0.1144           -0.0063
+       k10      SR-K8 0.1139        0.1139           -0.0083
+       k10 SR-FULLmix 0.1127        0.1124            0.0050
+       k10   SR-Spec8 0.1074        0.1074           -0.0082
+       k50 SR-cluster 0.1288        0.1288            0.0105
+       k50 CR-cluster 0.1207        0.1210            0.0000
+       k50 CC-cluster 0.0986        0.0939            0.0026
+       k50       TRIM 0.1170        0.1204           -0.0098
+       k50       CORE 0.1102        0.1223           -0.0002
+       k50       FULL 0.0856        0.1066           -0.0045
+       k50      SR-K8 0.1121        0.1121            0.0034
+       k50 SR-FULLmix 0.1019        0.1016            0.0024
+       k50   SR-Spec8 0.1073        0.1073           -0.0087
+none simulated 0.0852 to 0.1290 | corrected 0.0948 to 0.1290 | corrected, as share of the effect 13.67% to 18.61%
+k10  simulated 0.0934 to 0.1214 | corrected 0.1026 to 0.1271 | corrected, as share of the effect 14.80% to 18.34%
+k50  simulated 0.0856 to 0.1288 | corrected 0.0939 to 0.1288 | corrected, as share of the effect 13.54% to 18.58%
+all structures: simulated 0.0852 to 0.1290 | corrected 0.0939 to 0.1290 (13.54% to 18.61% of the effect)
+three main cluster designs: simulated 0.0852 to 0.1290 | corrected 0.1062 to 0.1290
+
+== 5. Crossover strength (as in compare_step4.R, section 5, ANCOVA) with the simulated and with the corrected cluster bias
+none sites SR : simulated 0.11 to 0.16 (FULL 0.14, CORE 0.11) | corrected 0.12 to 0.16 (FULL 0.14, CORE 0.12)
+none sites CRR: simulated 0.12 to 0.18 (FULL 0.15, CORE 0.12) | corrected 0.12 to 0.18 (FULL 0.16, CORE 0.12)
+k10  sites SR : simulated 0.15 to 0.19 (FULL 0.17, CORE 0.15) | corrected 0.15 to 0.19 (FULL 0.18, CORE 0.15)
+k10  sites CRR: simulated 0.18 to 0.24 (FULL 0.21, CORE 0.18) | corrected 0.19 to 0.24 (FULL 0.22, CORE 0.19)
+k50  sites SR : simulated 0.19 to 0.24 (FULL 0.22, CORE 0.19) | corrected 0.19 to 0.24 (FULL 0.23, CORE 0.19)
+k50  sites CRR: simulated 0.25 to 0.32 (FULL 0.29, CORE 0.25) | corrected 0.26 to 0.32 (FULL 0.30, CORE 0.26)
+
+== 6. RMSE with the corrected bias, and power gaps without the tilted pools (c = 0.35, effect log 0.5)
+tilted pools (|noise-free bias with no effect| > 0.01): CORE, FULL 
+none largest cluster RMSE: simulated 0.2006 (SR-cluster), corrected 0.2006 (SR-cluster); smallest site RMSE 0.2347 | power gap to the two-criterion site row: nine pools 0.0780 to 0.1713, seven untilted 0.0827 to 0.1713
+k10  largest cluster RMSE: simulated 0.2150 (CR-cluster), corrected 0.2152 (CR-cluster); smallest site RMSE 0.2558 | power gap to the two-criterion site row: nine pools 0.1420 to 0.2660, seven untilted 0.1433 to 0.2660
+k50  largest cluster RMSE: simulated 0.2349 (CR-cluster), corrected 0.2351 (CR-cluster); smallest site RMSE 0.2549 | power gap to the two-criterion site row: nine pools 0.2073 to 0.3680, seven untilted 0.2180 to 0.3680

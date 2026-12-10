@@ -1,0 +1,30 @@
+Catalog 1 (published candidate set, new outcome seeds) against the deposited crossings:
+  largest absolute difference 0.0292; rerun range 0.3440 to 0.5657; published range 0.3544 to 0.5679
+
+Status of the 216 catalog x structure x pool series:
+
+one switch 
+       216 
+
+Interpolated crossings by structure, all eight catalogs (one-switch series only):
+  independent n= 72  range 0.3055 to 0.9411
+  shared10    n= 72  range 0.3223 to 0.9750
+  shared50    n= 72  range 0.3744 to 0.9818
+  all         n=216  range 0.3055 to 0.9818
+
+Per catalog, range over the 27 series:
+  catalog 1 (seed 20260610): 0.3440 to 0.5657; series not one-switch: 0
+  catalog 2 (seed      101): 0.3182 to 0.4984; series not one-switch: 0
+  catalog 3 (seed      202): 0.3750 to 0.6674; series not one-switch: 0
+  catalog 4 (seed      303): 0.3596 to 0.5572; series not one-switch: 0
+  catalog 5 (seed      404): 0.3743 to 0.6051; series not one-switch: 0
+  catalog 6 (seed      505): 0.4125 to 0.9818; series not one-switch: 0
+  catalog 7 (seed      606): 0.3904 to 0.8573; series not one-switch: 0
+  catalog 8 (seed      707): 0.3055 to 0.5141; series not one-switch: 0
+
+At c = 0.35: catalogs where the site's RMSE point estimate is below all nine cluster pools:
+  independent 5 of 8; catalogs failing: 1,2,8; largest (site - cluster)/MCSE per catalog: 0.84 3.95 -4.78 -1.24 -1.85 -8.57 -6.48 5.82
+  shared10    6 of 8; catalogs failing: 2,8; largest (site - cluster)/MCSE per catalog: -2.97 1.97 -6.83 -4.58 -4.48 -10.03 -7.32 1.64
+  shared50    8 of 8; catalogs failing: ; largest (site - cluster)/MCSE per catalog: -7.40 -3.46 -8.15 -7.42 -7.44 -9.80 -10.59 -3.24
+
+written: crossings_by_catalog.csv, moderate_by_catalog.csv, crossings_summary.json

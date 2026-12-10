@@ -1,0 +1,10 @@
+# Verified numerical replay environment on Linux arm64. Supply a clean checkout at run time.
+FROM docker.io/rocker/geospatial@sha256:66e5bb08927d4ce55a737f919540bcec06a050787ffdff3bc75875e5a97f9deb
+ENV LC_ALL=C.UTF-8 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+RUN apt-get update -qq && apt-get install -y --no-install-recommends libnlopt-dev cmake && rm -rf /var/lib/apt/lists/*
+RUN Rscript --vanilla -e 'options(repos=c(CRAN="https://p3m.dev/cran/__linux__/noble/2026-06-23")); install.packages("lme4", Ncpus=2L); stopifnot(as.character(packageVersion("lme4"))=="2.0.1", as.character(packageVersion("Rcpp"))=="1.1.1.1.1")'
+RUN apt-get update -qq && apt-get install -y --no-install-recommends libgmp-dev libmpfr-dev libgsl-dev && rm -rf /var/lib/apt/lists/*
+RUN Rscript --vanilla -e 'options(repos=c(CRAN="https://p3m.dev/cran/2026-06-23/bin/linux/noble-aarch64/4.6")); install.packages(c("malariaAtlas","TDA"),Ncpus=2L); stopifnot(as.character(packageVersion("malariaAtlas"))=="1.7.0",as.character(packageVersion("TDA"))=="1.9.4")'
+RUN Rscript --vanilla -e 'options(repos=c(CRAN="https://p3m.dev/cran/2026-06-23/bin/linux/noble-aarch64/4.6")); if (!requireNamespace("remotes",quietly=TRUE)) install.packages("remotes"); remotes::install_github("ricardo-bion/ggradar@f99517ae4df2903d3dbd4116af91b24009a5ac93",upgrade="never"); stopifnot(as.character(packageVersion("ggradar"))=="0.2")'
+COPY bmc_reproduction/renv.lock bmc_reproduction/align_linux_lock.R /opt/replay/
+RUN Rscript --vanilla /opt/replay/align_linux_lock.R /opt/replay/renv.lock

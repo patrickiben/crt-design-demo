@@ -1,0 +1,10 @@
+Written 2026-12-02 12:38:13 EST, before the 72-cell run with all between-site variance at the site (CCR_VARSTRUCT=site).
+Rule from REFRAME_PLAN.md (version 2), set before running:
+  Go: the whole-cluster rows keep a naive bias at least a third below the site rows (site rows at ICC 0.05, site-level analysis:
+      simple randomization 0.278, two-criterion 0.239) and a coverage above theirs (0.414 and 0.514).
+  Rethink: the coverage gap over the two-criterion site row (naive 0.514, boundary-censored 0.778) falls below 0.10.
+  Stop: the order of the rows reverses.
+Expectation (a guess, written to be checked):
+  Naive bias of the whole-cluster rows stays near its deposited values (0.117 to 0.147 at c = 0.35), because bias comes from exposure.
+  Coverage of the cluster-level analysis falls from its deposited 0.885 to 0.917 (naive), toward its no-variance values (0.672 to 0.840),
+  because the intervals narrow once no variance sits at the cluster. Power rises above its deposited 0.559 to 0.711.
