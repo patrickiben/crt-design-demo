@@ -1,5 +1,11 @@
 # Comparing Design and Analysis Strategies for Contamination Control in Spatial Cluster Randomized Trials
 
+In a simulated trial, keep the treatment effect fixed and see how spillover between groups can reverse the apparent result.
+
+**[YouTube tutorial](https://youtu.be/4LwNf_aYYk8)** · **[Educational companion (PDF)](https://github.com/patrickiben/crt-design-demo/blob/main/education/COMPANION.pdf)** · [Interactive demo](https://patrickiben.github.io/patrickiben/studies/trials/) · [Chapters and transcript](https://patrickiben.github.io/patrickiben/studies/trials/transcript.html)
+
+<a href="https://youtu.be/4LwNf_aYYk8"><img src="https://raw.githubusercontent.com/patrickiben/patrickiben/f41bb95ceaf617689c6065fbbe698aeb86ec2109/docs/studies/trials/cover.png" width="448" alt="Watch Can Spillover Reverse a Trial Result?"></a>
+
 **Live v2 Interactive Lab:** https://patrickiben.github.io/crt-design-demo/education/CRT_HSORM_Interactive_Lab.html  
 **Live v1 Design Engine Console:** https://patrickiben.github.io/crt-design-demo/
 
