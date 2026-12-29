@@ -6,8 +6,7 @@ In a simulated trial, keep the treatment effect fixed and see how spillover betw
 
 <a href="https://youtu.be/QWviWLJDFaE"><img src="https://raw.githubusercontent.com/patrickiben/patrickiben/main/docs/studies/trials/cover.png" width="448" alt="Watch Better Estimates, More False Alarms? A Study of Spatial Trials"></a>
 
-**Live v2 Interactive Lab:** https://patrickiben.github.io/crt-design-demo/education/CRT_HSORM_Interactive_Lab.html  
-**Live v1 Design Engine Console:** https://patrickiben.github.io/crt-design-demo/
+[Read the paper (PDF)](manuscript/CRT_HSORM_manuscript_sn.pdf) · [Study guide (PDF)](education/STUDY_GUIDE.pdf) · [Open the v2 lab](https://patrickiben.github.io/crt-design-demo/education/CRT_HSORM_Interactive_Lab.html) · [Original v1 design console](https://patrickiben.github.io/crt-design-demo/)
 
 Public manuscript, Online Resources, complete reproducibility archive, 285-page educational companion suite, and browser demos for:
 
