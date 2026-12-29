@@ -1,6 +1,8 @@
 # Comparing Design and Analysis Strategies for Contamination Control in Spatial Cluster Randomized Trials
 
-In a simulated trial, keep the treatment effect fixed and see how spillover between groups can reverse the apparent result.
+**Can a trial design reduce spillover and still lead to more false alarms?** At 57 survey locations in Uganda, a post hoc search for low-spillover assignments repeatedly put nearby sites in the same trial arm. With local risks correlated over a 50 km scale, an ordinary site-level test targeting 5% false positives raised false alarms in **13.1% of simulations** under the no-effect hypothesis.
+
+The coordinates come from an archived survey. All interventions and outcomes are simulated. Try the v2 lab to see how spillover can reverse the apparent result even when the treatment effect stays fixed. The [reproduction guide](reproduction/README.md) covers the statistical comparisons.
 
 **[YouTube tutorial](https://youtu.be/QWviWLJDFaE)** · **[Educational companion (PDF)](https://github.com/patrickiben/crt-design-demo/blob/main/education/COMPANION.pdf)** · [Interactive demo](https://patrickiben.github.io/patrickiben/studies/trials/) · [Chapters and transcript](https://patrickiben.github.io/patrickiben/studies/trials/transcript.html)
 
@@ -8,7 +10,7 @@ In a simulated trial, keep the treatment effect fixed and see how spillover betw
 
 [Read the paper (PDF)](manuscript/CRT_HSORM_manuscript_sn.pdf) · [Study guide (PDF)](education/STUDY_GUIDE.pdf) · [Open the v2 lab](https://patrickiben.github.io/crt-design-demo/education/CRT_HSORM_Interactive_Lab.html) · [Original v1 design console](https://patrickiben.github.io/crt-design-demo/)
 
-Public manuscript, Online Resources, complete reproducibility archive, 285-page educational companion suite, and browser demos for:
+## Manuscript and versions
 
 > Iben P. *Comparing design and analysis strategies for contamination control in spatial cluster randomized trials: a simulation study using archived Ugandan survey coordinates.* Reworked v2 manuscript submitted to *Health Services and Outcomes Research Methodology* (8 December 2026; technical checks cleared, with editor).
 
