@@ -56,6 +56,42 @@ svg text{font-family:var(--mono)}
 footer{border-top:1px solid var(--border);padding-top:16px;margin-top:30px;color:var(--dim);font-size:12px;line-height:1.7}
 a{color:var(--blue)}
 .mono{font-family:var(--mono)}
+/* Keep individual results legible without widening the page. */
+:root{--muted:#9daec0;--dim:#93a4ba}
+.wrap,.grid2>*,.controls>*,.slider-row>*{min-width:0}
+.wrap{overflow-wrap:anywhere}
+h2{flex-wrap:wrap}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{display:grid;gap:5px;max-width:100%}
+.field select,.field input{width:100%;min-width:0;max-width:100%}
+label.ctl{font-size:12px}
+.controls{align-items:end}
+.controls>button,.field select,.field input,#btn-reset-w{min-height:44px}
+.field select,.field input,button{font-size:13px}
+.slider-row input[type=range]{min-width:0;height:30px}
+.scroll-result{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.scroll-result>svg{min-width:520px;display:block}
+.scroll-result>#obj-chart{min-width:860px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.slider-row label{cursor:pointer}
+#loo>div>span:last-child{text-align:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:980px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .slider-row input[type=range]{height:44px}
+}
+@media(max-width:580px){
+  .wrap{padding:18px 12px 48px}
+  section{padding:14px}
+  h1{font-size:22px}
+  .badge{margin-left:0}
+  .field,.controls>button,#btn-reset-w{width:100%;max-width:100%}
+  .slider-row,#loo>div{grid-template-columns:minmax(0,1fr) auto!important;gap:3px 8px!important;margin-bottom:12px!important}
+  .slider-row input,#loo>div>div{grid-column:1/-1;grid-row:2}
+  #loo>div>span:last-child,.slider-row .wv{grid-column:2;grid-row:1}
+  #w-sum{display:block;margin-top:10px}
+  .stat{width:100%}
+}
 </style>
 </head>
 <body>
@@ -77,7 +113,7 @@ a{color:var(--blue)}
   </div>
   <div class="grid2">
     <div>
-      <svg id="map" viewBox="0 0 640 560" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
+      <svg id="map" role="img" aria-label="Uganda survey sites and allocation" viewBox="0 0 640 560" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
       <div class="legend">
         <span><span class="dot" style="background:#fbbf24"></span>site (size = examined, color = prevalence)</span>
         <span><span class="dot" style="background:#3a4a5e"></span>gravity edge</span>
@@ -86,10 +122,10 @@ a{color:var(--blue)}
     </div>
     <div>
       <h3 style="font-size:13px;margin-bottom:8px;color:var(--muted);font-family:var(--mono)">POOL STATISTICS: live vs deposited run</h3>
-      <table id="pool-table">
+      <div class="scroll-result" role="region" tabindex="0" aria-label="Uganda allocation pools"><table id="pool-table">
         <thead><tr><th>design</th><th>leakage (live)</th><th>deposited</th><th>Δ</th><th>imbalance (live)</th><th>deposited</th><th>Δ</th></tr></thead>
         <tbody id="pool-tbody"><tr><td colspan="7" style="color:var(--dim)">build the pools to populate</td></tr></tbody>
-      </table>
+      </table></div>
       <div class="controls" style="margin-top:14px">
         <button data-show="SR">Show SR allocation on map</button>
         <button data-show="CCR">Show CCR allocation</button>
@@ -113,10 +149,10 @@ a{color:var(--blue)}
     </div>
     <div>
       <h3 style="font-size:13px;margin-bottom:8px;color:var(--muted);font-family:var(--mono)">LIVE TOP-10 RANKING</h3>
-      <table id="rank-table">
+      <div class="scroll-result" role="region" tabindex="0" aria-label="Top ten ranked designs"><table id="rank-table">
         <thead><tr><th>#</th><th>method</th><th>K</th><th>composite</th><th>optimality /100</th></tr></thead>
         <tbody id="rank-tbody"></tbody>
-      </table>
+      </table></div>
     </div>
   </div>
   <h3 style="font-size:13px;margin:20px 0 8px;color:var(--muted);font-family:var(--mono)">LEAVE-ONE-METRIC-OUT ABLATION: Spearman ρ of reduced vs full ranking <span class="badge b-dep">Deposited</span></h3>
@@ -128,25 +164,25 @@ a{color:var(--blue)}
   <h2>3 · Operating characteristics: live Monte Carlo in your browser <span class="badge b-live">Live</span></h2>
   <p class="desc">The full data-generating model is ported to JavaScript: latent log-odds η<sub>i</sub> = (1−c·s<sub>i</sub>)·η₀ + c·s<sub>i</sub>·(gravity-weighted cross-arm neighbor mean), with saturating boundary exposure s<sub>i</sub> = 1−exp(−E<sub>i</sub>/κ<sub>i</sub>); outcomes y ~ Binomial(N, expit η). True effect δ = ln(0.5) ≈ −0.693 (treatment halves infection odds). Pick a design pool (built live in Panel 1), an estimator, and contamination strength c, then watch bias, coverage and RMSE accumulate replicate by replicate with Monte-Carlo standard errors. CC is the contamination-only baseline: it ranks on leakage alone with no balance constraint, so compare its bias against CRR's to see what the balance criterion buys (and check Panel 1's table for what it costs in covariate imbalance).</p>
   <div class="controls">
-    <label class="ctl">design</label><select id="mc-design"><option value="SR">SR (simple randomization)</option><option value="CCR">CCR (covariate-constrained)</option><option value="CC">CC (contamination-only)</option><option value="CRR" selected>CRR (contamination-resilient)</option></select>
-    <label class="ctl">estimator</label><select id="mc-est"><option value="naive" selected>naive ITT</option><option value="corezone">boundary-censored (core-zone)</option><option value="adjusted">spillover-adjusted ANCOVA</option></select>
-    <label class="ctl">contamination c</label><select id="mc-c"><option value="0">0 (calibration)</option><option value="0.2">0.2</option><option value="0.35" selected>0.35 (design point)</option><option value="0.5">0.5</option><option value="0.7">0.7</option></select>
-    <label class="ctl">replicates</label><input type="number" id="mc-n" value="600" min="100" max="3000" step="100" style="width:84px">
+    <div class="field"><label class="ctl" for="mc-design">Design<span class="sr"> for Uganda</span></label><select id="mc-design"><option value="SR">SR (simple randomization)</option><option value="CCR">CCR (covariate-constrained)</option><option value="CC">CC (contamination-only)</option><option value="CRR" selected>CRR (contamination-resilient)</option></select></div>
+    <div class="field"><label class="ctl" for="mc-est">Estimator<span class="sr"> for Uganda</span></label><select id="mc-est"><option value="naive" selected>naive ITT</option><option value="corezone">boundary-censored (core-zone)</option><option value="adjusted">spillover-adjusted ANCOVA</option></select></div>
+    <div class="field"><label class="ctl" for="mc-c">Contamination c<span class="sr"> for Uganda</span></label><select id="mc-c"><option value="0">0 (calibration)</option><option value="0.2">0.2</option><option value="0.35" selected>0.35 (design point)</option><option value="0.5">0.5</option><option value="0.7">0.7</option></select></div>
+    <div class="field"><label class="ctl" for="mc-n">Replicates<span class="sr"> for Uganda</span></label><input inputmode="numeric" type="number" id="mc-n" value="600" min="100" max="3000" step="100"></div>
     <button id="btn-mc" class="primary">Run Monte Carlo</button>
   </div>
   <div class="progress" id="mc-progress"><div></div></div>
   <div class="grid2" style="margin-top:16px">
     <div>
       <h3 style="font-size:13px;margin-bottom:8px;color:var(--muted);font-family:var(--mono)">RUNNING OPERATING CHARACTERISTICS</h3>
-      <table id="mc-table">
+      <div class="scroll-result" role="region" tabindex="0" aria-label="Uganda simulation results"><table id="mc-table">
         <thead><tr><th></th><th>bias</th><th>MCSE</th><th>coverage</th><th>RMSE</th><th>n done</th></tr></thead>
         <tbody id="mc-tbody"><tr><td colspan="5" style="color:var(--dim)">run the simulation to populate</td></tr></tbody>
-      </table>
+      </table></div>
       <p class="note">δ = −0.6931 (true effect). Bias is mean estimate minus δ; coverage = fraction of 95% CIs containing δ.</p>
     </div>
     <div>
       <h3 style="font-size:13px;margin-bottom:8px;color:var(--muted);font-family:var(--mono)">DISTRIBUTION OF ESTIMATES</h3>
-      <svg id="hist" viewBox="0 0 520 240" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
+      <div class="scroll-result" role="region" tabindex="0" aria-label="Distribution of estimates"><svg id="hist" viewBox="0 0 520 240" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg></div>
     </div>
   </div>
 </section>
@@ -159,21 +195,21 @@ a{color:var(--blue)}
   <div class="grid2">
     <div>
       <h3 style="font-size:13px;margin-bottom:8px;color:var(--muted);font-family:var(--mono)">KERNEL MISSPECIFICATION: naive-ITT bias &amp; coverage (Table 13)</h3>
-      <svg id="kernel-chart" viewBox="0 0 560 260" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
+      <div class="scroll-result" role="region" tabindex="0" aria-label="Kernel comparison"><svg id="kernel-chart" viewBox="0 0 560 260" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg></div>
     </div>
     <div>
       <h3 style="font-size:13px;margin-bottom:8px;color:var(--muted);font-family:var(--mono)">POOL-SEED STABILITY: core-zone coverage across 8 candidate-space redraws (Table 15)</h3>
-      <svg id="seed-chart" viewBox="0 0 560 260" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
+      <div class="scroll-result" role="region" tabindex="0" aria-label="Pool stability"><svg id="seed-chart" viewBox="0 0 560 260" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg></div>
     </div>
   </div>
 
   <h3 style="font-size:13px;margin:24px 0 8px;color:var(--muted);font-family:var(--mono)">CLUSTER-LEVEL SELECTION OBJECTIVES: coverage vs contamination c (Table 16)</h3>
-  <svg id="obj-chart" viewBox="0 0 900 300" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
+  <div class="scroll-result" role="region" tabindex="0" aria-label="Selection objectives"><svg id="obj-chart" viewBox="0 0 900 300" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg></div>
 
   <h3 style="font-size:13px;margin:24px 0 8px;color:var(--muted);font-family:var(--mono)">ROBUSTNESS: elite-pool size &amp; core-zone censoring (Table 14; deposited sensitivity runs, c = 0.35)</h3>
   <div class="grid2">
-    <div><svg id="poolsize-chart" viewBox="0 0 560 240" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg></div>
-    <div><svg id="censoring-chart" viewBox="0 0 560 240" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg></div>
+    <div><div class="scroll-result" role="region" tabindex="0" aria-label="Elite pool size"><svg id="poolsize-chart" viewBox="0 0 560 240" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg></div></div>
+    <div><div class="scroll-result" role="region" tabindex="0" aria-label="Core-zone censoring"><svg id="censoring-chart" viewBox="0 0 560 240" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg></div></div>
   </div>
 
   <div class="statrow" style="margin-top:20px">
@@ -192,55 +228,55 @@ a{color:var(--blue)}
   <h3 style="font-size:14px;margin-bottom:6px">5a · Yemen cholera, governorate scale <span class="badge b-live">Live</span></h3>
   <div class="grid2">
     <div>
-      <svg id="chol-map" viewBox="0 0 560 480" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
+      <svg id="chol-map" role="img" aria-label="Yemen governorates" viewBox="0 0 560 480" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
       <div class="legend"><span><span class="dot" style="background:#fbbf24"></span>governorate (size = implied population, color = attack proportion)</span></div>
     </div>
     <div>
       <div class="controls">
         <button id="btn-chol-pools" class="primary">Build pools &amp; run live MC</button>
-        <select id="chol-design"><option value="SR">SR</option><option value="CCR">CCR</option><option value="CC">CC (contamination-only)</option><option value="CRR" selected>CRR</option></select>
-        <select id="chol-est"><option value="naive" selected>naive ITT</option><option value="corezone">core-zone</option><option value="adjusted">spillover-adjusted</option></select>
-        <select id="chol-c"><option value="0">c=0</option><option value="0.2">c=0.2</option><option value="0.35" selected>c=0.35</option><option value="0.5">c=0.5</option></select>
-        <input type="number" id="chol-n" value="400" min="100" max="2000" step="100" style="width:76px">
+        <div class="field"><label class="ctl" for="chol-design">Design<span class="sr"> for Yemen</span></label><select id="chol-design"><option value="SR">SR</option><option value="CCR">CCR</option><option value="CC">CC (contamination-only)</option><option value="CRR" selected>CRR</option></select></div>
+        <div class="field"><label class="ctl" for="chol-est">Estimator<span class="sr"> for Yemen</span></label><select id="chol-est"><option value="naive" selected>naive ITT</option><option value="corezone">core-zone</option><option value="adjusted">spillover-adjusted</option></select></div>
+        <div class="field"><label class="ctl" for="chol-c">Contamination c<span class="sr"> for Yemen</span></label><select id="chol-c"><option value="0">c=0</option><option value="0.2">c=0.2</option><option value="0.35" selected>c=0.35</option><option value="0.5">c=0.5</option></select></div>
+        <div class="field"><label class="ctl" for="chol-n">Replicates<span class="sr"> for Yemen</span></label><input inputmode="numeric" type="number" id="chol-n" value="400" min="100" max="2000" step="100"></div>
       </div>
-      <table id="chol-diag"><thead><tr><th>design</th><th>leakage (live)</th><th>deposited</th><th>imbalance (live)</th><th>deposited</th></tr></thead><tbody id="chol-diag-body"></tbody></table>
+      <div class="scroll-result" role="region" tabindex="0" aria-label="Yemen allocation pools"><table id="chol-diag"><thead><tr><th>design</th><th>leakage (live)</th><th>deposited</th><th>imbalance (live)</th><th>deposited</th></tr></thead><tbody id="chol-diag-body"></tbody></table></div>
       <div style="margin-top:12px">
-        <table id="chol-mc"><thead><tr><th></th><th>bias</th><th>coverage</th><th>RMSE</th><th>n</th></tr></thead><tbody id="chol-mc-body"></tbody></table>
+        <div class="scroll-result" role="region" tabindex="0" aria-label="Yemen simulation results"><table id="chol-mc"><thead><tr><th></th><th>bias</th><th>coverage</th><th>RMSE</th><th>n</th></tr></thead><tbody id="chol-mc-body"></tbody></table></div>
       </div>
     </div>
   </div>
   <h3 style="font-size:13px;margin:20px 0 8px;color:var(--muted);font-family:var(--mono)">DEPOSITED: core-zone coverage vs contamination c (Table 10) &amp; OC at c = 0.35 (Table 9)</h3>
   <div class="grid2">
-    <svg id="chol-sweep" viewBox="0 0 560 240" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
-    <div><table id="chol-oc"><thead><tr><th>design</th><th>estimator</th><th>bias</th><th>cover</th><th>typeI</th><th>power</th></tr></thead><tbody id="chol-oc-body"></tbody></table>
+    <div class="scroll-result" role="region" tabindex="0" aria-label="Yemen coverage"><svg id="chol-sweep" viewBox="0 0 560 240" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg></div>
+    <div><div class="scroll-result" role="region" tabindex="0" aria-label="Yemen deposited results"><table id="chol-oc"><thead><tr><th>design</th><th>estimator</th><th>bias</th><th>cover</th><th>typeI</th><th>power</th></tr></thead><tbody id="chol-oc-body"></tbody></table></div>
     <p class="note">With 20 governorates (about 10 per arm) the naive model-based test keeps mild size inflation (Type-I about 0.08 to 0.11), as the manuscript reports. Only the spillover-adjusted estimator has low power: 0.15 to 0.35 for SR, CCR and CRR (the manuscript's Table 9) and 0.10 for the CC baseline.</p></div>
   </div>
 
   <h3 style="font-size:14px;margin:26px 0 6px">5b · COVID-19 Louisiana: directional stress test on reported incidence <span class="badge b-live">Live</span></h3>
   <div class="grid2">
     <div>
-      <svg id="covid-map" viewBox="0 0 560 480" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
+      <svg id="covid-map" role="img" aria-label="Louisiana parishes" viewBox="0 0 560 480" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
       <div class="legend"><span><span class="dot" style="background:#fbbf24"></span>parish (size = population)</span><span><span class="dot" style="background:var(--red)"></span>directed flux i→j (arrowheads)</span><span><b style="color:var(--red)">Orleans</b> = dominant net source · <b style="color:var(--blue)">St. Tammany</b> = dominant sink (of the reported-incidence surface; not a reconstruction of transmission)</span></div>
     </div>
     <div>
       <div class="controls">
         <button id="btn-covid-pools" class="primary">Build pools &amp; run live MC</button>
-        <select id="covid-design"><option value="SR">SR</option><option value="CCR">CCR</option><option value="CC">CC (contamination-only)</option><option value="CRR_sym" selected>CRR_sym (direction-blind)</option><option value="CRR_dir">CRR_dir (direction-aware)</option></select>
-        <select id="covid-est"><option value="naive" selected>naive ITT</option><option value="corezone">core-zone</option><option value="adjusted">spillover-adjusted</option></select>
-        <select id="covid-c"><option value="0">c=0</option><option value="0.2">c=0.2</option><option value="0.35" selected>c=0.35</option><option value="0.5">c=0.5</option></select>
-        <input type="number" id="covid-n" value="400" min="100" max="2000" step="100" style="width:76px">
+        <div class="field"><label class="ctl" for="covid-design">Design<span class="sr"> for Louisiana</span></label><select id="covid-design"><option value="SR">SR</option><option value="CCR">CCR</option><option value="CC">CC (contamination-only)</option><option value="CRR_sym" selected>CRR_sym (direction-blind)</option><option value="CRR_dir">CRR_dir (direction-aware)</option></select></div>
+        <div class="field"><label class="ctl" for="covid-est">Estimator<span class="sr"> for Louisiana</span></label><select id="covid-est"><option value="naive" selected>naive ITT</option><option value="corezone">core-zone</option><option value="adjusted">spillover-adjusted</option></select></div>
+        <div class="field"><label class="ctl" for="covid-c">Contamination c<span class="sr"> for Louisiana</span></label><select id="covid-c"><option value="0">c=0</option><option value="0.2">c=0.2</option><option value="0.35" selected>c=0.35</option><option value="0.5">c=0.5</option></select></div>
+        <div class="field"><label class="ctl" for="covid-n">Replicates<span class="sr"> for Louisiana</span></label><input inputmode="numeric" type="number" id="covid-n" value="400" min="100" max="2000" step="100"></div>
       </div>
-      <table id="covid-diag"><thead><tr><th>design</th><th>net flux imbalance (live)</th><th>deposited</th><th>total cross-arm flux (live)</th><th>deposited</th></tr></thead><tbody id="covid-diag-body"></tbody></table>
+      <div class="scroll-result" role="region" tabindex="0" aria-label="Louisiana allocation pools"><table id="covid-diag"><thead><tr><th>design</th><th>net flux imbalance (live)</th><th>deposited</th><th>total cross-arm flux (live)</th><th>deposited</th></tr></thead><tbody id="covid-diag-body"></tbody></table></div>
       <p class="note" style="margin-top:8px">The key contrast: CRR_dir crushes net directional imbalance but its TOTAL cross-arm flux stays high: total flux is what drives bias.</p>
       <div style="margin-top:12px">
-        <table id="covid-mc"><thead><tr><th></th><th>bias</th><th>coverage</th><th>RMSE</th><th>n</th></tr></thead><tbody id="covid-mc-body"></tbody></table>
+        <div class="scroll-result" role="region" tabindex="0" aria-label="Louisiana simulation results"><table id="covid-mc"><thead><tr><th></th><th>bias</th><th>coverage</th><th>RMSE</th><th>n</th></tr></thead><tbody id="covid-mc-body"></tbody></table></div>
       </div>
     </div>
   </div>
   <h3 style="font-size:13px;margin:20px 0 8px;color:var(--muted);font-family:var(--mono)">DEPOSITED: naive-ITT coverage vs c (the negative result) &amp; OC at c = 0.35</h3>
   <div class="grid2">
-    <svg id="covid-sweep" viewBox="0 0 560 240" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg>
-    <div><table id="covid-oc"><thead><tr><th>design</th><th>estimator</th><th>bias</th><th>cover</th><th>typeI</th><th>power</th></tr></thead><tbody id="covid-oc-body"></tbody></table>
+    <div class="scroll-result" role="region" tabindex="0" aria-label="Louisiana coverage"><svg id="covid-sweep" viewBox="0 0 560 240" style="width:100%;background:#0a0e13;border:1px solid var(--border);border-radius:8px"></svg></div>
+    <div><div class="scroll-result" role="region" tabindex="0" aria-label="Louisiana deposited results"><table id="covid-oc"><thead><tr><th>design</th><th>estimator</th><th>bias</th><th>cover</th><th>typeI</th><th>power</th></tr></thead><tbody id="covid-oc-body"></tbody></table></div>
     <p class="note">Negative result: the direction-aware design (CRR_dir) does not beat the direction-blind one on bias: at c=0.35, CRR_dir naive bias 0.293 vs CRR_sym 0.272.</p></div>
   </div>
 </section>
@@ -404,13 +440,15 @@ function buildSliders(){
   const box=document.getElementById("sliders");box.innerHTML="";
   METRICS.forEach(([name,col],k)=>{
     const row=document.createElement("div");row.className="slider-row";
-    row.innerHTML=`<span style="font-family:var(--mono);font-size:12px">${name}</span>
-      <input type="range" min="0" max="0.35" step="0.001" value="${W0[k]}" data-k="${k}">
-      <span class="wv">${weights[k].toFixed(4)}</span>`;
+    row.innerHTML=`<label for="weight-${k}" style="font-family:var(--mono);font-size:12px">${name}<span class="sr"> weight</span></label>
+      <input type="range" id="weight-${k}" min="0" max="0.35" step="0.001" value="${W0[k]}" data-k="${k}">
+      <output class="wv" for="weight-${k}">${weights[k].toFixed(4)}</output>`;
     box.appendChild(row);
   });
   box.querySelectorAll("input").forEach(inp=>inp.oninput=()=>{
-    weights[+inp.dataset.k]=+inp.value;rerank();});
+    weights[+inp.dataset.k]=+inp.value;
+    inp.nextElementSibling.value=weights[+inp.dataset.k].toFixed(4);
+    rerank();});
 }
 function rerank(){
   const cands=DATA.candidates.map(r=>({method:r.method,k:r.k,score:METRICS.reduce((s,[,col],k)=>s+weights[k]*r[col],0)}));
